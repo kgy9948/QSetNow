@@ -57,7 +57,7 @@ winget(앱 설치 관리자)을 찾지 못했습니다.	winget (App Installer) w
 winget 릴리스를 찾지 못했습니다. Microsoft Store 에서 '앱 설치 관리자' 를 업데이트하세요.	Couldn't find a winget release. Update 'App Installer' from the Microsoft Store.
 설치 실패: 	Install failed:
 NVIDIA 앱 (드라이버 자동 업데이트)	NVIDIA app (automatic driver updates)
-Intel 드라이버 및 지원 도우미	Intel Driver & Support Assistant
+Intel 드라이버 및 지원 도우미	Intel Driver and Support Assistant
 드라이버 다시 설치 필요	Driver needs reinstalling
 드라이버 손상 · 메모리 부족	Driver corrupted or out of memory
 장치를 시작할 수 없음	Device cannot start
@@ -132,7 +132,7 @@ winget 설치	Install winget
 드라이버가 {0}개월 넘게 지났습니다. 제조사 앱에서 최신 드라이버를 받으세요.	The driver is more than {0} months old. Get the latest one from the maker's app.
 {0} 받기	Get {0}
 {0} 바로 설치	Install {0} now
-NVIDIA app · AMD Software · Intel 드라이버 지원 도우미가 자동 업데이트까지 맡아 줍니다.	NVIDIA app, AMD Software and Intel Driver & Support Assistant also keep drivers up to date.
+NVIDIA app · AMD Software · Intel 드라이버 지원 도우미가 자동 업데이트까지 맡아 줍니다.	NVIDIA app, AMD Software and Intel Driver and Support Assistant also keep drivers up to date.
 문제가 있는 장치	Devices with problems
 모든 장치가 정상입니다	All devices are working
 {0}개 — 아래 'Windows Update 드라이버' 에서 먼저 찾아보세요	{0} — try 'Windows Update drivers' below first
@@ -238,3 +238,5 @@ Microsoft 로 보내는 진단 데이터를 '필수' 수준으로 줄입니다.	
 사무	Office
 백업이 없어 되돌릴 수 없습니다	No backup, so it can't be reverted
 이 PC 는 고성능 전원 관리 옵션을 쓸 수 없습니다 (모던 스탠바이 기기)	This PC can't use the High performance plan (Modern Standby device)
+드라이브 {0}	Drive {0}
+{0} 남음 / {1}	{0} free / {1}
