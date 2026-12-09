@@ -30,7 +30,7 @@ namespace QSetNow
             AddFillPage("tweaks", "최적화", "", BuildTweaks);
             AddFillPage("startup", "시작 프로그램", "", BuildStartup);
             AddSettingsPage();
-            if (!Kit.IsAdmin) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
+            if (!Kit.IsAdmin && !DevShot.On) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
         }
 
         // ── 시작 ──
