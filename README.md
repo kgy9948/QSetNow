@@ -19,7 +19,7 @@
 |---|---|
 | 관리자 권한 | O (필수) |
 | 자동 실행 | X |
-| LauncherNow 실행 버튼 | X |
+| LauncherNow 실행 버튼 | O |
 | LauncherNow 관리 · 업데이트 | X · O |
 | 앱 자체 자동 업데이트 | O |
 | 추가 테마 · 클로드 에디션 | X · X |
