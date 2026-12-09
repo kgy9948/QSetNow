@@ -269,3 +269,277 @@ Windows 에 로그온할 때 함께 켜지는 앱입니다. 끄면 다음 로그
 그런 시작 프로그램이 없습니다: {0}	No such startup app: {0}
 관리자 권한이 필요합니다: {0}	Administrator rights needed: {0}
 알 수 없는 명령: {0}	Unknown command: {0}
+업데이트 5주 일시 중지	Pause updates for 5 weeks
+설정 앱의 '업데이트 일시 중지' 를 최대 기간(35일)으로 겁니다. 되돌리면 바로 다시 받습니다.	Sets 'Pause updates' in Settings to the maximum (35 days). Undo to resume right away.
+업데이트를 알림만 (자동으로 받지 않음)	Notify only for updates (no automatic download)
+새 업데이트가 있으면 알려 주기만 하고, 받기 · 설치는 직접 합니다 (그룹 정책 '자동 업데이트 구성' = 2).	Tells you when updates are available; you download and install them yourself (Group Policy 'Configure Automatic Updates' = 2).
+자동 업데이트 끄기 (정책)	Turn off automatic updates (policy)
+그룹 정책으로 자동 업데이트를 끕니다. 설정 앱에서 직접 '업데이트 확인' 은 할 수 있습니다.	Turns off automatic updates through Group Policy. You can still 'Check for updates' in Settings.
+Windows Update 완전히 끄기 (서비스)	Turn off Windows Update completely (services)
+Windows Update · 업데이트 오케스트레이터 · 의료 서비스를 '사용 안 함' 으로 바꾸고 멈춥니다. 보안 업데이트도 받지 못하니 필요할 때 되돌리세요.	Sets Windows Update, Update Orchestrator and Medic services to 'Disabled' and stops them. You won't get security updates either, so undo it when needed.
+기능 업데이트 365일 미루기	Defer feature updates by 365 days
+새 Windows 버전(24H2 → 25H2 같은 큰 업데이트)을 1년 동안 받지 않습니다. 보안 업데이트는 계속 받습니다.	Skips new Windows versions (big updates like 24H2 → 25H2) for a year. Security updates still arrive.
+품질 업데이트 30일 미루기	Defer quality updates by 30 days
+매달 나오는 누적 업데이트를 30일 뒤에 받습니다 (문제가 있는 업데이트를 피하기 좋음).	Gets monthly cumulative updates 30 days late (good for avoiding buggy updates).
+지금 Windows 버전에 고정	Stay on the current Windows version
+지금 버전(예: 24H2)에 머물고 다음 버전으로 올라가지 않습니다 (대상 버전 정책).	Stays on the current version (e.g. 24H2) and doesn't move to the next one (target version policy).
+드라이버는 Windows Update 로 받지 않기	Don't get drivers from Windows Update
+그래픽 · 칩셋 드라이버가 Windows Update 로 바뀌지 않게 합니다 (제조사 드라이버 유지).	Keeps Windows Update from replacing graphics and chipset drivers (keeps the vendor's drivers).
+업데이트 후 자동 다시 시작 막기	Block automatic restarts after updates
+로그인해 있는 동안에는 업데이트 때문에 PC 가 저절로 다시 시작하지 않습니다.	The PC won't restart by itself for updates while someone is signed in.
+Microsoft Store 앱 자동 업데이트 끄기	Turn off automatic Microsoft Store app updates
+Store 앱이 백그라운드에서 저절로 업데이트되지 않습니다.	Store apps won't update by themselves in the background.
+배달 최적화 끄기 (서비스)	Turn off Delivery Optimization (service)
+다른 PC 와 업데이트를 주고받는 배달 최적화 서비스를 끕니다.	Turns off the service that shares updates with other PCs.
+Edge 다시 설치 막기	Block Edge from reinstalling
+Edge 를 지운 뒤 Windows Update · Edge 업데이트가 다시 설치하지 않게 합니다.	Keeps Windows Update and Edge Update from reinstalling Edge after you remove it.
+Edge 백그라운드 · 시작 부스트 끄기	Turn off Edge background and Startup Boost
+Edge 를 닫아도 남아 있는 백그라운드 실행과 로그인할 때 미리 띄우는 '시작 부스트' 를 끕니다.	Turns off Edge running in the background after you close it, and the 'Startup Boost' that preloads it at sign-in.
+Edge 추천 · 쇼핑 · 사이드바 끄기	Turn off Edge suggestions, shopping and sidebar
+첫 실행 화면, 기본 브라우저 권유, 쇼핑 도우미, Copilot 사이드바를 끕니다.	Turns off the first-run screen, default browser prompts, the shopping assistant and the Copilot sidebar.
+보안	Security
+UAC 창 띄우지 않기 (관리자)	Don't show UAC prompts (administrators)
+관리자 계정에서 '이 앱이 변경할 수 있게 허용할까요?' 를 묻지 않고 바로 허용합니다. UAC 자체는 켜져 있습니다.	Admin accounts allow 'Do you want to allow this app to make changes?' without asking. UAC itself stays on.
+UAC 완전히 끄기	Turn off UAC completely
+모든 프로그램이 관리자 권한으로 실행됩니다. 일부 Store 앱이 열리지 않을 수 있고 보안이 크게 약해집니다.	Every program runs as administrator. Some Store apps may not open, and security is much weaker.
+SmartScreen 끄기	Turn off SmartScreen
+인터넷에서 받은 프로그램을 실행할 때 'PC 보호' 창이 뜨지 않습니다.	No 'Windows protected your PC' window when running programs downloaded from the internet.
+Defender 실시간 보호 끄기 (정책)	Turn off Defender real-time protection (policy)
+Windows 보안 › 바이러스 및 위협 방지 › '변조 보호' 를 먼저 꺼야 적용됩니다. 다른 백신을 쓸 때만 권합니다.	Turn off 'Tamper Protection' first in Windows Security › Virus & threat protection. Only recommended with another antivirus.
+메모리 무결성(VBS) 끄기	Turn off Memory Integrity (VBS)
+코어 격리 › 메모리 무결성을 꺼서 게임 성능을 몇 % 올립니다. 오래된 드라이버 호환 문제도 해결됩니다.	Turns off Core isolation › Memory integrity for a few % more game performance. Also fixes old driver compatibility problems.
+Windows 방화벽 끄기 (모든 프로필)	Turn off Windows Firewall (all profiles)
+도메인 · 개인 · 공용 네트워크의 방화벽을 모두 끕니다. 공유기 뒤의 PC 에서 문제를 찾을 때만 잠깐 쓰세요.	Turns off the firewall for domain, private and public networks. Use it only briefly for troubleshooting behind a router.
+SMBv1 끄기	Turn off SMBv1
+랜섬웨어가 퍼지는 데 쓰인 오래된 파일 공유 프로토콜을 끕니다 (아주 오래된 NAS 는 연결이 안 될 수 있음).	Turns off the old file-sharing protocol used to spread ransomware (very old NAS devices may stop connecting).
+원격 데스크톱 켜기	Turn on Remote Desktop
+다른 PC 에서 이 PC 에 원격 데스크톱으로 접속할 수 있게 하고 방화벽 규칙도 엽니다 (Pro 이상).	Lets other PCs connect to this PC with Remote Desktop and opens the firewall rule (Pro or later).
+USB · CD 자동 실행 끄기	Turn off USB and CD AutoRun
+USB 를 꽂았을 때 프로그램이 저절로 실행되지 않습니다 (모든 드라이브).	Programs won't start by themselves when you plug in a USB drive (all drives).
+AI · 기능	AI · Features
+Copilot 끄기	Turn off Copilot
+작업 표시줄 · Win+C 의 Windows Copilot 을 정책으로 끕니다.	Turns off Windows Copilot on the taskbar and Win+C through policy.
+Recall (화면 기록) 끄기	Turn off Recall (screen snapshots)
+Copilot+ PC 의 Recall 이 화면을 저장하지 않게 합니다.	Keeps Recall on Copilot+ PCs from saving your screen.
+위젯 · 뉴스 끄기	Turn off widgets and news
+작업 표시줄의 날씨 · 뉴스 위젯을 정책으로 끕니다.	Turns off the taskbar weather and news widget through policy.
+추천 앱 자동 설치 막기	Block automatic installs of suggested apps
+Windows 가 캔디 크러시 같은 추천 앱을 몰래 설치하는 '소비자 기능' 을 끕니다.	Turns off the 'consumer features' that quietly install suggested apps like Candy Crush.
+OneDrive 사용 막기 (정책)	Block OneDrive (policy)
+OneDrive 가 파일을 동기화하지 못하게 합니다. 앱 자체를 지우려면 '앱 제거' 를 쓰세요.	Keeps OneDrive from syncing files. To remove the app itself, use 'Remove apps'.
+잠금 화면 건너뛰기	Skip the lock screen
+켜거나 잠금을 풀 때 사진 화면 없이 바로 로그인 화면이 나옵니다.	Goes straight to the sign-in screen without the picture screen when starting or unlocking.
+최대 절전 모드 끄기	Turn off hibernation
+hiberfil.sys(메모리 크기만큼)를 지워 C 드라이브 공간을 돌려받습니다. 빠른 시작도 함께 꺼집니다.	Deletes hiberfil.sys (as large as your memory) to free space on C:. Fast startup is turned off too.
+powercfg 실패	powercfg failed
+자동 유지 관리 끄기	Turn off automatic maintenance
+PC 를 쓰지 않을 때 Windows 가 스스로 돌리는 조각 모음 · 검사 · 업데이트 작업을 멈춥니다.	Stops the defrag, scan and update tasks Windows runs by itself while the PC is idle.
+예약된 저장 공간 끄기	Turn off reserved storage
+업데이트용으로 미리 잡아 둔 약 7GB 를 돌려받습니다 (다음 업데이트 뒤 적용).	Frees about 7 GB set aside for updates (takes effect after the next update).
+DISM 실패 (업데이트가 진행 중이면 나중에 다시)	DISM failed (try again later if an update is in progress)
+DISM 실패	DISM failed
+개인 정보	Privacy
+진단 데이터 끄기 (서비스까지)	Turn off diagnostic data (including services)
+진단 데이터 정책을 최소로 하고, 연결된 사용자 환경 · 원격 분석 서비스(DiagTrack)를 끕니다.	Sets the diagnostic data policy to the minimum and turns off the Connected User Experiences and Telemetry service (DiagTrack).
+활동 기록 끄기	Turn off activity history
+사용한 앱 · 문서 기록을 저장 · 업로드하지 않습니다.	Doesn't save or upload a history of apps and documents you used.
+위치 서비스 끄기	Turn off location services
+모든 앱이 위치를 쓰지 못하게 합니다 (지도 · 날씨는 직접 입력).	Keeps all apps from using your location (enter it yourself in maps and weather).
+오류 보고 끄기	Turn off error reporting
+프로그램이 멈췄을 때 Microsoft 로 보고서를 보내지 않습니다.	Doesn't send reports to Microsoft when a program stops responding.
+피드백 요청 끄기	Turn off feedback requests
+'Windows 를 추천하시겠습니까?' 같은 설문 알림을 끕니다.	Turns off survey notifications like 'How likely are you to recommend Windows?'.
+진단 데이터 전송	Sends diagnostic data
+진단 데이터 전송 (WAP 푸시)	Sends diagnostic data (WAP push)
+SSD 에선 효과 적음, 디스크 사용 줄임	Little benefit on SSDs, reduces disk use
+파일 검색 색인 (검색을 안 쓰면)	File search indexing (if you don't use search)
+팩스	Fax
+원격 레지스트리 (보안)	Remote Registry (security)
+오프라인 지도 다운로드	Offline map downloads
+매장 전시용 데모	Retail store demo
+오류 보고	Error reporting
+Xbox Live (Xbox 앱을 안 쓰면)	Xbox Live (if you don't use Xbox apps)
+Xbox 게임 저장 동기화	Xbox game save sync
+Xbox Live 네트워킹	Xbox Live networking
+Xbox 액세서리	Xbox accessories
+위치 서비스	Location services
+전화 연결	Phone Link
+터치 키보드 · 필기 (터치 화면이 없으면)	Touch keyboard and handwriting (without a touch screen)
+인쇄 스풀러 (프린터가 없으면)	Print spooler (without a printer)
+프린터 알림	Printer notifications
+지문 · 얼굴 인식 (Windows Hello 를 안 쓰면)	Fingerprint and face sign-in (without Windows Hello)
+Windows 참가자 프로그램	Windows Insider Program
+배달 최적화 (업데이트 P2P)	Delivery Optimization (update P2P)
+결제 · NFC	Payments and NFC
+자녀 보호	Parental controls
+모바일 핫스팟	Mobile hotspot
+분산 링크 추적	Distributed link tracking
+진단 실행	Diagnostics execution
+뉴스	News
+날씨	Weather
+Bing 검색	Bing Search
+Teams (개인)	Teams (personal)
+도움말 보기	Get Help
+팁	Tips
+피드백 허브	Feedback Hub
+지도	Maps
+사람	People
+Outlook (새 버전)	Outlook (new)
+메일 및 일정	Mail and Calendar
+휴대폰과 연결	Phone Link
+미디어 플레이어	Media Player
+영화 및 TV	Movies & TV
+스티커 메모	Sticky Notes
+녹음기	Sound Recorder
+알람 및 시계	Clock
+Xbox 음성 입력	Xbox speech-to-text
+Xbox ID 공급자	Xbox Identity Provider
+혼합 현실 포털	Mixed Reality Portal
+메시지	Messaging
+3D 뷰어	3D Viewer
+카메라	Camera
+사진	Photos
+그림판	Paint
+캡처 도구	Snipping Tool
+계산기	Calculator
+메모장	Notepad
+터미널	Terminal
+Store 앱 목록을 읽지 못했습니다: 	Couldn't read the Store app list:
+OneDrive 를 지우지 못했습니다	Couldn't remove OneDrive
+Edge 설치 관리자(setup.exe)를 찾지 못했습니다	Couldn't find the Edge installer (setup.exe)
+Edge 를 지우지 못했습니다 (이 Windows 빌드가 Edge 제거를 막고 있을 수 있습니다)	Couldn't remove Edge (this Windows build may be blocking Edge removal)
+winget 실패	winget failed
+최소 암호 길이	Minimum password length
+0 = 빈 암호 허용	0 = allow blank passwords
+최대 암호 사용 기간	Maximum password age
+-1 = 만료 없음	-1 = never expires
+최소 암호 사용 기간	Minimum password age
+최근 암호 기억	Enforce password history
+같은 암호를 다시 못 씀	can't reuse the same password
+암호는 복잡해야 함	Password must meet complexity requirements
+계정 잠금 임계값	Account lockout threshold
+번 틀리면	failed attempts
+0 = 잠그지 않음	0 = never lock
+계정 잠금 기간	Account lockout duration
+분	minutes
+-1 = 관리자가 풀 때까지	-1 = until an administrator unlocks it
+잠금 횟수 초기화	Reset lockout counter after
+분 후	minutes
+Guest 계정 사용	Guest account enabled
+기본 제공 Administrator 계정 사용	Built-in Administrator account enabled
+익명 SID/이름 변환 허용	Allow anonymous SID/name translation
+secedit 실패 (관리자 권한 필요)	secedit failed (administrator rights required)
+secedit 실패 (코드 	secedit failed (code
+항상 알림	Always notify
+앱이 바꿀 때만 알림 (기본)	Notify only when apps make changes (default)
+앱이 바꿀 때만 알림 (화면 어둡게 안 함)	Notify only when apps make changes (don't dim the desktop)
+알리지 않음	Never notify
+UAC 끔 (다시 시작 필요)	UAC off (restart required)
+netsh 실패	netsh failed
+LauncherNow 최신 버전 확인 중…	Checking for the latest LauncherNow…
+LauncherNow 설치 파일을 찾지 못했습니다.	Couldn't find the LauncherNow installer.
+LauncherNow {0} 받는 중…	Downloading LauncherNow {0}…
+LauncherNow 설치 중…	Installing LauncherNow…
+LauncherNow 설치가 끝나지 않았습니다.	The LauncherNow install didn't finish.
+LauncherNow 설치 실패 (코드 {0})	LauncherNow install failed (code {0})
+고급 시스템	Advanced system
+마무리 (선택)	Wrap-up (optional)
+QSetNow 를 닫을 때 — 모든 설치 · 작업이 끝난 뒤 — 실행합니다. '지금 마무리' 로 바로 할 수도 있습니다.	Runs when you close QSetNow — after all installs and tasks are done. You can also run it now with 'Wrap up now'.
+LauncherNow 설치 (Now 앱을 한곳에서 설치 · 업데이트)	Install LauncherNow (install and update Now apps in one place)
+QSetNow 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)	Remove QSetNow itself (uninstalls an installed copy, deletes a portable copy)
+LauncherNow 설치 (이미 설치됨)	Install LauncherNow (already installed)
+지금 마무리	Wrap up now
+할 일을 먼저 체크하세요.	Check what to do first.
+마무리하면 QSetNow 가 닫히고 지워집니다. 계속할까요?	Wrapping up will close and remove QSetNow. Continue?
+취소했습니다.	Cancelled.
+LauncherNow 를 설치하지 못했습니다. 그래도 QSetNow 를 지울까요?	Couldn't install LauncherNow. Remove QSetNow anyway?
+지우기	Remove
+남겨 두기	Keep it
+LauncherNow 를 설치했습니다.	LauncherNow installed.
+⚠ 표시한 항목은 보안을 낮추거나 Windows 동작을 크게 바꿉니다. 먼저 '복원 지점 만들기' 를 권합니다.	⚠ Marked items lower security or change how Windows works a lot. Making a restore point first is recommended.
+정책 · 기능	Policies · Features
+서비스	Services
+앱 제거	Remove apps
+보안 정책	Security policy
+Windows Update · Edge · 서비스 · 보안 정책처럼 Windows 깊은 곳을 바꿉니다. 바꾸기 전 값을 저장해 두므로 되돌릴 수 있지만, 큰 변경 전에는 복원 지점을 만드세요.	Changes deep parts of Windows like Windows Update, Edge, services and security policy. Previous values are saved so you can undo, but make a restore point before big changes.
+복원 지점 만들기	Create restore point
+복원 지점	Restore point
+복원 지점을 만드는 중… (1~2분)	Creating a restore point… (1–2 minutes)
+복원 지점을 만들지 못했습니다.	Couldn't create a restore point.
+복원 지점을 만들었습니다. 문제가 생기면 '시스템 복원' (rstrui) 으로 되돌리세요.	Restore point created. If something goes wrong, roll back with 'System Restore' (rstrui).
+그룹 정책 새로 고침	Refresh Group Policy
+그룹 정책	Group Policy
+gpupdate /force 실행 중…	Running gpupdate /force…
+그룹 정책을 새로 고쳤습니다.	Group Policy refreshed.
+자동 (지연)	Automatic (delayed)
+자동	Automatic
+수동	Manual
+사용 안 함	Disabled
+실행 중	Running
+멈춤	Stopped
+바뀌는 중	Changing
+시작 유형	Startup type
+찾기	Find
+끄면 좋은 것만	Suggested only
+중지	Stop
+원래대로	Restore
+서비스 목록을 읽는 중…	Reading services…
+QSetNow 가 바꿈 · 되돌릴 수 있음	Changed by QSetNow · can be undone
+끄면 좋음: 	Good to turn off:
+서비스 {0}개 · 보이는 것 {1}개 · QSetNow 가 바꾼 것 {2}개	{0} services · {1} shown · {2} changed by QSetNow
+서비스를 체크하거나 고르세요.	Check or select services.
+{0}개 서비스를 '{1}' (으)로 바꿉니다:\n{2}\n\n필요한 서비스를 끄면 Windows 기능이 멈출 수 있습니다. '원래대로' 로 되돌릴 수 있습니다.	Changing {0} services to '{1}':\n{2}\n\nTurning off a needed service can stop Windows features. You can undo it with 'Restore'.
+패키지	Package
+지워도 되는 앱 체크	Check removable apps
+체크한 앱 제거	Remove checked apps
+Edge 다시 설치	Reinstall Edge
+설치된 앱을 읽는 중…	Reading installed apps…
+Microsoft 프로그램	Microsoft programs
+지워도 되는 기본 앱	Built-in apps you can remove
+기타 Store 앱	Other Store apps
+WebView2 는 남깁니다 · 'Edge 다시 설치' 로 복구	Keeps WebView2 · undo with 'Reinstall Edge'
+파일은 지우지 않습니다 · winget 으로 다시 설치	Doesn't delete your files · reinstall with winget
+Microsoft Store 에서 다시 설치	Reinstall from the Microsoft Store
+앱 {0}개 · {1}개 체크함	{0} apps · {1} checked
+{0}개 앱을 모든 사용자에게서 지우고, 새 사용자에게도 설치되지 않게 합니다:\n{1}	Removing {0} apps for all users and keeping them off new accounts:\n{1}
+제거	Remove
+({0}/{1}) {2} 지우는 중…	({0}/{1}) Removing {2}…
+{0}개 앱을 지웠습니다.	Removed {0} apps.
+Edge 가 이미 설치되어 있습니다.	Edge is already installed.
+winget 으로 Microsoft Edge 설치 중…	Installing Microsoft Edge with winget…
+Edge 를 다시 설치했습니다.	Edge reinstalled.
+계정 정책	Account policies
+로컬 보안 정책(secpol.msc)의 암호 · 계정 잠금 정책입니다. 바꾼 값만 적용하고, 처음 바꾸기 전 정책 전체를 백업합니다.	The password and account lockout policies from Local Security Policy (secpol.msc). Only changed values are applied, and the whole policy is backed up before the first change.
+읽지 못했습니다	Couldn't read it
+원래 정책으로	Restore original policy
+{0}: {1} ~ {2} 사이로 입력하세요.	{0}: enter a value from {1} to {2}.
+바뀐 값이 없습니다.	Nothing changed.
+보안 정책 {0}개를 바꿨습니다.	Changed {0} security policies.
+처음 바꾸기 전에 저장해 둔 보안 정책으로 되돌릴까요?	Restore the security policy saved before the first change?
+보안 정책을 되돌렸습니다.	Security policy restored.
+보안 옵션	Security options
+사용자 계정 컨트롤과 로그온 화면 설정입니다.	User Account Control and sign-in screen settings.
+사용자 계정 컨트롤 (UAC)	User Account Control (UAC)
+로그온할 때 Ctrl+Alt+Del 누르기	Require Ctrl+Alt+Del at sign-in
+로그온 화면에 마지막 사용자 이름 숨기기	Hide the last user name on the sign-in screen
+빈 암호 계정은 이 PC 앞에서만 로그온 (원격 · 네트워크 막기)	Accounts with blank passwords can sign in only at this PC (no remote or network)
+로그온 전 알림 제목	Sign-in notice title
+로그온 전 알림 내용	Sign-in notice text
+UAC 알림을 끄면 프로그램이 묻지 않고 관리자 권한을 얻습니다. 계속할까요?	Turning off UAC prompts lets programs get administrator rights without asking. Continue?
+적용했습니다. UAC 를 켜거나 끈 것은 PC 를 다시 시작해야 반영됩니다.	Applied. Turning UAC on or off takes effect after a restart.
+Windows 관리 도구	Windows admin tools
+더 세밀하게 바꾸려면 Windows 의 관리 도구를 직접 여세요 (그룹 정책 편집기는 Pro 이상).	For finer control, open Windows' own admin tools (Group Policy Editor needs Pro or later).
+로컬 보안 정책	Local Security Policy
+그룹 정책 편집기	Group Policy Editor
+작업 스케줄러	Task Scheduler
+컴퓨터 관리	Computer Management
+시스템 복원	System Restore
+마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)	Wrap-up: install LauncherNow · remove QSetNow itself (no options = what's checked in the app)
+할 일이 없습니다 (--launcher · --remove).	Nothing to do (--launcher · --remove).
+QSetNow 를 지웁니다.	Removing QSetNow.
+글자	characters
+일 (날짜)	days
+개 (암호)	passwords
+정책 적용	Apply policy
+옵션 적용	Apply options
+'업데이트를 알림만' 과 '자동 업데이트 끄기' 는 같은 정책이라 하나만 고르세요.	'Notify only' and 'Turn off automatic updates' set the same policy — pick one.

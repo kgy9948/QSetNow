@@ -36,6 +36,7 @@ namespace QSetNow
                 switch (cmd)
                 {
                     case "startup": return StartupCmd(a);
+                    case "finish": return FinishCmd(a);
                     case "version": Cli.Out("QSetNow " + Kit.Version); return 0;
                     case "help": case "-h": case "--help": case "/?": Help(); return 0;
                     default: Cli.Err(I18n.F("알 수 없는 명령: {0}", cmd)); Help(); return 2;
@@ -54,6 +55,23 @@ namespace QSetNow
             Cli.Out("      " + I18n.T("로그온할 때 켜지는 앱 (켜짐 · 꺼짐 · 위치)"));
             Cli.Out("  startup on|off <" + I18n.T("이름") + ">");
             Cli.Out("      " + I18n.T("시작 프로그램 켜기 · 끄기 (작업 관리자와 같은 설정, 모든 사용자 항목은 관리자)"));
+            Cli.Out("  finish [--launcher] [--remove]");
+            Cli.Out("      " + I18n.T("마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)"));
+        }
+
+        static int FinishCmd(List<string> a)
+        {
+            bool l = a.Any(x => x == "--launcher"), r = a.Any(x => x == "--remove");
+            if (!l && !r) { l = Finish.Launcher; r = Finish.Remove; }
+            if (!l && !r) { Cli.Out(I18n.T("할 일이 없습니다 (--launcher · --remove).")); return 0; }
+            if (l)
+            {
+                var err = Finish.InstallLauncherAsync((p, s) => { if (s != null) Cli.Out(s); }, System.Threading.CancellationToken.None).GetAwaiter().GetResult();
+                if (err != null) { Cli.Err(err); return 1; }
+                Cli.Out(I18n.T("LauncherNow 를 설치했습니다."));
+            }
+            if (r) { Finish.ScheduleRemove(); Cli.Out(I18n.T("QSetNow 를 지웁니다.")); }
+            return 0;
         }
 
         static int StartupCmd(List<string> a)

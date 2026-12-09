@@ -20,7 +20,7 @@ namespace QSetNow
     {
         public string Id, Name, Desc, Cat;
         public string[] Presets = new string[0];   // game · work · office
-        public bool Reboot, SignOut;
+        public bool Reboot, SignOut, Risky;
         public RegVal[] Vals = new RegVal[0];
         public Func<bool> CustomIsOn;
         public Func<string> CustomApply;           // null = 성공
