@@ -240,3 +240,32 @@ Microsoft 로 보내는 진단 데이터를 '필수' 수준으로 줄입니다.	
 이 PC 는 고성능 전원 관리 옵션을 쓸 수 없습니다 (모던 스탠바이 기기)	This PC can't use the High performance plan (Modern Standby device)
 드라이브 {0}	Drive {0}
 {0} 남음 / {1}	{0} free / {1}
+시작 프로그램	Startup apps
+명령	Command
+위치	Location
+이름	Name
+Windows 에 로그온할 때 함께 켜지는 앱입니다. 끄면 다음 로그온부터 켜지지 않고, 작업 관리자의 '시작 앱' 과 같은 설정이라 언제든 다시 켤 수 있습니다.	Apps that start when you sign in to Windows. Turning one off stops it from the next sign-in; it is the same setting as Task Manager's Startup apps, so you can turn it back on any time.
+켜기	Turn on
+끄기	Turn off
+파일 위치 열기	Open file location
+켜짐	On
+꺼짐	Off
+사용자 · 레지스트리	User · registry
+사용자 · 시작 프로그램 폴더	User · Startup folder
+모든 사용자 · 레지스트리	All users · registry
+모든 사용자 · 레지스트리 (32비트)	All users · registry (32-bit)
+모든 사용자 · 시작 프로그램 폴더	All users · Startup folder
+{0}개 중 {1}개 켜짐	{1} of {0} on
+모든 사용자 항목은 관리자 권한으로 실행해야 바꿀 수 있습니다	All-users entries can only be changed when running as administrator
+바꿀 항목을 체크하거나 고르세요.	Check or select the entries to change.
+관리자 권한이 필요해 건너뜀: {0}	Skipped (needs administrator): {0}
+{0}개를 켰습니다 (다음 로그온부터)	Turned on {0} (from the next sign-in)
+{0}개를 껐습니다 (다음 로그온부터)	Turned off {0} (from the next sign-in)
+파일을 찾지 못했습니다: {0}	File not found: {0}
+사용법: qsetnow <명령> [옵션] [--json]	Usage: qsetnow <command> [options] [--json]
+로그온할 때 켜지는 앱 (켜짐 · 꺼짐 · 위치)	Apps that start at sign-in (on/off, location)
+시작 프로그램 켜기 · 끄기 (작업 관리자와 같은 설정, 모든 사용자 항목은 관리자)	Turn startup apps on or off (same setting as Task Manager; all-users entries need administrator)
+이름을 주세요 (qsetnow startup list).	Give a name (qsetnow startup list).
+그런 시작 프로그램이 없습니다: {0}	No such startup app: {0}
+관리자 권한이 필요합니다: {0}	Administrator rights needed: {0}
+알 수 없는 명령: {0}	Unknown command: {0}

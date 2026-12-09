@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -27,6 +28,7 @@ namespace QSetNow
             AddFillPage("apps", "프로그램", "", BuildApps);
             AddPage("drivers", "드라이버", "", BuildDrivers);
             AddFillPage("tweaks", "최적화", "", BuildTweaks);
+            AddFillPage("startup", "시작 프로그램", "", BuildStartup);
             AddSettingsPage();
             if (!Kit.IsAdmin) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
         }
@@ -400,9 +402,70 @@ namespace QSetNow
         }
 
         // DevShot 용 예시 데이터
+        // ── 시작 프로그램 ──
+        static List<StartItem> _start;
+        Control BuildStartup()
+        {
+            var t = T.Cur;
+            var list = new TList { Checkable = true };
+            list.Col("이름", 220).Col("상태", 90).Col("위치", 230).Col("명령", 480);
+            var page = ListFrame("시작 프로그램", "Windows 에 로그온할 때 함께 켜지는 앱입니다. 끄면 다음 로그온부터 켜지지 않고, 작업 관리자의 '시작 앱' 과 같은 설정이라 언제든 다시 켤 수 있습니다.", list, out var tools, out var status);
+            var on = new TButton("켜기", BtnKind.Normal, "");
+            var off = new TButton("끄기", BtnKind.Primary, "");
+            var loc = new TButton("파일 위치 열기", BtnKind.Normal, "");
+            var re = new TButton("새로 고침", BtnKind.Normal, "");
+            tools.Controls.AddRange(new Control[] { off, on, loc, re });
+            if (_start == null && !_demo) _start = Startup.List();
+            void Fill()
+            {
+                list.SetRows((_start ?? new List<StartItem>()).Select(x => new TRow(x, x.Name, I18n.T(x.Enabled ? "켜짐" : "꺼짐"), I18n.T(x.Source), x.Command) { Fore = x.Enabled ? null : (Color?)t.SubText }));
+                Status();
+            }
+            List<StartItem> Pick() { var c = list.CheckedRows.Select(r => (StartItem)r.Tag).ToList(); if (c.Count == 0 && list.SelectedRows.FirstOrDefault()?.Tag is StartItem s) c.Add(s); return c; }
+            void Status()
+            {
+                var all = _start ?? new List<StartItem>();
+                status.Text = I18n.F("{0}개 중 {1}개 켜짐", all.Count, all.Count(x => x.Enabled)) + (Kit.IsAdmin ? "" : "   ·   " + I18n.T("모든 사용자 항목은 관리자 권한으로 실행해야 바꿀 수 있습니다"));
+            }
+            void Apply(bool v)
+            {
+                var pick = Pick();
+                if (pick.Count == 0) { Dialogs.Info(this, "바꿀 항목을 체크하거나 고르세요."); return; }
+                var blocked = pick.Where(x => x.NeedsAdmin && !Kit.IsAdmin).ToList();
+                int n = 0; var errs = new List<string>();
+                foreach (var x in pick.Except(blocked).Where(x => x.Enabled != v))
+                {
+                    if (_demo) { x.Enabled = v; n++; continue; }
+                    try { Startup.Set(x, v); n++; } catch (Exception ex) { errs.Add(x.Name + ": " + ex.Message); }
+                }
+                if (blocked.Count > 0) errs.Add(I18n.F("관리자 권한이 필요해 건너뜀: {0}", string.Join(", ", blocked.Select(x => x.Name))));
+                if (errs.Count > 0) Dialogs.Error(this, string.Join("\n", errs));
+                if (n > 0) Banner(I18n.F(v ? "{0}개를 켰습니다 (다음 로그온부터)" : "{0}개를 껐습니다 (다음 로그온부터)", n), ("닫기", () => Banner(null), false));
+                list.CheckAll(false);
+                Fill();
+            }
+            on.Click += (s, e) => Apply(true);
+            off.Click += (s, e) => Apply(false);
+            loc.Click += (s, e) => { var x = Pick().FirstOrDefault(); var p = x?.Exe; if (p != null && File.Exists(p)) Kit.Reveal(p); else if (x != null) Dialogs.Info(this, I18n.F("파일을 찾지 못했습니다: {0}", x.Command)); };
+            re.Click += (s, e) => { if (!_demo) _start = Startup.List(); Fill(); };
+            list.RowActivated += r => { if (r.Tag is StartItem x) { list.CheckAll(false); r.Checked = true; Apply(!x.Enabled); } };
+            Fill();
+            return page;
+        }
+
         public static void Demo()
         {
             _demo = true;
+            _start = new List<StartItem>
+            {
+                new StartItem { Name = "Discord", Command = @"""C:\Users\minji\AppData\Local\Discord\Update.exe"" --processStart Discord.exe", Source = "사용자 · 레지스트리", Enabled = true },
+                new StartItem { Name = "Steam", Command = @"""C:\Program Files (x86)\Steam\steam.exe"" -silent", Source = "사용자 · 레지스트리", Enabled = false },
+                new StartItem { Name = "KakaoTalk", Command = @"""C:\Program Files (x86)\Kakao\KakaoTalk\KakaoTalk.exe"" -bystartup", Source = "사용자 · 레지스트리", Enabled = true },
+                new StartItem { Name = "SecurityHealth", Command = @"%windir%\system32\SecurityHealthSystray.exe", Source = "모든 사용자 · 레지스트리", AllUsers = true, Enabled = true },
+                new StartItem { Name = "RtkAudUService", Command = @"""C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64\RtkAudUService64.exe"" -background", Source = "모든 사용자 · 레지스트리", AllUsers = true, Enabled = true },
+                new StartItem { Name = "Adobe Updater Startup Utility", Command = @"""C:\Program Files (x86)\Common Files\Adobe\OOBE\PDApp\UWA\UpdaterStartupUtility.exe""", Source = "모든 사용자 · 레지스트리 (32비트)", AllUsers = true, Enabled = false },
+                new StartItem { Name = "OneNote로 보내기", Command = @"C:\Users\minji\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\OneNote로 보내기.lnk", Source = "사용자 · 시작 프로그램 폴더", Folder = true, Enabled = true },
+            };
             _appsLoaded = true;
             foreach (var a in Apps.All)
             {
