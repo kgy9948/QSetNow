@@ -389,8 +389,12 @@ namespace QSetNow
         }
 
         /// <summary>앱 제거 (모든 사용자 + 새 사용자에게도 설치되지 않게). null = 성공</summary>
+        /// <summary>마지막 제거의 경고 (성공했지만 일부 단계가 안 됨). 없으면 null</summary>
+        public static string Warn;
+        static bool StillThere(string q) { PS("@(Get-AppxPackage -AllUsers -Name '" + q + "').Count", out var c); return (c ?? "").Trim() != "0"; }
         public static string RemoveApp(AppPkg a)
         {
+            Warn = null;
             var e0 = RemoveCore(a);
             if (e0 == null) Remember(a);
             return e0;
@@ -413,8 +417,13 @@ namespace QSetNow
                     if (OneDriveExe != null) Apps.Run("uninstall --id Microsoft.OneDrive --silent --accept-source-agreements --disable-interactivity", out _, 300000);
                     return OneDriveExe == null ? null : "OneDrive 를 지우지 못했습니다";
                 default:
-                    var e = PS("Get-AppxPackage -AllUsers -Name '" + a.Name.Replace("'", "''") + "' | Remove-AppxPackage -AllUsers -EA Stop; Get-AppxProvisionedPackage -Online | ? DisplayName -eq '" + a.Name.Replace("'", "''") + "' | Remove-AppxProvisionedPackage -Online -EA SilentlyContinue | Out-Null", out var o, 300000);
-                    return e == null ? null : FirstLine(e);
+                    string q = a.Name.Replace("'", "''");
+                    var e = PS("Get-AppxPackage -AllUsers -Name '" + q + "' | Remove-AppxPackage -AllUsers -EA Stop", out var o, 300000);
+                    if (e != null && StillThere(q)) return FirstLine(e);
+                    // 새 사용자에게 다시 설치되지 않게 (provisioned). 일부 PC 는 DISM 이 막혀 있음 → 제거 자체는 성공으로 보고 경고만
+                    if (PS("try { Get-AppxProvisionedPackage -Online -EA Stop | ? DisplayName -eq '" + q + "' | Remove-AppxProvisionedPackage -Online -EA Stop | Out-Null } catch { Write-Output $_.Exception.Message; exit 3 }", out var po, 300000) != null)
+                    { Warn = "새 사용자에게 다시 설치되지 않게 하는 단계는 이 PC 에서 막혀 있습니다 (지금 있는 사용자에게서는 지웠습니다)."; Kit.Log("provisioned 제거 실패 " + a.Name + ": " + FirstLine(po ?? "")); }
+                    return null;
             }
         }
         static string FirstLine(string s) { var l = s.Split('\n').Select(x => x.Trim()).FirstOrDefault(x => x.Length > 0) ?? s; return l.Length > 200 ? l.Substring(0, 200) + "…" : l; }

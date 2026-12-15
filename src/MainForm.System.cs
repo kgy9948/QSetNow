@@ -254,16 +254,16 @@ namespace QSetNow
                     b.Body.Controls.Add(new Label { AutoSize = true, ForeColor = t.Warn, BackColor = Color.Transparent, Font = new Font(t.Font, FontStyle.Bold), Margin = new Padding(0, 0, 0, T.Dpi(8)),
                         Text = I18n.T("주의 — 지우면 영향이 있는 앱:") + "\n" + string.Join("\n", risky.Select(a => "· " + I18n.T(a.Display) + ": " + I18n.T(Adv.NoteOf(a.Name) ?? ""))) });
                 }) != 0) return;
-                var fails = new List<string>();
+                var fails = new List<string>(); string warn = null;
                 Dialogs.Progress(this, "앱 제거", async (pr, ct) =>
                 {
                     await Task.Run(() =>
                     {
-                        for (int i = 0; i < sel.Count; i++) { pr(i / (double)sel.Count, I18n.F("({0}/{1}) {2} 지우는 중…", i + 1, sel.Count, I18n.T(sel[i].Display))); var err = Adv.RemoveApp(sel[i]); if (err != null) fails.Add(I18n.T(sel[i].Display) + ": " + I18n.T(err)); else _ppick.Remove(sel[i].Name); }
+                        for (int i = 0; i < sel.Count; i++) { pr(i / (double)sel.Count, I18n.F("({0}/{1}) {2} 지우는 중…", i + 1, sel.Count, I18n.T(sel[i].Display))); var err = Adv.RemoveApp(sel[i]); if (err != null) fails.Add(I18n.T(sel[i].Display) + ": " + I18n.T(err)); else { _ppick.Remove(sel[i].Name); if (Adv.Warn != null) warn = Adv.Warn; } }
                     });
                 }, false);
                 if (fails.Count > 0) Dialogs.Error(this, string.Join("\n", fails));
-                else Banner(I18n.F("{0}개 앱을 지웠습니다.", sel.Count) + (sel.Any(a => a.Kind == "copilot") ? " " + I18n.T("Copilot 은 로그아웃 후 완전히 사라집니다.") : ""), ("닫기", () => Banner(null), false));
+                else Banner(I18n.F("{0}개 앱을 지웠습니다.", sel.Count) + (sel.Any(a => a.Kind == "copilot") ? " " + I18n.T("Copilot 은 로그아웃 후 완전히 사라집니다.") : "") + (warn != null ? " " + I18n.T(warn) : ""), ("닫기", () => Banner(null), false));
                 Load();
             };
             undo.Click += (s, e) =>

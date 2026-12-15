@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1 — 2026-12-15
+- 블로트웨어 삭제: 일부 PC 에서 DISM(새 사용자용 앱 목록) 접근이 막혀 있으면 앱을 지우고도 '실패' 로 나오던 문제 고침 — 지금 있는 사용자에게서 지워졌으면 성공으로 보고, 새 사용자용 단계만 경고로 알림 (되돌리기 목록에도 기록)
+
 ## 1.2.0 — 2026-12-15
 - 필수 프로그램 37종 → 122종: 오픈 소스 위주로 크게 늘림 — ArtCraft(+ PhotoCraft · VectorCraft · FilmCraft · PdfCraft · ArtCraft Launcher) · Krita · GIMP · Inkscape · Blender · FreeCAD · darktable · Kdenlive · Shotcut · Audacity · HandBrake · ONLYOFFICE · SumatraPDF · KeePassXC · Bitwarden · VeraCrypt · Signal · Thunderbird · LibreWolf · VSCodium · GitHub Desktop · CrystalDiskInfo · Rufus · Ventoy 등. 새 분류: 시스템 도구 · 보안 · 그래픽 · 디자인 · 3D · 제작. 오픈 소스는 [오픈 소스] 표시
 - **Windows 블로트웨어 삭제** 메뉴 새로 만듦 (고급 시스템 › 앱 제거를 옮기고 강화)

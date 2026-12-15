@@ -117,7 +117,7 @@ namespace QSetNow
                 if (dry) { Cli.Out(I18n.F("[미리 보기] 지울 앱: {0} ({1}) · {2}", I18n.T(x.Display), x.Name, Risk(x))); continue; }
                 if (!Kit.IsAdmin) { Cli.Err(I18n.T("관리자 권한이 필요합니다.")); return 1; }
                 var e = Adv.RemoveApp(x);
-                if (e != null) { Cli.Err(I18n.T(x.Display) + ": " + I18n.T(e)); rc = 1; } else Cli.Out(I18n.F("지웠습니다: {0}", I18n.T(x.Display)));
+                if (e != null) { Cli.Err(I18n.T(x.Display) + ": " + I18n.T(e)); rc = 1; } else { Cli.Out(I18n.F("지웠습니다: {0}", I18n.T(x.Display))); if (Adv.Warn != null) Cli.Err(I18n.T(Adv.Warn)); }
             }
             return rc;
         }
