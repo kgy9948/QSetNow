@@ -28,6 +28,7 @@ namespace QSetNow
             AddFillPage("apps", "프로그램", "", BuildApps);
             AddPage("drivers", "드라이버", "", BuildDrivers);
             AddFillPage("tweaks", "최적화", "", BuildTweaks);
+            AddFillPage("debloat", "블로트웨어 삭제", "", BuildDebloat);
             AddFillPage("startup", "시작 프로그램", "", BuildStartup);
             AddFillPage("system", "고급 시스템", "", BuildSystem);
             AddSettingsPage();
@@ -42,9 +43,10 @@ namespace QSetNow
 
             int n = 1;
             foreach (var (key, title, desc) in new[] {
-                ("apps", "필수 프로그램 설치", "메신저 · 게임 런처 · 브라우저 · 유틸리티를 골라 한 번에 설치하고, 이미 있는 프로그램은 최신으로 업데이트합니다."),
+                ("apps", "필수 프로그램 설치", "메신저 · 게임 런처 · 브라우저 · 유틸리티 · 그래픽 · 개발 도구 등 120여 종(오픈 소스 다수)을 골라 한 번에 설치하고, 이미 있는 프로그램은 최신으로 업데이트합니다."),
                 ("drivers", "드라이버 확인", "그래픽 드라이버, Windows Update 의 드라이버, 문제가 있는 장치를 확인합니다."),
-                ("tweaks", "Windows 최적화", "게임 · 작업 · 사무 용도에 맞춰 설정을 바꿉니다. 바꾼 설정은 언제든 되돌릴 수 있습니다.") })
+                ("tweaks", "Windows 최적화", "게임 · 작업 · 사무 용도에 맞춰 설정을 바꿉니다. 바꾼 설정은 언제든 되돌릴 수 있습니다."),
+                ("debloat", "Windows 블로트웨어 삭제", "Edge · Copilot · OneDrive · Xbox · Clipchamp · 뉴스 · 팁 · Teams 처럼 기본으로 깔린 앱을 골라 지웁니다. 위험한 항목은 경고하고, 지운 앱은 되돌릴 수 있습니다.") })
             {
                 var c = new TCard(I18n.F("{0}. {1}", n++, I18n.T(title)), desc);
                 string st = key == "apps" ? AppsStatus() : key == "tweaks" ? I18n.F("{0}개 적용됨 · 전체 {1}개", Tweaks.All.Count(x => SafeOn(x)), Tweaks.All.Count) : key == "drivers" && _bad != null ? (_bad.Count == 0 ? I18n.T("문제 있는 장치 없음") : I18n.F("문제 있는 장치 {0}개", _bad.Count)) : null;
@@ -152,7 +154,7 @@ namespace QSetNow
                     foreach (var a in g)
                     {
                         string st = !_appsLoaded ? (_appsLoading ? I18n.T("확인 중…") : "") : a.Update ? I18n.T("업데이트 있음") : a.Installed ? I18n.T("설치됨") : I18n.T("설치 안 됨");
-                        rows.Add(new TRow(a, I18n.T(a.Name), st, a.Version ?? "", I18n.T(a.Desc)) { Checked = _picked.Contains(a.Id), Fore = a.Update ? t.Warn : a.Installed ? (Color?)t.SubText : null });
+                        rows.Add(new TRow(a, I18n.T(a.Name), st, a.Version ?? "", (a.Oss ? "[" + I18n.T("오픈 소스") + "] " : "") + I18n.T(a.Desc)) { Checked = _picked.Contains(a.Id), Fore = a.Update ? t.Warn : a.Installed ? (Color?)t.SubText : null });
                     }
                 }
                 list.SetRows(rows);

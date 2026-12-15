@@ -326,7 +326,7 @@ Copilot+ PC 의 Recall 이 화면을 저장하지 않게 합니다.	Keeps Recall
 추천 앱 자동 설치 막기	Block automatic installs of suggested apps
 Windows 가 캔디 크러시 같은 추천 앱을 몰래 설치하는 '소비자 기능' 을 끕니다.	Turns off the 'consumer features' that quietly install suggested apps like Candy Crush.
 OneDrive 사용 막기 (정책)	Block OneDrive (policy)
-OneDrive 가 파일을 동기화하지 못하게 합니다. 앱 자체를 지우려면 '앱 제거' 를 쓰세요.	Keeps OneDrive from syncing files. To remove the app itself, use 'Remove apps'.
+OneDrive 가 파일을 동기화하지 못하게 합니다. 앱 자체를 지우려면 '블로트웨어 삭제' 를 쓰세요.	Keeps OneDrive from syncing files. To remove the app itself, use 'Remove bloatware'.
 잠금 화면 건너뛰기	Skip the lock screen
 켜거나 잠금을 풀 때 사진 화면 없이 바로 로그인 화면이 나옵니다.	Goes straight to the sign-in screen without the picture screen when starting or unlocking.
 최대 절전 모드 끄기	Turn off hibernation
@@ -543,3 +543,163 @@ QSetNow 를 지웁니다.	Removing QSetNow.
 정책 적용	Apply policy
 옵션 적용	Apply options
 '업데이트를 알림만' 과 '자동 업데이트 끄기' 는 같은 정책이라 하나만 고르세요.	'Notify only' and 'Turn off automatic updates' set the same policy — pick one.
+종단 간 암호화 메신저	End-to-end encrypted messenger
+메일 · 일정 프로그램	Mail and calendar
+GOG 게임 런처 (DRM 없는 게임)	GOG launcher (DRM-free games)
+Epic · GOG · Amazon 게임을 한곳에서	Epic, GOG and Amazon games in one place
+모든 게임 런처를 하나로 모으는 라이브러리	One library for all your game launchers
+마인크래프트 공식 런처	Official Minecraft launcher
+마인크래프트 여러 인스턴스 · 모드 관리	Minecraft instances and mods
+개인 정보 보호를 강화한 Firefox	Privacy-hardened Firefox
+세로 탭 · 깔끔한 Firefox 기반 브라우저	Clean Firefox-based browser with vertical tabs
+기능 많은 Chromium 브라우저	Feature-rich Chromium browser
+게이머용 브라우저	Browser for gamers
+익명 브라우저	Anonymous browser
+WebView2 런타임	WebView2 Runtime
+많은 앱이 쓰는 웹 화면 구성 요소 (Edge 를 지웠다면 꼭 확인)	Web view component many apps need (check this if you removed Edge)
+Windows 11 메뉴에 맞춘 7-Zip	7-Zip with Windows 11 menus
+다양한 형식을 지원하는 압축 프로그램	Archiver for many formats
+키보드로 앱 · 파일 빠르게 실행	Launch apps and files from the keyboard
+가벼운 화면 캡처	Lightweight screenshots
+캡처 후 바로 그리기 · 표시	Screenshot and annotate
+같은 와이파이의 휴대폰 · PC 와 파일 주고받기	Share files with phones and PCs on the same Wi-Fi
+광고 없는 토렌트 프로그램	Ad-free torrent client
+단축키 · 자동화 스크립트	Hotkeys and automation scripts
+앱별 볼륨 조절 (작업 표시줄)	Per-app volume (taskbar)
+모니터 밝기 조절	Monitor brightness control
+작업 표시줄 투명하게	Transparent taskbar
+시스템 도구	System tools
+SSD · HDD 건강 상태 확인	SSD and HDD health
+디스크 속도 측정	Disk benchmark
+CPU · 메인보드 · 메모리 정보	CPU, motherboard and memory info
+하드웨어 정보 · 온도 · 센서	Hardware info, temperatures and sensors
+그래픽 카드 모니터링 · 오버클럭	GPU monitoring and overclocking
+디스크 용량을 차지하는 파일 찾기	Find what fills your disk
+임시 파일 · 캐시 정리	Clean temp files and caches
+프로그램 여러 개 한 번에 깨끗이 삭제	Cleanly uninstall many programs at once
+Windows 설치 USB 만들기	Make Windows install USBs
+USB 하나에 여러 ISO 넣고 부팅	Boot many ISOs from one USB
+파일 · 폴더 비교	Compare files and folders
+오프라인 비밀번호 관리자	Offline password manager
+동기화되는 비밀번호 관리자	Syncing password manager
+드라이브 · 파일 암호화	Drive and file encryption
+가벼운 고전 동영상 플레이어	Light classic video player
+가벼운 음악 플레이어	Light music player
+녹음 · 오디오 편집	Recording and audio editing
+동영상 변환 · 압축	Video conversion and compression
+동영상 편집	Video editing
+쉬운 동영상 편집	Easy video editing
+음악 파일 태그 정리	Music tagging
+명령줄 영상 · 음성 변환 도구	Command-line audio/video converter
+명령줄 동영상 내려받기 도구	Command-line video downloader
+그래픽 · 디자인	Graphics & design
+AI 이미지 · 영상 제작 도구 (2D 구성 · 3D 장면)	AI image and video creation (2D compose, 3D scenes)
+Craft 앱(PhotoCraft · VectorCraft 등) 설치 · 업데이트	Install and update Craft apps (PhotoCraft, VectorCraft…)
+레이어 · PSD 를 지원하는 사진 편집 (ArtCraft)	Photo editing with layers and PSD (ArtCraft)
+벡터 일러스트 (ArtCraft)	Vector illustration (ArtCraft)
+동영상 편집 · 색 · 소리 (ArtCraft)	Video editing, color and sound (ArtCraft)
+디지털 페인팅 · 일러스트	Digital painting and illustration
+사진 편집 (포토샵 대안)	Photo editing (Photoshop alternative)
+벡터 그래픽 (일러스트레이터 대안)	Vector graphics (Illustrator alternative)
+쉬운 사진 편집 (무료)	Easy photo editing (free)
+그림판처럼 쉬운 이미지 편집	Paint-like simple image editor
+RAW 사진 현상 (라이트룸 대안)	RAW photo development (Lightroom alternative)
+AI 이미지 확대 (화질 개선)	AI image upscaling
+순서도 · 다이어그램	Flowcharts and diagrams
+3D · 제작	3D & creation
+3D 모델링 · 애니메이션 · 렌더링	3D modeling, animation and rendering
+3D CAD 설계	3D CAD
+3D 프린터 슬라이서	3D printer slicer
+게임 엔진	Game engine
+Unity 게임 엔진 설치 · 관리	Install and manage Unity
+아주 가벼운 PDF · 전자책 뷰어	Very light PDF and e-book viewer
+MS 오피스와 비슷한 무료 오피스	Free office suite similar to MS Office
+PDF 정리 · 합치기 · 나누기 (ArtCraft)	Organize, merge and split PDFs (ArtCraft)
+메모 · 노트 (동기화 · 마크다운)	Notes (sync, Markdown)
+마크다운 노트 · 지식 관리	Markdown notes and knowledge base
+노트 · 협업 문서	Notes and shared docs
+암기 카드 (간격 반복 학습)	Flashcards (spaced repetition)
+전자책 관리 · 변환	E-book library and conversion
+추적 기능을 뺀 오픈 소스 VS Code	Open-source VS Code without telemetry
+터미널 코드 편집기	Terminal code editor
+Git 을 쉽게 쓰는 GitHub 앱	GitHub app that makes Git easy
+러스트 도구 설치 관리자	Rust toolchain installer
+Go 프로그래밍 언어	Go programming language
+C · C++ 빌드 도구	C/C++ build tool
+컨테이너 개발 환경	Container development
+SFTP · FTP 파일 전송	SFTP and FTP transfers
+SSH 터미널	SSH terminal
+.NET 데스크톱 런타임 9	.NET Desktop Runtime 9
+최신 .NET 프로그램용	For newer .NET programs
+오픈 소스	Open source
+블로트웨어 삭제	Remove bloatware
+Windows 블로트웨어 삭제	Remove Windows bloatware
+메신저 · 게임 런처 · 브라우저 · 유틸리티 · 그래픽 · 개발 도구 등 120여 종(오픈 소스 다수)을 골라 한 번에 설치하고, 이미 있는 프로그램은 최신으로 업데이트합니다.	Pick from 120+ programs (many open source) — messengers, game launchers, browsers, utilities, graphics and dev tools — install them at once and update the ones you already have.
+Edge · Copilot · OneDrive · Xbox · Clipchamp · 뉴스 · 팁 · Teams 처럼 기본으로 깔린 앱을 골라 지웁니다. 위험한 항목은 경고하고, 지운 앱은 되돌릴 수 있습니다.	Pick and remove preinstalled apps like Edge, Copilot, OneDrive, Xbox, Clipchamp, News, Tips and Teams. Risky items are flagged and removed apps can be restored.
+Windows 에 기본으로 깔린 앱(Edge · Copilot · OneDrive · Xbox · Clipchamp · 뉴스 · 날씨 · 팁 · Cortana · Teams 등)을 골라 모든 사용자에게서 지우고, 새 사용자에게도 설치되지 않게 합니다. 노란색은 주의, 빨간색은 위험 항목입니다. 지운 앱은 '되돌리기' 로 다시 설치할 수 있습니다.	Remove preinstalled apps (Edge, Copilot, OneDrive, Xbox, Clipchamp, News, Weather, Tips, Cortana, Teams…) for all users and keep them off new accounts. Yellow means caution, red means risky. Use 'Restore' to reinstall removed apps.
+앱	App
+영향	Impact
+추천 항목 체크	Check recommended
+'되돌리기' 로 winget 다시 설치 · WebView2 는 남김	Reinstall with 'Restore' (winget) · keeps WebView2
+파일은 지우지 않음 · winget 으로 다시 설치	Files are kept · reinstall with winget
+정책 되돌리기 + Store 에서 다시 설치	Revert policy + reinstall from Store
+⚠ 위험: 위젯 · 검색 · 도움말 등 Windows 일부 기능 영향	⚠ Risky: affects Widgets, Search, Help and other Windows features
+Copilot 앱을 지우고 정책 · 작업 표시줄 단추까지 끕니다	Removes the Copilot app and turns off its policy and taskbar button
+클라우드 동기화가 멈춥니다	Cloud sync stops
+지워도 괜찮습니다	Safe to remove
+Microsoft 프로그램 (Edge · Copilot · OneDrive)	Microsoft programs (Edge · Copilot · OneDrive)
+지워도 되는 기본 앱 (추천)	Safe-to-remove built-in apps (recommended)
+주의: 지우면 영향이 있는 앱	Caution: removing these has side effects
+되돌릴 수 있는 앱 {0}개	{0} apps can be restored
+주의 — 지우면 영향이 있는 앱:	Caution — removing these has side effects:
+Copilot 은 로그아웃 후 완전히 사라집니다.	Copilot is fully gone after you sign out.
+되돌릴 앱이 없습니다. (QSetNow 로 지운 앱만 여기에 나옵니다.)	Nothing to restore. (Only apps removed with QSetNow appear here.)
+다시 설치할 앱을 고르세요. Edge · OneDrive 는 winget 으로 설치하고, 나머지는 Microsoft Store 의 앱 페이지가 열립니다 ('받기' 를 누르세요).	Pick an app to reinstall. Edge and OneDrive install with winget; other apps open their Microsoft Store page (press 'Get').
+{0} 다시 설치 중…	Reinstalling {0}…
+{0}: 다시 설치를 시작했습니다.	{0}: reinstall started.
+Microsoft Edge 제거 — 위험	Remove Microsoft Edge — risky
+Edge 제거	Remove Edge
+경고: Edge 는 Windows 의 일부입니다. 지우면 아래 문제가 생길 수 있습니다.	Warning: Edge is part of Windows. Removing it can cause the problems below.
+· 위젯 · 검색 · 시작 메뉴의 웹 결과 · 도움말 · 일부 설정 링크가 열리지 않거나 오류가 납니다\n· 새 Outlook · Teams · Microsoft 365 등 웹 기반 앱 일부가 제대로 동작하지 않을 수 있습니다\n· PDF 를 Edge 로 열던 경우 다른 PDF 뷰어가 필요합니다\n· Windows Update · Edge 업데이트가 Edge 를 다시 설치할 수 있습니다 (고급 시스템 › 'Edge 다시 설치 막기')\n· 이 Windows 빌드가 Edge 제거를 막고 있으면 실패할 수 있습니다\n· WebView2 런타임은 지우지 않습니다 — 많은 앱(카카오톡 · Teams · 게임 런처 등)이 WebView2 를 씁니다	· Widgets, Search, web results in Start, Help and some Settings links may fail to open or show errors\n· Some web-based apps such as new Outlook, Teams and Microsoft 365 may not work properly\n· If you opened PDFs with Edge you will need another PDF viewer\n· Windows Update or Edge Update may reinstall Edge (Advanced system › 'Block Edge from reinstalling')\n· It can fail if this Windows build blocks Edge removal\n· The WebView2 runtime is not removed — many apps (KakaoTalk, Teams, game launchers…) use WebView2
+다른 브라우저가 설치되어 있지 않습니다! '프로그램' 에서 Chrome · Firefox 등을 먼저 설치하세요.	No other browser is installed! Install Chrome, Firefox or another browser from 'Programs' first.
+되돌리기: 이 화면의 '되돌리기' 또는 winget install Microsoft.Edge	To undo: 'Restore' on this page, or winget install Microsoft.Edge
+위험을 이해했고 Edge 를 지우겠습니다	I understand the risk and want to remove Edge
+지울 수 있는 Windows 기본 앱 (추천 · 주의 · 위험 표시, 아무것도 바꾸지 않음)	Removable built-in Windows apps (recommended / caution / risky; changes nothing)
+앱 제거 (관리자). --dry-run 은 무엇을 지울지만 보여 줌	Remove apps (admin). --dry-run only shows what would be removed
+QSetNow 로 지운 앱 (되돌리기 목록)	Apps removed with QSetNow (restore list)
+종류	Kind
+위험	Risky
+주의	Caution
+추천	Recommended
+구분	Class
+패키지 이름을 주세요 (qsetnow debloat list).	Give package names (qsetnow debloat list).
+설치되어 있지 않거나 지울 수 없는 앱: {0}	Not installed or not removable: {0}
+경고: {0} — {1}	Warning: {0} — {1}
+[미리 보기] 지울 앱: {0} ({1}) · {2}	[dry run] would remove: {0} ({1}) · {2}
+지웠습니다: {0}	Removed: {0}
+빠른 지원	Quick Assist
+금융	Money
+스포츠	Sports
+여행	Travel
+요리	Food & Drink
+건강	Health & Fitness
+휴대폰 연결 (교차 장치)	Phone Link (Cross Device)
+Copilot 공급자	Copilot provider
+위젯 · 검색 · 도움말 링크 등 Windows 일부 기능이 영향을 받습니다	Some Windows features such as Widgets, Search and Help links are affected
+Xbox · Game Pass · 일부 PC 게임 로그인이 안 될 수 있습니다	Xbox, Game Pass and some PC game sign-ins may stop working
+Xbox 로그인 · 친구 창을 쓰는 게임이 영향을 받을 수 있습니다	Games using Xbox sign-in or friends UI may be affected
+Win+G 게임 바 · 게임 녹화 · 캡처가 사라집니다	Removes the Win+G Game Bar, game recording and capture
+Game Pass PC 게임 설치 · 실행에 필요합니다	Needed to install and run Game Pass PC games
+휴대폰 알림 · 사진 연결을 쓰면 지우지 마세요	Keep it if you use phone notifications or photos
+휴대폰 연결 · 근거리 공유 기능이 영향을 받습니다	Phone Link and Nearby Share are affected
+기본 사진 보기 · 다른 뷰어를 먼저 설치하세요	Default photo viewer · install another viewer first
+자주 쓰는 기본 도구입니다	A commonly used built-in tool
+Win+Shift+S 화면 캡처가 사라집니다	Removes Win+Shift+S screen capture
+웹캠 확인 · 촬영 앱입니다	App for checking and using your webcam
+명령 프롬프트 · PowerShell 창이 옛 콘솔로 바뀝니다	Command Prompt and PowerShell fall back to the old console
+기본 음악 · 동영상 플레이어 · 다른 플레이어를 먼저 설치하세요	Default music/video player · install another player first
+알람 · 타이머 · 집중 세션이 사라집니다	Removes alarms, timers and focus sessions
+메모가 저장돼 있으면 먼저 옮기세요	Move any saved notes out first
+원격 지원을 받을 때 씁니다	Used to get remote help
+새 Outlook 으로 메일을 쓰면 지우지 마세요	Keep it if you use new Outlook for mail
+회사 · 학교 Teams 를 쓰면 지우지 마세요	Keep it if you use work or school Teams

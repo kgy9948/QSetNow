@@ -90,7 +90,7 @@ namespace QSetNow
                 Vals = new[] { R(LM, @"SOFTWARE\Policies\Microsoft\Dsh", "AllowNewsAndInterests", 0) } },
             new Tweak { Id = "a.f.consumer", Cat = "AI · 기능", Name = "추천 앱 자동 설치 막기", Desc = "Windows 가 캔디 크러시 같은 추천 앱을 몰래 설치하는 '소비자 기능' 을 끕니다.",
                 Vals = new[] { R(LM, @"SOFTWARE\Policies\Microsoft\Windows\CloudContent", "DisableWindowsConsumerFeatures", 1), R(CU, @"Software\Policies\Microsoft\Windows\CloudContent", "DisableWindowsSpotlightFeatures", 1) } },
-            new Tweak { Id = "a.f.onedrive", Cat = "AI · 기능", Name = "OneDrive 사용 막기 (정책)", Desc = "OneDrive 가 파일을 동기화하지 못하게 합니다. 앱 자체를 지우려면 '앱 제거' 를 쓰세요.",
+            new Tweak { Id = "a.f.onedrive", Cat = "AI · 기능", Name = "OneDrive 사용 막기 (정책)", Desc = "OneDrive 가 파일을 동기화하지 못하게 합니다. 앱 자체를 지우려면 '블로트웨어 삭제' 를 쓰세요.",
                 Vals = new[] { R(LM, @"SOFTWARE\Policies\Microsoft\Windows\OneDrive", "DisableFileSyncNGSC", 1) } },
             new Tweak { Id = "a.f.lock", Cat = "AI · 기능", Name = "잠금 화면 건너뛰기", Desc = "켜거나 잠금을 풀 때 사진 화면 없이 바로 로그인 화면이 나옵니다.",
                 Vals = new[] { R(LM, @"SOFTWARE\Policies\Microsoft\Windows\Personalization", "NoLockScreen", 1) } },
@@ -245,7 +245,7 @@ namespace QSetNow
         };
 
         // ═══════════ 앱 제거 ═══════════
-        public sealed class AppPkg { public string Name, Full, Display, Kind; public bool Suggest; }   // Kind: appx · edge · onedrive
+        public sealed class AppPkg { public string Name, Full, Display, Kind, Pfn; public bool Suggest; public int Risk; }   // Kind: appx · edge · onedrive · copilot.  Risk: 0 안전 · 1 주의 · 2 위험
 
         /// <summary>지워도 되는 기본 앱 (패키지 이름 앞부분 → 표시 이름)</summary>
         public static readonly Dictionary<string, string> Bloat = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -263,10 +263,35 @@ namespace QSetNow
             ["Microsoft.Wallet"] = "Wallet", ["Microsoft.Messaging"] = "메시지", ["Microsoft.Microsoft3DViewer"] = "3D 뷰어", ["Microsoft.Office.OneNote"] = "OneNote (Store)",
             ["Microsoft.WindowsCamera"] = "카메라", ["Microsoft.Windows.Photos"] = "사진", ["Microsoft.Paint"] = "그림판", ["Microsoft.ScreenSketch"] = "캡처 도구",
             ["Microsoft.WindowsCalculator"] = "계산기", ["Microsoft.WindowsNotepad"] = "메모장", ["Microsoft.WindowsTerminal"] = "터미널",
+            ["MicrosoftCorporationII.QuickAssist"] = "빠른 지원", ["Microsoft.MicrosoftJournal"] = "Journal", ["MicrosoftCorporationII.MicrosoftFamily"] = "Microsoft Family",
+            ["Microsoft.MSPaint"] = "Paint 3D", ["Microsoft.Office.Sway"] = "Sway", ["Microsoft.MicrosoftPCManager"] = "PC Manager", ["Microsoft.BingFinance"] = "금융",
+            ["Microsoft.BingSports"] = "스포츠", ["Microsoft.BingTravel"] = "여행", ["Microsoft.BingFoodAndDrink"] = "요리", ["Microsoft.BingHealthAndFitness"] = "건강",
+            ["MicrosoftWindows.CrossDevice"] = "휴대폰 연결 (교차 장치)", ["Microsoft.Windows.Ai.Copilot.Provider"] = "Copilot 공급자", ["Microsoft.WindowsCamera"] = "카메라",
         };
+        /// <summary>지우면 영향이 있는 앱: 1 = 주의 (노란색), 2 = 위험 (빨간색) · 설명</summary>
+        public static readonly Dictionary<string, (int lv, string note)> Risks = new Dictionary<string, (int, string)>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Microsoft.Edge"] = (2, "위젯 · 검색 · 도움말 링크 등 Windows 일부 기능이 영향을 받습니다"),
+            ["Microsoft.XboxIdentityProvider"] = (1, "Xbox · Game Pass · 일부 PC 게임 로그인이 안 될 수 있습니다"),
+            ["Microsoft.Xbox.TCUI"] = (1, "Xbox 로그인 · 친구 창을 쓰는 게임이 영향을 받을 수 있습니다"),
+            ["Microsoft.XboxGamingOverlay"] = (1, "Win+G 게임 바 · 게임 녹화 · 캡처가 사라집니다"),
+            ["Microsoft.GamingApp"] = (1, "Game Pass PC 게임 설치 · 실행에 필요합니다"),
+            ["Microsoft.YourPhone"] = (1, "휴대폰 알림 · 사진 연결을 쓰면 지우지 마세요"),
+            ["MicrosoftWindows.CrossDevice"] = (1, "휴대폰 연결 · 근거리 공유 기능이 영향을 받습니다"),
+            ["Microsoft.Windows.Photos"] = (1, "기본 사진 보기 · 다른 뷰어를 먼저 설치하세요"),
+            ["Microsoft.Paint"] = (1, "자주 쓰는 기본 도구입니다"), ["Microsoft.ScreenSketch"] = (1, "Win+Shift+S 화면 캡처가 사라집니다"),
+            ["Microsoft.WindowsCalculator"] = (1, "자주 쓰는 기본 도구입니다"), ["Microsoft.WindowsNotepad"] = (1, "자주 쓰는 기본 도구입니다"),
+            ["Microsoft.WindowsCamera"] = (1, "웹캠 확인 · 촬영 앱입니다"), ["Microsoft.WindowsTerminal"] = (1, "명령 프롬프트 · PowerShell 창이 옛 콘솔로 바뀝니다"),
+            ["Microsoft.ZuneMusic"] = (1, "기본 음악 · 동영상 플레이어 · 다른 플레이어를 먼저 설치하세요"),
+            ["Microsoft.WindowsAlarms"] = (1, "알람 · 타이머 · 집중 세션이 사라집니다"), ["Microsoft.MicrosoftStickyNotes"] = (1, "메모가 저장돼 있으면 먼저 옮기세요"),
+            ["MicrosoftCorporationII.QuickAssist"] = (1, "원격 지원을 받을 때 씁니다"), ["Microsoft.OutlookForWindows"] = (1, "새 Outlook 으로 메일을 쓰면 지우지 마세요"),
+            ["MSTeams"] = (1, "회사 · 학교 Teams 를 쓰면 지우지 마세요"),
+        };
+        public static int RiskOf(string name) => Risks.TryGetValue(name, out var r) ? r.lv : 0;
+        public static string NoteOf(string name) => Risks.TryGetValue(name, out var r) ? r.note : null;
         // 지우면 곤란한 것 (목록에서 뺌)
-        static readonly string[] Keep = { "Microsoft.WindowsStore", "Microsoft.StorePurchaseApp", "Microsoft.DesktopAppInstaller", "Microsoft.SecHealthUI", "Microsoft.VCLibs", "Microsoft.UI.Xaml", "Microsoft.NET", "Microsoft.WindowsAppRuntime", "Microsoft.HEIFImageExtension", "Microsoft.VP9VideoExtensions", "Microsoft.WebMediaExtensions", "Microsoft.WebpImageExtension", "Microsoft.HEVCVideoExtension", "Microsoft.AV1VideoExtension", "Microsoft.RawImageExtension", "MicrosoftWindows.Client", "Microsoft.ApplicationCompatibilityEnhancements", "Microsoft.Services.Store.Engagement", "Microsoft.Edge.GameAssist", "MicrosoftCorporationII.WinAppRuntime", "Microsoft.WidgetsPlatformRuntime", "Microsoft.Winget" };
-        static readonly string[] Starred = { "Clipchamp.Clipchamp", "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.BingSearch", "Microsoft.MicrosoftSolitaireCollection", "MicrosoftTeams", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.WindowsFeedbackHub", "Microsoft.WindowsMaps", "Microsoft.People", "Microsoft.MicrosoftOfficeHub", "Microsoft.Todos", "Microsoft.549981C3F5F10", "Microsoft.Windows.DevHome", "Microsoft.PowerAutomateDesktop", "Microsoft.MixedReality.Portal", "Microsoft.SkypeApp", "Microsoft.Wallet", "Microsoft.Messaging", "Microsoft.Microsoft3DViewer", "microsoft.windowscommunicationsapps" };
+        static readonly string[] Keep = { "Microsoft.WindowsStore", "Microsoft.StorePurchaseApp", "Microsoft.DesktopAppInstaller", "Microsoft.SecHealthUI", "Microsoft.VCLibs", "Microsoft.UI.Xaml", "Microsoft.NET", "Microsoft.WindowsAppRuntime", "Microsoft.HEIFImageExtension", "Microsoft.VP9VideoExtensions", "Microsoft.WebMediaExtensions", "Microsoft.WebpImageExtension", "Microsoft.HEVCVideoExtension", "Microsoft.AV1VideoExtension", "Microsoft.RawImageExtension", "MicrosoftWindows.Client", "Microsoft.ApplicationCompatibilityEnhancements", "Microsoft.Services.Store.Engagement", "Microsoft.Edge.GameAssist", "MicrosoftCorporationII.WinAppRuntime", "Microsoft.WidgetsPlatformRuntime", "Microsoft.Winget", "Microsoft.GamingServices", "Microsoft.LanguageExperiencePack", "Microsoft.Ink.Handwriting", "Microsoft.AVCEncoderVideoExtension", "Microsoft.MPEG2VideoExtension", "DolbyLaboratories.", "Microsoft.StartExperiencesApp", "Microsoft.OneDriveSync", "MicrosoftWindows.Client" };
+        static readonly string[] Starred = { "Clipchamp.Clipchamp", "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.BingSearch", "Microsoft.MicrosoftSolitaireCollection", "MicrosoftTeams", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.WindowsFeedbackHub", "Microsoft.WindowsMaps", "Microsoft.People", "Microsoft.MicrosoftOfficeHub", "Microsoft.Todos", "Microsoft.549981C3F5F10", "Microsoft.Windows.DevHome", "Microsoft.PowerAutomateDesktop", "Microsoft.MixedReality.Portal", "Microsoft.SkypeApp", "Microsoft.Wallet", "Microsoft.Messaging", "Microsoft.Microsoft3DViewer", "microsoft.windowscommunicationsapps", "Microsoft.Copilot", "Microsoft.Windows.Ai.Copilot.Provider", "Microsoft.MicrosoftJournal", "MicrosoftCorporationII.MicrosoftFamily", "Microsoft.MSPaint", "Microsoft.Office.Sway", "Microsoft.MicrosoftPCManager", "Microsoft.BingFinance", "Microsoft.BingSports", "Microsoft.BingTravel", "Microsoft.BingFoodAndDrink", "Microsoft.BingHealthAndFitness" };
 
         static string PS(string script, out string output, int ms = 120000)
         {
@@ -293,30 +318,94 @@ namespace QSetNow
             }
         }
 
-        /// <summary>설치된 앱 (Edge · OneDrive + 지울 수 있는 Store 앱)</summary>
+        /// <summary>설치된 앱 (Edge · OneDrive · Copilot + 지울 수 있는 Store 앱). 아무것도 바꾸지 않음</summary>
         public static List<AppPkg> ListApps(out string err)
         {
             var r = new List<AppPkg>();
-            if (EdgeExe != null) r.Add(new AppPkg { Name = "Microsoft.Edge", Full = "", Display = "Microsoft Edge", Kind = "edge" });
+            if (EdgeExe != null) r.Add(new AppPkg { Name = "Microsoft.Edge", Full = "", Display = "Microsoft Edge", Kind = "edge", Risk = 2 });
             if (OneDriveExe != null) r.Add(new AppPkg { Name = "Microsoft.OneDrive", Full = "", Display = "OneDrive", Kind = "onedrive", Suggest = true });
-            err = PS("Get-AppxPackage" + (Kit.IsAdmin ? " -AllUsers" : "") + " | ? { -not $_.IsFramework -and -not $_.NonRemovable -and $_.SignatureKind -eq 'Store' } | % { $_.Name + '|' + $_.PackageFullName }", out var o);
-            if (err != null) { err = "Store 앱 목록을 읽지 못했습니다: " + FirstLine(err); return r; }
+            err = PS("Get-AppxPackage" + (Kit.IsAdmin ? " -AllUsers" : "") + " | ? { -not $_.IsFramework -and -not $_.NonRemovable -and $_.SignatureKind -eq 'Store' } | % { $_.Name + '|' + $_.PackageFullName + '|' + $_.PackageFamilyName }", out var o);
+            if (err != null) err = "Store 앱 목록을 읽지 못했습니다: " + FirstLine(err);
+            var apps = new List<AppPkg>();
             foreach (var line in (o ?? "").Split('\n').Select(x => x.Trim()).Where(x => x.Contains("|")))
             {
                 var p = line.Split('|'); string n = p[0];
-                if (Keep.Any(k => n.StartsWith(k, StringComparison.OrdinalIgnoreCase)) || r.Any(x => x.Name == n)) continue;
+                if (Keep.Any(k => n.StartsWith(k, StringComparison.OrdinalIgnoreCase)) || apps.Any(x => x.Name == n)) continue;
                 string disp = Bloat.TryGetValue(n, out var d) ? d : n;
-                r.Add(new AppPkg { Name = n, Full = p[1], Display = disp, Kind = "appx", Suggest = Starred.Contains(n, StringComparer.OrdinalIgnoreCase) });
+                apps.Add(new AppPkg { Name = n, Full = p[1], Pfn = p.Length > 2 ? p[2] : null, Display = disp, Kind = "appx", Suggest = Starred.Contains(n, StringComparer.OrdinalIgnoreCase), Risk = RiskOf(n) });
             }
+            // Copilot: 앱이 있거나 정책으로 아직 꺼지지 않았으면 '지우기 + 끄기' 한 항목으로
+            var cop = apps.FirstOrDefault(x => x.Name.Equals("Microsoft.Copilot", StringComparison.OrdinalIgnoreCase));
+            if (cop != null || !CopilotOff) { if (cop != null) apps.Remove(cop); r.Add(new AppPkg { Name = "Microsoft.Copilot", Full = cop?.Full ?? "", Pfn = cop?.Pfn ?? "Microsoft.Copilot_8wekyb3d8bbwe", Display = "Copilot", Kind = "copilot", Suggest = true }); }
+            r.AddRange(apps);
             return r.OrderBy(x => x.Kind == "appx" ? 1 : 0).ThenBy(x => x.Suggest ? 0 : 1).ThenBy(x => x.Display, StringComparer.CurrentCultureIgnoreCase).ToList();
+        }
+
+        static Tweak CopilotPolicy => Policies.First(x => x.Id == "a.f.copilot");
+        public static bool CopilotOff { get { try { return CopilotPolicy.IsOn; } catch { return false; } } }
+
+        /// <summary>제거 기록 (되돌리기용) : appx:이름 → 패키지 패밀리 이름</summary>
+        public sealed class Removed { public string Name, Display, Kind, Pfn; }
+        public static List<Removed> RemovedList()
+        {
+            var r = new List<Removed>();
+            foreach (var kv in Tweaks.Backup.Where(x => x.Key.StartsWith("rm:")))
+            {
+                var v = (kv.Value as string ?? "").Split('|');
+                string name = kv.Key.Substring(3), kind = v.Length > 0 ? v[0] : "appx";
+                if (kind == "edge" && EdgeExe != null || kind == "onedrive" && OneDriveExe != null) continue;
+                r.Add(new Removed { Name = name, Kind = kind, Pfn = v.Length > 1 ? v[1] : "", Display = v.Length > 2 ? v[2] : name });
+            }
+            return r;
+        }
+        static void Remember(AppPkg a) { Tweaks.Backup["rm:" + a.Name] = a.Kind + "|" + (a.Pfn ?? "") + "|" + a.Display; Tweaks.SaveBackup(); }
+
+        /// <summary>되돌리기: Edge · OneDrive 는 winget, Store 앱은 Microsoft Store 의 앱 페이지를 연다. null = 성공</summary>
+        public static string Restore(Removed x)
+        {
+            string err = null;
+            switch (x.Kind)
+            {
+                case "edge": err = ReinstallEdge(); break;
+                case "onedrive": err = Apps.Run("install --id Microsoft.OneDrive -e --silent --accept-source-agreements --accept-package-agreements --disable-interactivity", out var o, 900000) == 0 || OneDriveExe != null ? null : FirstLine(o ?? "winget 실패"); break;
+                default:
+                    if (x.Kind == "copilot") Tweaks.Revert(CopilotPolicy);
+                    if (!string.IsNullOrEmpty(x.Pfn)) try { Process.Start(new ProcessStartInfo("ms-windows-store://pdp/?PFN=" + Uri.EscapeDataString(x.Pfn)) { UseShellExecute = true }); } catch (Exception ex) { err = ex.Message; }
+                    break;
+            }
+            if (err == null) { Tweaks.Backup.Remove("rm:" + x.Name); Tweaks.SaveBackup(); }
+            return err;
+        }
+
+        /// <summary>다른 브라우저가 있는지 (Edge 를 지우기 전 확인)</summary>
+        public static bool OtherBrowser
+        {
+            get
+            {
+                try { using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Clients\StartMenuInternet")) if (k != null && k.GetSubKeyNames().Any(n => n.IndexOf("Edge", StringComparison.OrdinalIgnoreCase) < 0 && n.IndexOf("IEXPLORE", StringComparison.OrdinalIgnoreCase) < 0)) return true; } catch { }
+                try { using (var k = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Clients\StartMenuInternet")) if (k != null && k.GetSubKeyNames().Any(n => n.IndexOf("Edge", StringComparison.OrdinalIgnoreCase) < 0)) return true; } catch { }
+                return false;
+            }
         }
 
         /// <summary>앱 제거 (모든 사용자 + 새 사용자에게도 설치되지 않게). null = 성공</summary>
         public static string RemoveApp(AppPkg a)
         {
+            var e0 = RemoveCore(a);
+            if (e0 == null) Remember(a);
+            return e0;
+        }
+        static string RemoveCore(AppPkg a)
+        {
             switch (a.Kind)
             {
                 case "edge": return RemoveEdge();
+                case "copilot":
+                    var pe = Tweaks.Apply(CopilotPolicy);
+                    try { using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced")) k.SetValue("ShowCopilotButton", 0, RegistryValueKind.DWord); } catch { }
+                    foreach (var n in new[] { "Microsoft.Copilot", "Microsoft.Windows.Ai.Copilot.Provider" })
+                        PS("Get-AppxPackage -AllUsers -Name '" + n + "' | Remove-AppxPackage -AllUsers -EA SilentlyContinue; Get-AppxProvisionedPackage -Online | ? DisplayName -eq '" + n + "' | Remove-AppxProvisionedPackage -Online -EA SilentlyContinue | Out-Null", out _, 300000);
+                    return pe;
                 case "onedrive":
                     foreach (var p in Process.GetProcessesByName("OneDrive")) try { p.Kill(); } catch { }
                     var setup = new[] { Path.Combine(Environment.SystemDirectory, "OneDriveSetup.exe"), Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), @"SysWOW64\OneDriveSetup.exe") }.FirstOrDefault(File.Exists);

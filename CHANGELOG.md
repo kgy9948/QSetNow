@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+- 필수 프로그램 37종 → 122종: 오픈 소스 위주로 크게 늘림 — ArtCraft(+ PhotoCraft · VectorCraft · FilmCraft · PdfCraft · ArtCraft Launcher) · Krita · GIMP · Inkscape · Blender · FreeCAD · darktable · Kdenlive · Shotcut · Audacity · HandBrake · ONLYOFFICE · SumatraPDF · KeePassXC · Bitwarden · VeraCrypt · Signal · Thunderbird · LibreWolf · VSCodium · GitHub Desktop · CrystalDiskInfo · Rufus · Ventoy 등. 새 분류: 시스템 도구 · 보안 · 그래픽 · 디자인 · 3D · 제작. 오픈 소스는 [오픈 소스] 표시
+- **Windows 블로트웨어 삭제** 메뉴 새로 만듦 (고급 시스템 › 앱 제거를 옮기고 강화)
+  - Edge 제거 전 빨간색 경고 창: 위젯 · 검색 · 도움말 · 웹 기반 앱 영향, 다시 설치될 수 있음, WebView2 는 남김, 다른 브라우저가 없으면 추가 경고. '위험을 이해했습니다' 를 체크해야 진행
+  - Copilot: 앱 삭제 + 정책으로 끄기 + 작업 표시줄 단추 숨기기를 한 번에
+  - 추천 · 주의(노란색: Xbox · 게임 바 · 사진 · 그림판 · 캡처 도구 등) · 위험(빨간색) 구분과 항목별 영향 설명
+  - 되돌리기: QSetNow 로 지운 앱 기록 → Edge · OneDrive 는 winget 으로, Store 앱은 Microsoft Store 페이지로 다시 설치
+  - 언어 팩 · 게임 서비스 · 코덱처럼 지우면 안 되는 패키지는 목록에서 뺌
+- CLI: `qsetnow debloat list` (아무것도 바꾸지 않음) · `debloat remove <패키지...> [--dry-run]` · `debloat removed`
+
 ## 1.1.1 — 2026-12-11
 - 설정 › 정보에 버그 리포트 버튼: 개인정보(사용자 이름 · 경로 · 이메일 · 토큰)를 가린 로그 ZIP 을 만들고, 기기 · 조건 · 오류 · 시각 · 원인 요약이 채워진 메일 창을 엽니다 (요약 복사도 가능)
 - 이메일 · X · 후원 버튼 추가 (후원은 웹사이트의 후원 안내로 연결)

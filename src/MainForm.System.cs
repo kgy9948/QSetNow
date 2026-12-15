@@ -15,7 +15,7 @@ namespace QSetNow
     {
         static int _sysTab;
         static readonly HashSet<string> _apick = new HashSet<string>();
-        static readonly string[] SysTabs = { "정책 · 기능", "서비스", "앱 제거", "보안 정책" };
+        static readonly string[] SysTabs = { "정책 · 기능", "서비스", "보안 정책" };
         const string SysDesc = "Windows Update · Edge · 서비스 · 보안 정책처럼 Windows 깊은 곳을 바꿉니다. 바꾸기 전 값을 저장해 두므로 되돌릴 수 있지만, 큰 변경 전에는 복원 지점을 만드세요.";
 
         Control BuildSystem()
@@ -24,8 +24,7 @@ namespace QSetNow
             switch (_sysTab)
             {
                 case 1: return BuildServices();
-                case 2: return BuildRemoveApps();
-                case 3: return CardHost(BuildSecPolicy);
+                case 2: return CardHost(BuildSecPolicy);
                 default: return BuildPolicies();
             }
         }
@@ -196,54 +195,65 @@ namespace QSetNow
             return page;
         }
 
-        // ═══════════ 앱 제거 ═══════════
+        // ═══════════ Windows 블로트웨어 삭제 ═══════════
         static List<Adv.AppPkg> _pkgs;
         static string _pkgErr;
         static readonly HashSet<string> _ppick = new HashSet<string>();
+        const string BloatDesc = "Windows 에 기본으로 깔린 앱(Edge · Copilot · OneDrive · Xbox · Clipchamp · 뉴스 · 날씨 · 팁 · Cortana · Teams 등)을 골라 모든 사용자에게서 지우고, 새 사용자에게도 설치되지 않게 합니다. 노란색은 주의, 빨간색은 위험 항목입니다. 지운 앱은 '되돌리기' 로 다시 설치할 수 있습니다.";
 
-        Control BuildRemoveApps()
+        Control BuildDebloat()
         {
             var t = T.Cur;
             var list = new TList { Checkable = true, Sortable = false };
-            list.Col("앱", 260).Col("패키지", 330).Col("메모", 360);
-            var page = ListFrame("고급 시스템", SysDesc, list, out var tools, out var status);
-            var rec = new TButton("지워도 되는 앱 체크", BtnKind.Normal, "");
+            list.Col("앱", 220).Col("영향", 400).Col("되돌리기", 340);
+            var page = ListFrame("Windows 블로트웨어 삭제", BloatDesc, list, out var tools, out var status);
+            var rec = new TButton("추천 항목 체크", BtnKind.Normal, "");
             var rm = new TButton("체크한 앱 제거", BtnKind.Danger, "");
-            var edge = new TButton("Edge 다시 설치", BtnKind.Normal, "");
+            var undo = new TButton("되돌리기", BtnKind.Normal, "");
             var re = new TButton("새로 고침", BtnKind.Normal, "");
-            tools.Controls.AddRange(new Control[] { SysSeg(), rec, rm, edge, re });
+            tools.Controls.AddRange(new Control[] { rec, rm, undo, RestoreBtn(), re });
+
+            string Undo(Adv.AppPkg a) => I18n.T(a.Kind == "edge" ? "'되돌리기' 로 winget 다시 설치 · WebView2 는 남김" : a.Kind == "onedrive" ? "파일은 지우지 않음 · winget 으로 다시 설치" : a.Kind == "copilot" ? "정책 되돌리기 + Store 에서 다시 설치" : "Microsoft Store 에서 다시 설치");
+            string Impact(Adv.AppPkg a) => a.Kind == "edge" ? I18n.T("⚠ 위험: 위젯 · 검색 · 도움말 등 Windows 일부 기능 영향") : a.Kind == "copilot" ? I18n.T("Copilot 앱을 지우고 정책 · 작업 표시줄 단추까지 끕니다") : a.Kind == "onedrive" ? I18n.T("클라우드 동기화가 멈춥니다") : Adv.NoteOf(a.Name) is string n ? (a.Risk >= 2 ? "⚠ " : "") + I18n.T(n) : a.Suggest ? I18n.T("지워도 괜찮습니다") : "";
 
             void Fill()
             {
                 if (_pkgs == null) { list.SetRows(new TRow[0]); status.Text = I18n.T("설치된 앱을 읽는 중…"); return; }
                 var rows = new List<TRow>();
-                foreach (var g in _pkgs.GroupBy(x => x.Kind == "appx" ? (x.Suggest ? 1 : 2) : 0))
+                foreach (var g in _pkgs.GroupBy(x => x.Kind != "appx" ? 0 : x.Risk > 0 ? 2 : x.Suggest ? 1 : 3).OrderBy(g => g.Key))
                 {
-                    rows.Add(new TRow(null, I18n.T(g.Key == 0 ? "Microsoft 프로그램" : g.Key == 1 ? "지워도 되는 기본 앱" : "기타 Store 앱")) { Header = true });
+                    rows.Add(new TRow(null, I18n.T(g.Key == 0 ? "Microsoft 프로그램" : g.Key == 1 ? "지워도 되는 기본 앱 (추천)" : g.Key == 2 ? "주의: 지우면 영향이 있는 앱" : "기타 Store 앱")) { Header = true });
                     foreach (var a in g)
-                    {
-                        string memo = a.Kind == "edge" ? I18n.T("WebView2 는 남깁니다 · 'Edge 다시 설치' 로 복구") : a.Kind == "onedrive" ? I18n.T("파일은 지우지 않습니다 · winget 으로 다시 설치") : I18n.T("Microsoft Store 에서 다시 설치");
-                        rows.Add(new TRow(a, I18n.T(a.Display), a.Kind == "appx" ? a.Name : "", memo) { Checked = _ppick.Contains(a.Name) });
-                    }
+                        rows.Add(new TRow(a, (a.Risk >= 2 ? "⚠ " : "") + I18n.T(a.Display), Impact(a), Undo(a)) { Checked = _ppick.Contains(a.Name), Fore = a.Risk >= 2 ? (Color?)t.Danger : a.Risk == 1 ? (Color?)t.Warn : null });
                 }
                 list.SetRows(rows);
-                status.Text = (_pkgErr != null ? I18n.T(_pkgErr) + " · " : "") + I18n.F("앱 {0}개 · {1}개 체크함", _pkgs.Count, _ppick.Count);
+                int nr = _demo ? 0 : Adv.RemovedList().Count;
+                status.Text = (_pkgErr != null ? I18n.T(_pkgErr) + " · " : "") + I18n.F("앱 {0}개 · {1}개 체크함", _pkgs.Count, _ppick.Count) + (nr > 0 ? " · " + I18n.F("되돌릴 수 있는 앱 {0}개", nr) : "");
                 rm.Enabled = _ppick.Count > 0 && Kit.IsAdmin;
+                undo.Enabled = Kit.IsAdmin && (nr > 0 || _demo);
             }
             async void Load()
             {
-                if (_demo) { _pkgs = new List<Adv.AppPkg> { new Adv.AppPkg { Name = "Microsoft.Edge", Display = "Microsoft Edge", Kind = "edge" }, new Adv.AppPkg { Name = "Microsoft.OneDrive", Display = "OneDrive", Kind = "onedrive", Suggest = true } };
-                    foreach (var n in new[] { "Clipchamp.Clipchamp", "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.WindowsFeedbackHub", "Microsoft.Todos" }) _pkgs.Add(new Adv.AppPkg { Name = n, Display = Adv.Bloat[n], Kind = "appx", Suggest = true });
-                    foreach (var n in new[] { "Microsoft.Paint", "Microsoft.WindowsCalculator", "Microsoft.WindowsNotepad" }) _pkgs.Add(new Adv.AppPkg { Name = n, Display = Adv.Bloat[n], Kind = "appx" });
+                if (_demo) { _pkgs = new List<Adv.AppPkg> { new Adv.AppPkg { Name = "Microsoft.Edge", Display = "Microsoft Edge", Kind = "edge", Risk = 2 }, new Adv.AppPkg { Name = "Microsoft.Copilot", Display = "Copilot", Kind = "copilot", Suggest = true }, new Adv.AppPkg { Name = "Microsoft.OneDrive", Display = "OneDrive", Kind = "onedrive", Suggest = true } };
+                    foreach (var n in new[] { "Clipchamp.Clipchamp", "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.GetHelp", "Microsoft.Getstarted", "Microsoft.549981C3F5F10", "MicrosoftTeams", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.WindowsFeedbackHub", "Microsoft.Todos" }) _pkgs.Add(new Adv.AppPkg { Name = n, Display = Adv.Bloat[n], Kind = "appx", Suggest = true });
+                    foreach (var n in new[] { "Microsoft.GamingApp", "Microsoft.XboxGamingOverlay", "Microsoft.XboxIdentityProvider", "Microsoft.Paint", "Microsoft.WindowsCalculator" }) _pkgs.Add(new Adv.AppPkg { Name = n, Display = Adv.Bloat[n], Kind = "appx", Risk = Adv.RiskOf(n) });
                     _ppick.Clear(); foreach (var x in _pkgs.Where(x => x.Suggest)) _ppick.Add(x.Name); Fill(); return; }
                 _pkgs = null; Fill(); var r = await Task.Run(() => { var l = Adv.ListApps(out var e); return (l, e); }); _pkgs = r.l; _pkgErr = r.e; if (!IsDisposed) Fill(); }
             list.CheckedChanged += () => { _ppick.Clear(); foreach (var r in list.CheckedRows) if (r.Tag is Adv.AppPkg a) _ppick.Add(a.Name); Fill(); };
-            rec.Click += (s, e) => { if (_pkgs == null) return; foreach (var a in _pkgs.Where(x => x.Suggest)) _ppick.Add(a.Name); Fill(); };
+            rec.Click += (s, e) => { if (_pkgs == null) return; foreach (var a in _pkgs.Where(x => x.Suggest && x.Risk == 0)) _ppick.Add(a.Name); Fill(); };
             rm.Click += (s, e) =>
             {
                 var sel = (_pkgs ?? new List<Adv.AppPkg>()).Where(a => _ppick.Contains(a.Name)).ToList();
                 if (sel.Count == 0 || _demo || !Kit.IsAdmin) return;
-                if (!Dialogs.Confirm(this, I18n.F("{0}개 앱을 모든 사용자에게서 지우고, 새 사용자에게도 설치되지 않게 합니다:\n{1}", sel.Count, string.Join("\n", sel.Select(a => "· " + I18n.T(a.Display)))), "제거", "취소", true)) return;
+                if (sel.Any(a => a.Kind == "edge") && !EdgeWarning()) { _ppick.Remove("Microsoft.Edge"); Fill(); return; }
+                var risky = sel.Where(a => a.Kind == "appx" && a.Risk > 0).ToList();
+                string text = I18n.F("{0}개 앱을 모든 사용자에게서 지우고, 새 사용자에게도 설치되지 않게 합니다:\n{1}", sel.Count, string.Join("\n", sel.Select(a => "· " + I18n.T(a.Display))));
+                if (Dialogs.Custom(this, I18n.T("앱 제거"), text, new[] { I18n.T("제거"), I18n.T("취소") }, b =>
+                {
+                    if (risky.Count == 0) return;
+                    b.Body.Controls.Add(new Label { AutoSize = true, ForeColor = t.Warn, BackColor = Color.Transparent, Font = new Font(t.Font, FontStyle.Bold), Margin = new Padding(0, 0, 0, T.Dpi(8)),
+                        Text = I18n.T("주의 — 지우면 영향이 있는 앱:") + "\n" + string.Join("\n", risky.Select(a => "· " + I18n.T(a.Display) + ": " + I18n.T(Adv.NoteOf(a.Name) ?? ""))) });
+                }) != 0) return;
                 var fails = new List<string>();
                 Dialogs.Progress(this, "앱 제거", async (pr, ct) =>
                 {
@@ -253,23 +263,57 @@ namespace QSetNow
                     });
                 }, false);
                 if (fails.Count > 0) Dialogs.Error(this, string.Join("\n", fails));
-                else Banner(I18n.F("{0}개 앱을 지웠습니다.", sel.Count), ("닫기", () => Banner(null), false));
+                else Banner(I18n.F("{0}개 앱을 지웠습니다.", sel.Count) + (sel.Any(a => a.Kind == "copilot") ? " " + I18n.T("Copilot 은 로그아웃 후 완전히 사라집니다.") : ""), ("닫기", () => Banner(null), false));
                 Load();
             };
-            edge.Click += (s, e) =>
+            undo.Click += (s, e) =>
             {
                 if (_demo || !Kit.IsAdmin) return;
-                if (Adv.EdgeExe != null) { Dialogs.Info(this, "Edge 가 이미 설치되어 있습니다."); return; }
-                string err = null;
-                Dialogs.Progress(this, "Edge 다시 설치", async (pr, ct) => { pr(-1, "winget 으로 Microsoft Edge 설치 중…"); err = await Task.Run(() => Adv.ReinstallEdge()); }, false);
-                if (err != null) Dialogs.Error(this, err); else Banner(I18n.T("Edge 를 다시 설치했습니다."), ("닫기", () => Banner(null), false));
+                var rmd = Adv.RemovedList();
+                if (rmd.Count == 0) { Dialogs.Info(this, "되돌릴 앱이 없습니다. (QSetNow 로 지운 앱만 여기에 나옵니다.)"); return; }
+                int i = Dialogs.Pick(this, I18n.T("다시 설치할 앱을 고르세요. Edge · OneDrive 는 winget 으로 설치하고, 나머지는 Microsoft Store 의 앱 페이지가 열립니다 ('받기' 를 누르세요)."), rmd.Select(x => I18n.T(x.Display)).ToList(), 0, I18n.T("되돌리기"));
+                if (i < 0) return;
+                string err = null; var x0 = rmd[i];
+                Dialogs.Progress(this, "되돌리기", async (pr, ct) => { pr(-1, I18n.F("{0} 다시 설치 중…", I18n.T(x0.Display))); err = await Task.Run(() => Adv.Restore(x0)); }, false);
+                if (err != null) Dialogs.Error(this, err); else Banner(I18n.F("{0}: 다시 설치를 시작했습니다.", I18n.T(x0.Display)), ("닫기", () => Banner(null), false));
                 Load();
             };
             re.Click += (s, e) => Load();
-            edge.Enabled = Kit.IsAdmin;
             Fill();
             if (_pkgs == null) Load();
             return page;
+        }
+
+        /// <summary>개발용: Edge 경고 창을 PNG 로 저장 (--shot-edgewarn 파일)</summary>
+        public void EdgeWarningShot(string file) => EdgeWarning(file);
+
+        /// <summary>Edge 제거 전 빨간 경고. '이해했습니다' 를 체크해야 진행</summary>
+        bool EdgeWarning(string shot = null)
+        {
+            var t = T.Cur;
+            bool other = shot == null && (_demo || Adv.OtherBrowser);
+            TCheck ok = null;
+            int r = Dialogs.Custom(this, I18n.T("Microsoft Edge 제거 — 위험"), null, new[] { I18n.T("Edge 제거"), I18n.T("취소") }, b =>
+            {
+                var big = new Font(t.Font.FontFamily, t.Font.Size * 1.15f, FontStyle.Bold);
+                b.Body.Controls.Add(new Label { AutoSize = true, ForeColor = t.Danger, BackColor = Color.Transparent, Font = big, Margin = new Padding(0, 0, 0, T.Dpi(8)), Text = I18n.T("경고: Edge 는 Windows 의 일부입니다. 지우면 아래 문제가 생길 수 있습니다.") });
+                b.Body.Controls.Add(new Label { AutoSize = true, ForeColor = t.Danger, BackColor = Color.Transparent, Font = t.Font, Margin = new Padding(0, 0, 0, T.Dpi(8)), Text = I18n.T(
+                    "· 위젯 · 검색 · 시작 메뉴의 웹 결과 · 도움말 · 일부 설정 링크가 열리지 않거나 오류가 납니다\n" +
+                    "· 새 Outlook · Teams · Microsoft 365 등 웹 기반 앱 일부가 제대로 동작하지 않을 수 있습니다\n" +
+                    "· PDF 를 Edge 로 열던 경우 다른 PDF 뷰어가 필요합니다\n" +
+                    "· Windows Update · Edge 업데이트가 Edge 를 다시 설치할 수 있습니다 (고급 시스템 › 'Edge 다시 설치 막기')\n" +
+                    "· 이 Windows 빌드가 Edge 제거를 막고 있으면 실패할 수 있습니다\n" +
+                    "· WebView2 런타임은 지우지 않습니다 — 많은 앱(카카오톡 · Teams · 게임 런처 등)이 WebView2 를 씁니다") });
+                if (!other) b.Body.Controls.Add(new Label { AutoSize = true, ForeColor = t.Danger, BackColor = Color.Transparent, Font = big, Margin = new Padding(0, 0, 0, T.Dpi(8)), Text = I18n.T("다른 브라우저가 설치되어 있지 않습니다! '프로그램' 에서 Chrome · Firefox 등을 먼저 설치하세요.") });
+                b.Body.Controls.Add(L.Text(I18n.T("되돌리기: 이 화면의 '되돌리기' 또는 winget install Microsoft.Edge"), true));
+                ok = new TCheck(I18n.T("위험을 이해했고 Edge 를 지우겠습니다")) { Margin = new Padding(0, T.Dpi(8), 0, 0) };
+                b.Body.Controls.Add(ok);
+                b.CanClose = i => i != 0 || ok.Checked;
+                void Red(Control c) { foreach (Control x in c.Controls) { if (x is TButton tb && tb.Text == I18n.T("Edge 제거")) { tb.Kind = BtnKind.Danger; tb.Invalidate(); } Red(x); } }
+                b.Shown += (s, e) => Red(b);
+                if (shot != null) b.Shown += (s, e) => { b.Refresh(); using (var bmp = new Bitmap(b.Width, b.Height)) { b.DrawToBitmap(bmp, new Rectangle(0, 0, b.Width, b.Height)); bmp.Save(shot); } b.Close(); };
+            }, 600);
+            return r == 0 && ok != null && ok.Checked;
         }
 
         // ═══════════ 보안 정책 ═══════════
