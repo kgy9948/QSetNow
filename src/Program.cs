@@ -22,6 +22,7 @@ namespace QSetNow
             if (args.Length >= 2 && args[0] == "--shot-edgewarn") { DevShot.On = true; MainForm.Demo(); Kit.RunGui(() => { var f = new MainForm(); f.Shown += (s, e) => f.BeginInvoke(new Action(() => { f.EdgeWarningShot(args[1]); Application.Exit(); })); return f; }); return 0; }
             if (args.Length >= 2 && args[0] == "--shot") { DevShot.Run(args, () => { MainForm.Demo(); return new MainForm(); }); return 0; }
             if (args.Length > 0 && !args[0].StartsWith("--") || args.Length > 0 && (args[0] == "--help" || args[0] == "-h")) return CliMain(args);
+            if (args.Length > 0 && args[0] == "--labs-revert") return LabsRevertSilent();   // 제거 프로그램이 부름 (cleanup.exec)
             if (Kit.ElevateIfNeeded(args)) return 0;
             if (!Kit.SingleInstance()) return 0;
             Kit.RunGui(() => new MainForm());
@@ -44,6 +45,7 @@ namespace QSetNow
                     case "search": return SearchCmd(a);
                     case "updates": return UpdatesCmd(a);
                     case "profile": return ProfileCmd(a);
+                    case "labs": return LabsCmd(a);
                     case "version": Cli.Out("QSetNow " + Kit.Version); return 0;
                     case "help": case "-h": case "--help": case "/?": Help(); return 0;
                     default: Cli.Err(I18n.F("알 수 없는 명령: {0}", cmd)); Help(); return 2;
@@ -74,6 +76,8 @@ namespace QSetNow
             Cli.Out("      " + I18n.T("설치 안 된 Windows 업데이트 (보안 · 품질, 아무것도 설치하지 않음)"));
             Cli.Out("  profile export <" + I18n.T("파일") + ">  |  profile show <" + I18n.T("파일") + ">");
             Cli.Out("      " + I18n.T("이 PC 의 설치 프로그램 · 최적화를 프로필로 저장 · 프로필 내용 보기"));
+            Cli.Out("  labs [list]  |  labs revert");
+            Cli.Out("      " + I18n.T("실험 기능 켜짐 · 꺼짐 · 바꾼 시스템 값 보기 | 모두 끄고 원래 값으로 되돌리기 (관리자)"));
             Cli.Out("  finish [--launcher] [--remove]");
             Cli.Out("      " + I18n.T("마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)"));
         }
@@ -124,6 +128,36 @@ namespace QSetNow
             System.IO.File.WriteAllText(file, pr.ToJson(), new System.Text.UTF8Encoding(false));
             Cli.Out(I18n.T("프로필을 저장했습니다:") + " " + pr.Summary());
             return 0;
+        }
+
+        static int LabsCmd(List<string> a)
+        {
+            string sub = a.Count > 0 ? a[0].ToLowerInvariant() : "list";
+            if (sub == "revert")
+            {
+                if (Labs.AnySystemBackup && !Kit.IsAdmin) { Cli.Err(I18n.T("관리자 권한이 필요합니다. 관리자 터미널에서 다시 실행하세요.")); return 1; }
+                var fails = Labs.RevertAll();
+                foreach (var f in fails) Cli.Err(f);
+                if (fails.Count == 0) Cli.Out(I18n.T("실험 기능을 모두 끄고 원래 값으로 되돌렸습니다."));
+                return fails.Count == 0 ? 0 : 1;
+            }
+            if (sub != "list") { Cli.Err(I18n.F("알 수 없는 명령: {0}", sub)); return 2; }
+            bool Changed(string k) => k == "lab.dns" ? Labs.DnsHasBackup : Labs.SystemLabs.Contains(k) && Labs.HasBackup(k.Substring(4));
+            if (Cli.Json) { Cli.JsonOut(Labs.AllLabs.Select(k => (object)new Dictionary<string, object> { ["key"] = k, ["on"] = Kit.GetBool(k, false), ["system"] = Labs.SystemLabs.Contains(k), ["changed"] = Changed(k) }).ToList()); return 0; }
+            Cli.Table(new[] { I18n.T("실험 기능"), I18n.T("켜짐"), I18n.T("바꾼 시스템 값") }, Labs.AllLabs.Select(k => (IList<string>)new[] { k, Kit.GetBool(k, false) ? "O" : "-", Changed(k) ? I18n.T("있음") : "-" }));
+            return 0;
+        }
+
+        /// <summary>QSetNow 를 제거할 때: 실험실이 바꾼 시스템 값을 원래대로 (필요하면 관리자 권한 요청)</summary>
+        static int LabsRevertSilent()
+        {
+            try
+            {
+                if (!Labs.AnySystemBackup) return 0;
+                if (!Kit.IsAdmin) { Kit.RelaunchElevated("--labs-revert", true); return 0; }
+                return Labs.RevertAll(false).Count == 0 ? 0 : 1;
+            }
+            catch (Exception ex) { Kit.Log("실험실 되돌리기 실패: " + ex.Message); return 1; }
         }
 
         static int FinishCmd(List<string> a)

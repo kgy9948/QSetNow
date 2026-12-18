@@ -19,7 +19,7 @@
 - winget 에서 더 찾기: 목록에 없는 프로그램도 winget 저장소에서 찾아 '직접 추가' 후 설치, 목록 찾기 칸
 - 설치 프로필: 체크한 항목 · 이 PC 그대로를 파일로 내보내고 다른 PC 에서 가져오기 (`qsetnow profile export`)
 - Windows 업데이트: 보안 · 품질 업데이트 찾기 · 설치, 다시 시작 대기 알림 (`qsetnow updates`)
-- 실험실 (기본 꺼짐): 🧪 동시 설치 · 🧪 모두 업데이트 · 🧪 새 바탕 화면 바로 가기 정리 · 🧪 DNS 속도 측정 · 바꾸기
+- 실험실 (기본 꺼짐): 🧪 동시 설치 · 🧪 모두 업데이트 · 🧪 새 바탕 화면 바로 가기 정리 · 🧪 DNS 속도 측정 · 바꾸기 · 🧪 설치가 끝나면 PC 끄기, [시스템] 🧪 숨겨진 전원 옵션 보이기 · 🧪 CPU 코어 파킹 끄기 · 🧪 Nagle 끄기 — 시스템 항목은 켤 때 경고, 원래 값 백업, 끄거나 '모두 되돌리기' · 제거할 때 정확히 복원 (`qsetnow labs revert`)
 - 마무리 (선택, 기본 꺼짐): 모든 작업이 끝나면 LauncherNow 설치 · QSetNow 스스로 삭제 (`qsetnow finish --launcher --remove`)
 - 심플 다크 / 심플 라이트(시스템 따름), 한국어 / English, 자체 자동 업데이트
 - 설정 › 정보: 버그 리포트(개인정보를 가린 로그 ZIP + 요약이 채워진 메일) · 이메일 · X · 후원
@@ -42,6 +42,7 @@ qsetnow startup off Discord        # 켜기: on (모든 사용자 항목은 관�
 qsetnow search obsidian            # winget 저장소에서 찾기
 qsetnow updates [--json]           # 설치 안 된 Windows 업데이트
 qsetnow profile export my.qsetnow.json   # 이 PC 를 프로필로 · show 로 내용 보기
+qsetnow labs [list] | labs revert       # 실험 기능 상태 · 모두 끄고 원래 값으로
 ```
 
 ## 빌드

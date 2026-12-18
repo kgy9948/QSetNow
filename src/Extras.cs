@@ -181,7 +181,7 @@ namespace QSetNow
     }
 
     // ═══════════ 실험실 (Labs) ═══════════
-    public static class Labs
+    public static partial class Labs
     {
         static bool On(string k) => Kit.GetBool(k, false) || (DevShot.On && Environment.GetEnvironmentVariable("QSET_LABS") == "1");   // 스크린샷용
         public static bool Parallel => On("lab.parallel");

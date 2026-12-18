@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.0 — 2026-12-18
+- **실험실 2차** (설정 맨 아래, 모두 기본 꺼짐). [시스템] 표시 항목은 Windows 설정을 바꾸므로 켤 때 경고 창(바꾸는 키 · 값, 생길 수 있는 문제, 되돌리는 법)에서 '이해했고 켭니다' 를 눌러야 켜지고, 바꾸기 전 원래 값을 저장해 끄면 정확히 원래대로 돌아감
+  - 🧪 숨겨진 전원 옵션 보이기 [시스템]: 터보 부스트 모드 · 코어 파킹 최소/최대 코어 · EPP · AHCI 링크 전원 관리 · 콘솔 잠금 디스플레이 끄기 시간 · 무인 절전 시간을 제어판 › 전원 옵션 › 고급 설정에 보이게 함 (PowerSettings\…\Attributes, 값 자체는 그대로)
+  - 🧪 CPU 코어 파킹 끄기 (전원 연결 시) [시스템]: 지금 전원 관리 옵션의 최소 코어(CPMINCORES)를 전원 연결 시 100% 로 — 게임 · 음악 작업 끊김 줄이기, 배터리 값은 그대로
+  - 🧪 온라인 게임 지연 줄이기 (Nagle 끄기) [시스템]: 연결된 어댑터의 TcpAckFrequency = 1 · TCPNoDelay = 1
+  - 🧪 설치가 끝나면 PC 끄기: 설치 · 업데이트가 끝나면 2분 뒤 종료 (취소 창)
+- **실험실 › 모두 되돌리기**: 실험 기능을 모두 끄고 실험실이 바꾼 시스템 값(전원 옵션 · 코어 파킹 · Nagle · DNS)을 원래대로. QSetNow 를 제거할 때도 자동으로 되돌림
+- CLI: `qsetnow labs [list]` (켜짐 · 바꾼 시스템 값) · `qsetnow labs revert` (모두 되돌리기, 관리자)
+
+---
+- **Labs, round 2** (bottom of Settings, all off by default). Items marked [System] change Windows settings: turning one on shows a warning (which keys and values change, what can go wrong, how to undo) and needs 'I understand, turn on'; the original values are saved first and restored exactly when you turn it off
+  - 🧪 Show hidden power options [System]: shows boost mode, core parking min/max cores, EPP, AHCI link power management, console lock display-off timeout and unattended sleep timeout in Control Panel › Power Options › Advanced settings (PowerSettings\…\Attributes; the values themselves are untouched)
+  - 🧪 Turn off CPU core parking (plugged in) [System]: sets min cores (CPMINCORES) of the current power plan to 100% on AC — less stutter in games and audio work, battery value unchanged
+  - 🧪 Lower online game latency (turn off Nagle) [System]: TcpAckFrequency = 1, TCPNoDelay = 1 on connected adapters
+  - 🧪 Shut down the PC when installs finish: shuts down 2 minutes after installs and updates finish (with a cancel window)
+- **Labs › Revert all**: turns every experimental feature off and restores the system values Labs changed (power options, core parking, Nagle, DNS). Also done automatically when QSetNow is uninstalled
+- CLI: `qsetnow labs [list]` (on/off and changed system values) · `qsetnow labs revert` (revert all, admin)
+
 ## 1.3.0 — 2026-12-18
 - **winget 에서 더 찾기**: 목록에 없는 프로그램을 winget 저장소(수천 개)에서 찾아 '직접 추가' 분류에 넣고 설치 · 업데이트. 직접 넣은 것은 오른쪽 클릭으로 목록에서 뺄 수 있음
 - **프로그램 찾기**: 필수 프로그램 목록에 찾기 칸 (이름 · 설명 · 분류 · ID). 찾기로 가려진 항목의 체크는 그대로 유지

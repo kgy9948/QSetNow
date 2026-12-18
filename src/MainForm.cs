@@ -250,7 +250,7 @@ namespace QSetNow
             if (!Dialogs.Confirm(this, I18n.F("{0}개 프로그램을 설치 · 업데이트합니다:\n{1}\n\n각 프로그램의 사용권 계약에 동의한 것으로 처리됩니다. 설치 중에는 다른 창이 잠깐 뜰 수 있습니다.", items.Count, string.Join(", ", items.Select(a => I18n.T(a.Name)))), "설치", "취소")) return;
             var results = new List<(AppItem a, string err)>();
             List<string> cleaned = null;
-            Dialogs.Progress(this, "프로그램 설치", async (pr, ct) =>
+            bool finished = Dialogs.Progress(this, "프로그램 설치", async (pr, ct) =>
             {
                 await Task.Run(() =>
                 {
@@ -284,6 +284,7 @@ namespace QSetNow
             var fail = results.Where(r => r.err != null).ToList();
             _fillApps?.Invoke();
             if (results.Count == 0) return;
+            if (finished && Labs.AutoShutdown && !_demo) LabAutoShutdown(ok, fail.Count);
             string tail = cleaned != null && cleaned.Count > 0 ? " " + I18n.F("🧪 새 바탕 화면 바로 가기 {0}개를 휴지통으로 옮겼습니다: {1}", cleaned.Count, string.Join(", ", cleaned.Take(6)) + (cleaned.Count > 6 ? " …" : "")) : "";
             if (fail.Count == 0) Banner(I18n.F("{0}개 프로그램을 설치 · 업데이트했습니다.", ok) + tail, ("닫기", () => Banner(null), false));
             else if (tail.Length > 0) Banner(tail.Trim(), ("닫기", () => Banner(null), false));

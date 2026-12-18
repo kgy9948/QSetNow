@@ -817,3 +817,62 @@ Windows 가 다시 시작을 기다리고 있습니다.	Windows is waiting for a
 고급 정책	Advanced policies
 파일	file
 크기	Size
+
+# 1.4.0 — 실험실 2차 (시스템 튜닝)
+키가 없습니다:	Key not found:
+프로세서 성능 향상 모드 (터보 부스트)	Processor performance boost mode (Turbo Boost)
+프로세서 코어 파킹 최소 코어	Processor core parking min cores
+프로세서 코어 파킹 최대 코어	Processor core parking max cores
+프로세서 에너지 성능 기본 설정 (EPP)	Processor energy performance preference (EPP)
+AHCI 링크 전원 관리 (HIPM/DIPM)	AHCI Link Power Management (HIPM/DIPM)
+콘솔 잠금 디스플레이 끄기 시간	Console lock display off timeout
+시스템 무인 절전 시간 제한	System unattended sleep timeout
+지금 전원 관리 옵션을 알 수 없습니다.	Couldn't determine the current power plan.
+이 PC 는 코어 파킹 설정을 쓸 수 없습니다.	This PC doesn't support the core parking setting.
+🧪 설치가 끝나면 PC 끄기	🧪 Shut down the PC when installs finish
+프로그램 설치 · 업데이트가 끝나면 2분 뒤 PC 를 끕니다 (취소 단추가 뜸). 밤새 설치를 걸어 둘 때 쓰세요.	Shuts the PC down 2 minutes after installs and updates finish (with a cancel button). Handy for overnight installs.
+프로그램 설치가 끝날 때마다 2분 뒤 PC 가 꺼집니다. 저장하지 않은 작업이 있으면 잃을 수 있으니, 뜨는 창에서 '끄지 않기' 를 누르면 취소됩니다. 켤까요?	Every time program installs finish, the PC shuts down 2 minutes later. Unsaved work may be lost — press 'Don't shut down' in the window that appears to cancel. Turn on?
+🧪 숨겨진 전원 옵션 보이기  [시스템]	🧪 Show hidden power options  [System]
+Windows 가 숨겨 둔 전원 옵션(터보 부스트 모드 · 코어 파킹 · EPP · AHCI 링크 전원 · 무인 절전 시간)을 제어판 › 전원 옵션 › 고급 설정에 보이게 합니다. 값 자체는 바꾸지 않습니다.	Shows power options Windows hides (boost mode, core parking, EPP, AHCI link power, unattended sleep timeout) in Control Panel › Power Options › Advanced settings. The values themselves are not changed.
+🧪 CPU 코어 파킹 끄기 (전원 연결 시)  [시스템]	🧪 Turn off CPU core parking (plugged in)  [System]
+지금 전원 관리 옵션에서 전원 연결 시 '최소 코어'를 100% 로 해 CPU 코어가 잠들지 않게 합니다. 게임 · 음악 작업의 끊김(스터터)을 줄일 수 있습니다. 배터리 사용 시 값은 그대로입니다.	Sets 'min cores' to 100% when plugged in for the current power plan so CPU cores don't park. Can reduce stutter in games and audio work. The on-battery value is unchanged.
+🧪 온라인 게임 지연 줄이기 (Nagle 끄기)  [시스템]	🧪 Lower online game latency (turn off Nagle)  [System]
+연결된 네트워크 어댑터에서 작은 패킷을 모아 보내는 Nagle 알고리즘과 지연 ACK 를 꺼서, 일부 온라인 게임 · 원격 접속의 반응을 빠르게 합니다.	Turns off the Nagle algorithm (which batches small packets) and delayed ACK on connected network adapters, making some online games and remote sessions more responsive.
+관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.	Administrator rights are required. Run QSetNow as administrator again.
+바꾸지 못했습니다 (원래 값 그대로):	Couldn't change it (original values kept):
+숨겨진 전원 옵션을 보이게 했습니다. 제어판 › 전원 옵션 › 고급 설정에서 바꿀 수 있습니다.	Hidden power options are now shown. Change them in Control Panel › Power Options › Advanced settings.
+숨겨진 전원 옵션이 이미 모두 보입니다 (바꾼 값 없음).	All hidden power options are already shown (nothing changed).
+전원 옵션 열기	Open Power Options
+코어 파킹을 껐습니다 (전원 연결 시). 끄면 원래 값으로 돌아갑니다.	Core parking is off (plugged in). Turning this off restores the original value.
+Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다.	Nagle is off. It takes effect after reconnecting the network or restarting the PC.
+원래 값으로 되돌리지 못했습니다:	Couldn't restore the original values:
+원래 값으로 되돌렸습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다.	Original values restored. It takes effect after reconnecting the network or restarting the PC.
+원래 값으로 되돌렸습니다.	Original values restored.
+[시스템] 표시는 Windows 설정을 바꿉니다. 켤 때 원래 값을 저장해 두고, 끄거나 '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌립니다.	[System] items change Windows settings. The original values are saved when you turn one on, and turning it off or pressing 'Revert all' restores them exactly. They are also restored automatically when QSetNow is uninstalled.
+실험 기능을 모두 끄고, 실험실이 바꾼 Windows 설정(전원 옵션 · 코어 파킹 · Nagle · DNS)을 저장해 둔 원래 값으로 되돌립니다.	Turns off every experimental feature and restores the Windows settings Labs changed (power options, core parking, Nagle, DNS) to the saved original values.
+일부를 되돌리지 못했습니다:	Some items couldn't be restored:
+실험 기능을 모두 끄고 원래 값으로 되돌렸습니다.	All experimental features are off and original values restored.
+🧪 설치가 끝났습니다 (성공 {0}개 · 실패 {1}개). 2분 뒤 PC 가 꺼집니다.	🧪 Installs finished ({0} succeeded, {1} failed). The PC will shut down in 2 minutes.
+저장하지 않은 작업이 있으면 '끄지 않기' 를 누르세요.	If you have unsaved work, press 'Don't shut down'.
+끄지 않기	Don't shut down
+지금 끄기	Shut down now
+바꾸는 값: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\<하위 그룹>\\<설정>\\Attributes (숨김 1 → 보이기 2)	Changes: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerSettings\\<subgroup>\\<setting>\\Attributes (hidden 1 → shown 2)
+이 PC 에서는 숨겨진 항목이 없어 바꿀 값이 없습니다.	Nothing is hidden on this PC, so no values will change.
+이 PC 에서 바꿀 항목 {0}개: {1}	{0} items to change on this PC: {1}
+전원 옵션 화면에 항목이 보이기만 하고 성능 값은 바꾸지 않습니다. 보이게 된 항목을 직접 잘못 바꾸면 발열 · 배터리 · 절전 동작이 달라질 수 있습니다.	This only shows the items in Power Options; no performance values change. Changing the newly shown items yourself can affect heat, battery life and sleep behaviour.
+바꾸는 값: powercfg 지금 전원 관리 옵션 › 프로세서 전원 관리 › 코어 파킹 최소 코어 (CPMINCORES, 전원 연결 시) → 100%	Changes: powercfg current power plan › Processor power management › Core parking min cores (CPMINCORES, plugged in) → 100%
+지금 값을 읽지 못했습니다.	Couldn't read the current value.
+지금 값: 전원 연결 시 {0}% · 배터리 사용 시 {1}% (배터리 값은 그대로)	Current value: plugged in {0}%, on battery {1}% (battery value unchanged)
+전원이 연결돼 있을 때 소비 전력 · 발열 · 팬 소음이 늘 수 있습니다. 노트북은 어댑터를 꽂았을 때만 해당합니다. 전원 관리 옵션을 바꾸면 그 옵션에는 적용되지 않습니다.	Power use, heat and fan noise can increase while plugged in. On laptops this only applies on AC power. It doesn't carry over if you switch to another power plan.
+바꾸는 값: HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{어댑터} 의 TcpAckFrequency = 1, TCPNoDelay = 1	Changes: TcpAckFrequency = 1, TCPNoDelay = 1 under HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{adapter}
+대상 어댑터 {0}개: {1}	{0} adapters: {1}
+작은 패킷이 많아져 대용량 다운로드 · 파일 공유가 아주 조금 느려지거나 CPU 사용이 늘 수 있습니다. 효과는 게임 · 앱마다 다르고 없을 수도 있습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작해야 적용됩니다.	More small packets can make large downloads and file sharing very slightly slower or raise CPU use. The effect varies by game and app and may be none. Takes effect after reconnecting the network or restarting the PC.
+이 실험 기능은 Windows 시스템 설정을 바꿉니다.	This experimental feature changes Windows system settings.
+되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌리고, 명령 줄에서는 qsetnow labs revert 로 되돌릴 수 있습니다.	How to undo: the original values are saved before changing anything. Turn this off or press Settings › Labs › 'Revert all' to restore them exactly. They are also restored when QSetNow is uninstalled, and from the command line with qsetnow labs revert.
+이해했고 켭니다	I understand, turn on
+⚠ 실험실 — 시스템 설정 변경	⚠ Labs — system settings change
+실험 기능 켜짐 · 꺼짐 · 바꾼 시스템 값 보기 | 모두 끄고 원래 값으로 되돌리기 (관리자)	Show experimental features on/off and changed system values | turn all off and restore original values (admin)
+관리자 권한이 필요합니다. 관리자 터미널에서 다시 실행하세요.	Administrator rights are required. Run it again from an administrator terminal.
+실험 기능	Experimental feature
+바꾼 시스템 값	Changed system values
+있음	Yes
