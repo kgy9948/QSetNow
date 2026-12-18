@@ -26,7 +26,7 @@ namespace QSetNow
         public MainForm() : base(1100, 740)
         {
             if (!_customLoaded) { _customLoaded = true; try { CustomApps.Load(); } catch (Exception ex) { Kit.Log("직접 추가한 프로그램 읽기 실패: " + ex.Message); } }
-            ExtraSettings = BuildLabs;
+            ExtraSettings = f => { FirstRunCard(f); BuildLabs(f); };
             AddPage("home", "시작", "", BuildHome);
             AddFillPage("apps", "프로그램", "", BuildApps);
             AddPage("drivers", "드라이버 · 업데이트", "", BuildDrivers);
@@ -35,6 +35,7 @@ namespace QSetNow
             AddFillPage("startup", "시작 프로그램", "", BuildStartup);
             AddFillPage("system", "고급 시스템", "", BuildSystem);
             AddSettingsPage();
+            Shown += (s, e) => FirstRunOnShown();
             if (!Kit.IsAdmin && !DevShot.On) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
         }
 
@@ -218,10 +219,11 @@ namespace QSetNow
 
         async void LoadApps()
         {
-            if (_demo) { _appsLoaded = true; _fillApps?.Invoke(); return; }
+            if (_demo) { _appsLoaded = true; ApplyWizardApps(); _fillApps?.Invoke(); return; }
             _appsLoading = true; _fillApps?.Invoke();
             _appsErr = await Task.Run(() => { try { return Apps.Refresh(); } catch (Exception ex) { return ex.Message; } });
             _appsLoading = false; _appsLoaded = true;
+            ApplyWizardApps();   // 처음 설정에서 고른 인기 · 업데이트 프로그램 체크
             if (IsDisposed) return;
             _fillApps?.Invoke();
             if (_appsErr != null && !Apps.HasWinget)

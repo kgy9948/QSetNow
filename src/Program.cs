@@ -20,11 +20,14 @@ namespace QSetNow
             };
             if (Updater.HandleApplyUpdate(args)) return 0;
             if (args.Length >= 2 && args[0] == "--shot-edgewarn") { DevShot.On = true; MainForm.Demo(); Kit.RunGui(() => { var f = new MainForm(); f.Shown += (s, e) => f.BeginInvoke(new Action(() => { f.EdgeWarningShot(args[1]); Application.Exit(); })); return f; }); return 0; }
+            if (args.Length >= 2 && args[0] == "--shot-firstrun") return FirstRun.ShotMain(args);     // 포터블 사본에서만
+            if (args.Length >= 2 && args[0] == "--test-firstrun") return FirstRun.TestMain(args);
             if (args.Length >= 2 && args[0] == "--shot") { DevShot.Run(args, () => { MainForm.Demo(); return new MainForm(); }); return 0; }
             if (args.Length > 0 && !args[0].StartsWith("--") || args.Length > 0 && (args[0] == "--help" || args[0] == "-h")) return CliMain(args);
             if (args.Length > 0 && args[0] == "--labs-revert") return LabsRevertSilent();   // 제거 프로그램이 부름 (cleanup.exec)
             if (Kit.ElevateIfNeeded(args)) return 0;
             if (!Kit.SingleInstance()) return 0;
+            FirstRun.MarkExistingUser();   // 업데이트로 온 기존 사용자에게는 처음 설정을 띄우지 않음
             Kit.RunGui(() => new MainForm());
             return 0;
         }

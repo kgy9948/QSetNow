@@ -244,15 +244,9 @@ namespace QSetNow
             else Banner(I18n.F("업데이트 {0}개를 설치했습니다.", r.ok), ("닫기", () => Banner(null), false));
         }
 
-        // ═══════════ 실험실 (설정) ═══════════
-        void BuildLabs(FlowLayoutPanel f)
-        {
-            var t = T.Cur;
-            var c = new TCard("실험실");
-            var warn = L.Text(I18n.T("실험 기능은 불안정하거나 예고 없이 바뀌거나 빠질 수 있습니다. 문제가 생기면 끄세요.")); warn.ForeColor = t.Warn;
-            Full(c, warn);
-            var boxes = new Dictionary<string, TCheck>(); bool syncing = false;
-            foreach (var (key, name, desc, ask) in new[] {
+        // ═══════════ 실험실 (설정 · 처음 설정 마법사가 함께 씀) ═══════════
+        /// <summary>실험 기능 목록: 키 · 이름 · 한 줄 설명 · 켤 때 확인 문구 (시스템 항목은 LabWarning 이 따로 경고)</summary>
+        internal static readonly (string key, string name, string desc, string ask)[] LabItems = new[] {
                 ("lab.parallel", "🧪 동시 설치 (2개씩)", "프로그램을 두 개씩 함께 설치해 시간을 줄입니다. 설치 프로그램끼리 부딪혀 실패하면 그것만 하나씩 다시 설치합니다.", (string)null),
                 ("lab.upgradeall", "🧪 모든 프로그램 한 번에 업데이트", "'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QSetNow 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.", null),
                 ("lab.shortcuts", "🧪 설치 후 새 바탕 화면 바로 가기 정리", "QSetNow 로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.",
@@ -263,46 +257,63 @@ namespace QSetNow
                     "프로그램 설치가 끝날 때마다 2분 뒤 PC 가 꺼집니다. 저장하지 않은 작업이 있으면 잃을 수 있으니, 뜨는 창에서 '끄지 않기' 를 누르면 취소됩니다. 켤까요?"),
                 ("lab.hiddenpower", "🧪 숨겨진 전원 옵션 보이기  [시스템]", "Windows 가 숨겨 둔 전원 옵션(터보 부스트 모드 · 코어 파킹 · EPP · AHCI 링크 전원 · 무인 절전 시간)을 제어판 › 전원 옵션 › 고급 설정에 보이게 합니다. 값 자체는 바꾸지 않습니다.", null),
                 ("lab.coreparking", "🧪 CPU 코어 파킹 끄기 (전원 연결 시)  [시스템]", "지금 전원 관리 옵션에서 전원 연결 시 '최소 코어'를 100% 로 해 CPU 코어가 잠들지 않게 합니다. 게임 · 음악 작업의 끊김(스터터)을 줄일 수 있습니다. 배터리 사용 시 값은 그대로입니다.", null),
-                ("lab.nagle", "🧪 온라인 게임 지연 줄이기 (Nagle 끄기)  [시스템]", "연결된 네트워크 어댑터에서 작은 패킷을 모아 보내는 Nagle 알고리즘과 지연 ACK 를 꺼서, 일부 온라인 게임 · 원격 접속의 반응을 빠르게 합니다.", null) })
+                ("lab.nagle", "🧪 온라인 게임 지연 줄이기 (Nagle 끄기)  [시스템]", "연결된 네트워크 어댑터에서 작은 패킷을 모아 보내는 Nagle 알고리즘과 지연 ACK 를 꺼서, 일부 온라인 게임 · 원격 접속의 반응을 빠르게 합니다.", null) };
+
+        /// <summary>실험 기능 켜기 · 끄기 (설정 › 실험실과 처음 설정이 같은 경고 · 확인 · 백업을 거침). 끝난 뒤 실제 상태를 돌려줌</summary>
+        internal bool ToggleLab(IWin32Window owner, string key, bool on)
+        {
+            var it = LabItems.First(x => x.key == key);
+            if (Labs.SystemLabs.Contains(key))
             {
-                bool sys = Labs.SystemLabs.Contains(key);
+                if (_demo) { Kit.Set(key, on); return on; }
+                if (!Kit.IsAdmin) { Dialogs.Error(owner, I18n.T("관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.")); return !on; }
+                if (on)
+                {
+                    if (!LabWarning(key, owner)) return false;
+                    string err = null;
+                    Cursor = Cursors.WaitCursor;
+                    try { err = Labs.ApplySystem(key); } catch (Exception ex) { err = ex.Message; } finally { Cursor = Cursors.Default; }
+                    if (err != null) { Kit.Set(key, false); Dialogs.Error(owner, I18n.T("바꾸지 못했습니다 (원래 값 그대로):") + " " + I18n.T(err)); return false; }
+                    Kit.Set(key, true);
+                    if (key == "lab.hiddenpower") Banner(I18n.T(Labs.HasBackup("hiddenpower") ? "숨겨진 전원 옵션을 보이게 했습니다. 제어판 › 전원 옵션 › 고급 설정에서 바꿀 수 있습니다." : "숨겨진 전원 옵션이 이미 모두 보입니다 (바꾼 값 없음)."),
+                        ("전원 옵션 열기", () => { try { System.Diagnostics.Process.Start("control.exe", "powercfg.cpl,,3"); } catch { } }, false), ("닫기", () => Banner(null), false));
+                    else if (key == "lab.coreparking") Banner(I18n.T("코어 파킹을 껐습니다 (전원 연결 시). 끄면 원래 값으로 돌아갑니다."), ("닫기", () => Banner(null), false));
+                    else Banner(I18n.T("Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다."), ("닫기", () => Banner(null), false));
+                    return true;
+                }
+                else
+                {
+                    string err; Cursor = Cursors.WaitCursor;
+                    try { err = Labs.RevertSystem(key); } catch (Exception ex) { err = ex.Message; } finally { Cursor = Cursors.Default; }
+                    if (err != null) { Dialogs.Error(owner, I18n.T("원래 값으로 되돌리지 못했습니다:") + " " + I18n.T(err)); return true; }
+                    Kit.Set(key, false);
+                    Banner(I18n.T(key == "lab.nagle" ? "원래 값으로 되돌렸습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다." : "원래 값으로 되돌렸습니다."), ("닫기", () => Banner(null), false));
+                    return false;
+                }
+            }
+            if (on && it.ask != null && !Dialogs.Confirm(owner, it.ask, "켜기", "취소", true, I18n.T("실험실"))) return false;
+            Kit.Set(key, on);
+            if (key == "lab.dns" && !on && Labs.DnsHasBackup) Banner(I18n.T("바꾼 DNS 는 그대로입니다. 되돌리려면 실험실에서 다시 켜고 '원래 DNS 로' 를 누르세요."), ("닫기", () => Banner(null), false));
+            return on;
+        }
+
+        void BuildLabs(FlowLayoutPanel f)
+        {
+            var t = T.Cur;
+            var c = new TCard("실험실");
+            var warn = L.Text(I18n.T("실험 기능은 불안정하거나 예고 없이 바뀌거나 빠질 수 있습니다. 문제가 생기면 끄세요.")); warn.ForeColor = t.Warn;
+            Full(c, warn);
+            var boxes = new Dictionary<string, TCheck>(); bool syncing = false;
+            foreach (var (key, name, desc, _) in LabItems)
+            {
                 var cb = new TCheck(name) { Checked = Kit.GetBool(key, false) };
                 boxes[key] = cb;
                 bool busy = false;
-                void Set(bool on) { busy = true; cb.Checked = on; busy = false; }
                 cb.CheckedChanged += (s, e) =>
                 {
                     if (busy || syncing) return;
-                    if (sys)
-                    {
-                        if (_demo) { Kit.Set(key, cb.Checked); return; }
-                        if (!Kit.IsAdmin) { Set(!cb.Checked); Dialogs.Error(this, I18n.T("관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.")); return; }
-                        if (cb.Checked)
-                        {
-                            if (!LabWarning(key)) { Set(false); return; }
-                            string err = null;
-                            Cursor = Cursors.WaitCursor;
-                            try { err = Labs.ApplySystem(key); } catch (Exception ex) { err = ex.Message; } finally { Cursor = Cursors.Default; }
-                            if (err != null) { Set(false); Kit.Set(key, false); Dialogs.Error(this, I18n.T("바꾸지 못했습니다 (원래 값 그대로):") + " " + I18n.T(err)); return; }
-                            Kit.Set(key, true);
-                            if (key == "lab.hiddenpower") Banner(I18n.T(Labs.HasBackup("hiddenpower") ? "숨겨진 전원 옵션을 보이게 했습니다. 제어판 › 전원 옵션 › 고급 설정에서 바꿀 수 있습니다." : "숨겨진 전원 옵션이 이미 모두 보입니다 (바꾼 값 없음)."),
-                                ("전원 옵션 열기", () => { try { System.Diagnostics.Process.Start("control.exe", "powercfg.cpl,,3"); } catch { } }, false), ("닫기", () => Banner(null), false));
-                            else if (key == "lab.coreparking") Banner(I18n.T("코어 파킹을 껐습니다 (전원 연결 시). 끄면 원래 값으로 돌아갑니다."), ("닫기", () => Banner(null), false));
-                            else Banner(I18n.T("Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다."), ("닫기", () => Banner(null), false));
-                        }
-                        else
-                        {
-                            string err; Cursor = Cursors.WaitCursor;
-                            try { err = Labs.RevertSystem(key); } catch (Exception ex) { err = ex.Message; } finally { Cursor = Cursors.Default; }
-                            if (err != null) { Set(true); Dialogs.Error(this, I18n.T("원래 값으로 되돌리지 못했습니다:") + " " + I18n.T(err)); return; }
-                            Kit.Set(key, false);
-                            Banner(I18n.T(key == "lab.nagle" ? "원래 값으로 되돌렸습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다." : "원래 값으로 되돌렸습니다."), ("닫기", () => Banner(null), false));
-                        }
-                        return;
-                    }
-                    if (cb.Checked && ask != null && !Dialogs.Confirm(this, ask, "켜기", "취소", true, I18n.T("실험실"))) { Set(false); return; }
-                    Kit.Set(key, cb.Checked);
-                    if (key == "lab.dns" && !cb.Checked && Labs.DnsHasBackup) Banner(I18n.T("바꾼 DNS 는 그대로입니다. 되돌리려면 실험실에서 다시 켜고 '원래 DNS 로' 를 누르세요."), ("닫기", () => Banner(null), false));
+                    bool r = ToggleLab(this, key, cb.Checked);
+                    if (r != cb.Checked) { busy = true; cb.Checked = r; busy = false; }
                 };
                 Full(c, cb);
                 var d = Sub(desc); d.Margin = new Padding(T.Dpi(28), 0, 0, T.Dpi(6)); Full(c, d);
@@ -340,7 +351,7 @@ namespace QSetNow
         }
 
         /// <summary>시스템을 건드리는 실험 기능을 켜기 전 경고: 무엇을 바꾸는지 · 생길 수 있는 문제 · 되돌리는 법. '이해했고 켭니다' 를 눌러야 true</summary>
-        bool LabWarning(string key)
+        bool LabWarning(string key, IWin32Window owner = null)
         {
             string[] what, risk;
             switch (key)
@@ -367,7 +378,7 @@ namespace QSetNow
             var paras = new List<string> { I18n.T("이 실험 기능은 Windows 시스템 설정을 바꿉니다.") };
             paras.AddRange(what); paras.AddRange(risk);
             paras.Add(I18n.T("되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌리고, 명령 줄에서는 qsetnow labs revert 로 되돌릴 수 있습니다."));
-            return Dialogs.Confirm(this, string.Join("\n\n", paras), I18n.T("이해했고 켭니다"), I18n.T("취소"), true, I18n.T("⚠ 실험실 — 시스템 설정 변경"));
+            return Dialogs.Confirm(owner ?? this, string.Join("\n\n", paras), I18n.T("이해했고 켭니다"), I18n.T("취소"), true, I18n.T("⚠ 실험실 — 시스템 설정 변경"));
         }
 
         // ═══════════ 🧪 DNS 속도 (시작 페이지) ═══════════

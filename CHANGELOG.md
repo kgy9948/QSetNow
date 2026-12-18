@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.0 (2026-12-18) — 처음 설정 · First-run setup
+- **처음 설정 마법사**: 처음 켤 때 한 번 뜨는 5단계 설정 — ① 모양 (테마 자동 · 심플 라이트 · 심플 다크, 언어 자동 · 한국어 · English, 고르면 바로 미리 보기) → ② 업데이트 · 마무리 (자동 확인 · 닫을 때 자동 설치, 닫을 때 LauncherNow 설치 · QSetNow 스스로 삭제) → ③ 이 PC 의 용도 (게임 · 작업 · 사무 최적화 미리 체크, 인기 · 업데이트 있는 프로그램 미리 체크 — 설치 · 적용은 하지 않음) → ④ 실험실 (켜고 끄기, [시스템] 항목은 설정 › 실험실과 같은 경고 창 · 원래 값 백업을 그대로 거침) → ⑤ 끝 (요약)
+- 모든 단계 '건너뛰기' (그 단계는 그대로), 아무것도 고르지 않으면 설정이 하나도 바뀌지 않음. 중간에 닫아도 다시 뜨지 않고, 업데이트로 온 기존 사용자에게는 뜨지 않음
+- 키보드: Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 항목 고르기 · Esc 닫기
+- **설정 › 처음 설정 › '처음 설정 다시'** 로 언제든 다시 열기
+---
+- **First-run setup wizard**: a 5-step setup shown once on first launch — ① Appearance (theme Auto / Simple Light / Simple Dark, language Auto / 한국어 / English, previewed right away) → ② Updates and wrap-up (auto check, auto install on close; install LauncherNow / remove QSetNow itself on close) → ③ What this PC is for (pre-check Gaming / Work / Office tweaks, pre-check popular programs and programs with updates — nothing is installed or applied) → ④ Labs (turn on/off; [System] items go through the same warning and original-value backup as Settings › Labs) → ⑤ Done (summary)
+- Every step can be skipped (that step stays as it is), and picking nothing changes no settings. Closing midway doesn't bring it back, and existing users coming from an update don't see it
+- Keyboard: Enter next · Backspace back · Ctrl+→ skip · 1–9 pick an item · Esc close
+- Open it again any time from **Settings › First-run setup › 'Run first-run setup again'**
+
 ## 1.4.1 (2026-12-18) — 업데이트 확인 · Update check
 - 업데이트 확인이 사이트의 releases.json 을 먼저 읽어 GitHub 요청 한도(403)에 덜 걸립니다 (3시간 이내 정보는 그대로 쓰고, 아니면 GitHub 에 물어봄).
 ---

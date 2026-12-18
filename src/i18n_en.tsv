@@ -876,3 +876,51 @@ Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시
 실험 기능	Experimental feature
 바꾼 시스템 값	Changed system values
 있음	Yes
+# 1.5.0 처음 설정 마법사
+모양	Appearance
+업데이트 · 마무리	Updates and wrap-up
+이 PC 의 용도	What this PC is for
+끝	Done
+QSetNow 처음 설정	QSetNow first-run setup
+이전	Back
+건너뛰기	Skip
+다음	Next
+시작하기	Get started
+Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 고르기 · Esc 닫기	Enter next · Backspace back · Ctrl+→ skip · 1–9 pick · Esc close
+QSetNow 에 오신 것을 환영합니다	Welcome to QSetNow
+새 PC 준비를 시작하기 전에 몇 가지만 고르세요. 모든 단계는 건너뛸 수 있고, 아무것도 고르지 않으면 지금 기본값 그대로입니다. 설정 › '처음 설정 다시' 로 언제든 다시 열 수 있습니다.	Pick a few things before you start setting up your new PC. Every step can be skipped, and if you pick nothing the current defaults stay as they are. You can open this again any time from Settings › 'Run first-run setup again'.
+고르면 바로 미리 보입니다. 자동은 Windows 의 밝은 / 어두운 모드를 따라갑니다.	Your pick is previewed right away. Auto follows Windows' light / dark mode.
+QSetNow 는 Windows 와 함께 켜지지 않고 트레이에도 남지 않습니다. 새 버전 확인과, 모든 작업을 끝내고 창을 닫을 때 할 일을 고르세요.	QSetNow doesn't start with Windows or stay in the tray. Choose how new versions are checked, and what to do when you close the window after everything is done.
+GitHub 릴리스에서 새 버전을 확인합니다. 둘 다 기본으로 켜져 있습니다.	New versions are checked on GitHub Releases. Both are on by default.
+마무리 (QSetNow 를 닫을 때)	Wrap-up (when you close QSetNow)
+기본은 둘 다 꺼짐. 모든 설치 · 작업이 끝난 뒤 창을 닫을 때 실행되고, '시작' 페이지에서 바꾸거나 바로 마무리할 수 있습니다.	Both off by default. Runs when you close the window after all installs and tasks are done; you can change it or wrap up right away on the Start page.
+고른 용도에 맞는 최적화 항목과 프로그램을 미리 체크해 둡니다. 실제 설치 · 적용은 각 페이지에서 직접 누를 때만 합니다.	Tweaks and programs that fit your pick are checked in advance. Nothing is installed or applied until you press the button on each page yourself.
+용도 (최적화 미리 체크)	Use (pre-check tweaks)
+고르지 않음	No preference
+{0} — 최적화 {1}개	{0} — {1} tweaks
+프로그램 (미리 체크)	Programs (pre-check)
+인기 프로그램 미리 체크 (설치 안 된 것만)	Pre-check popular programs (only ones not installed)
+업데이트가 있는 프로그램 미리 체크	Pre-check programs that have updates
+설치 상태를 확인한 뒤(winget) '프로그램' 페이지에 체크됩니다. 설치는 '체크한 항목 설치 · 업데이트' 를 눌러야 합니다.	They are checked on the Programs page once install status is known (winget). Installing only happens when you press 'Install / update checked'.
+기본으로 모두 꺼져 있습니다. 켜 보고 싶은 것만 고르세요.	All off by default. Pick only the ones you want to try.
+[시스템] 항목은 켤 때 무엇을 바꾸는지 경고 창이 뜨고, 원래 값을 저장해 둡니다. 설정 › 실험실에서 언제든 끄거나 '모두 되돌리기' 할 수 있고, QSetNow 를 제거할 때도 자동으로 되돌립니다.	[System] items show a warning with what they change when you turn them on, and the original values are saved. You can turn them off or 'Revert all' any time in Settings › Labs, and they are reverted automatically when QSetNow is uninstalled.
+준비가 끝났습니다	You're all set
+고른 내용입니다. 모두 설정에서 언제든 바꿀 수 있습니다 (설정 › '처음 설정 다시').	Here's what you picked. You can change all of it any time in Settings (Settings › 'Run first-run setup again').
+요약	Summary
+자동 확인 {0} · 닫을 때 자동 설치 {1}	Auto check {0} · auto install on close {1}
+LauncherNow 설치	Install LauncherNow
+QSetNow 스스로 삭제	Remove QSetNow itself
+마무리	Wrap-up
+없음	None
+{0} 최적화 체크	{0} tweaks checked
+인기 프로그램 체크	Popular programs checked
+업데이트 있는 프로그램 체크	Programs with updates checked
+용도	Use
+모두 꺼짐	All off
+체크해 둔 프로그램 · 최적화는 '프로그램' · '최적화' 페이지에서 '설치' · '적용' 을 눌러야 실제로 바뀝니다.	Checked programs and tweaks only take effect when you press 'Install' or 'Apply' on the Programs and Tweaks pages.
+'시작하기' 를 누르면 '시작' 페이지에서 필수 프로그램 → 드라이버 → 최적화 순서로 진행할 수 있습니다.	After 'Get started', the Start page walks you through essential programs → drivers → tweaks.
+처음 설정 다시	Run first-run setup again
+처음 설정에서 고른 항목을 미리 체크해 두었습니다. 설치 · 적용은 각 페이지에서 직접 누르세요.	What you picked in first-run setup is checked in advance. Press install / apply on each page yourself.
+최적화 열기	Open Tweaks
+처음 설정	First-run setup
+테마 · 언어 → 업데이트 · 마무리 → 이 PC 의 용도 → 실험실을 차례로 고르는 처음 설정 화면을 다시 엽니다.	Opens the first-run setup again: theme and language → updates and wrap-up → what this PC is for → Labs.
