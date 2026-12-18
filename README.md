@@ -16,6 +16,10 @@
 - 서비스: 모든 Windows 서비스의 시작 유형(자동 · 수동 · 사용 안 함) · 시작 · 중지, 끄면 좋은 서비스 표시, 원래대로
 - Windows 블로트웨어 삭제: Edge(빨간 경고 + 확인 체크) · Copilot(앱 삭제 + 정책 · 작업 표시줄 단추 끄기) · OneDrive · Xbox · Clipchamp · 뉴스 · 날씨 · 팁 · Cortana · Teams · Solitaire 등 기본 앱을 모든 사용자 + 새 사용자에게서 제거. 추천 · 주의(노란색) · 위험(빨간색) 구분, 지운 앱은 되돌리기(Edge · OneDrive 는 winget, Store 앱은 Store 페이지). CLI: `qsetnow debloat list` · `debloat remove <패키지> --dry-run`
 - 보안 정책: 로컬 보안 정책(암호 길이 · 사용 기간 · 복잡성, 계정 잠금, Guest · Administrator 계정), UAC 단계, 로그온 화면 옵션 · 알림 문구 — 바꾸기 전 값을 저장해 되돌리기, 위험한 항목은 경고 + 복원 지점
+- winget 에서 더 찾기: 목록에 없는 프로그램도 winget 저장소에서 찾아 '직접 추가' 후 설치, 목록 찾기 칸
+- 설치 프로필: 체크한 항목 · 이 PC 그대로를 파일로 내보내고 다른 PC 에서 가져오기 (`qsetnow profile export`)
+- Windows 업데이트: 보안 · 품질 업데이트 찾기 · 설치, 다시 시작 대기 알림 (`qsetnow updates`)
+- 실험실 (기본 꺼짐): 🧪 동시 설치 · 🧪 모두 업데이트 · 🧪 새 바탕 화면 바로 가기 정리 · 🧪 DNS 속도 측정 · 바꾸기
 - 마무리 (선택, 기본 꺼짐): 모든 작업이 끝나면 LauncherNow 설치 · QSetNow 스스로 삭제 (`qsetnow finish --launcher --remove`)
 - 심플 다크 / 심플 라이트(시스템 따름), 한국어 / English, 자체 자동 업데이트
 - 설정 › 정보: 버그 리포트(개인정보를 가린 로그 ZIP + 요약이 채워진 메일) · 이메일 · X · 후원
@@ -29,12 +33,15 @@
 | LauncherNow 관리 · 업데이트 | X · O |
 | 앱 자체 자동 업데이트 | O |
 | 추가 테마 · 클로드 에디션 | X · X |
-| CLI | O (시작 프로그램) |
+| CLI | O (시작 프로그램 · 블로트웨어 · 검색 · 업데이트 · 프로필) |
 
 ## CLI
 ```
 qsetnow startup list [--json]
 qsetnow startup off Discord        # 켜기: on (모든 사용자 항목은 관리자 터미널에서)
+qsetnow search obsidian            # winget 저장소에서 찾기
+qsetnow updates [--json]           # 설치 안 된 Windows 업데이트
+qsetnow profile export my.qsetnow.json   # 이 PC 를 프로필로 · show 로 내용 보기
 ```
 
 ## 빌드

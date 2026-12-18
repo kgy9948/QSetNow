@@ -31,6 +31,7 @@ namespace QSetNow
         static int CliMain(string[] argv)
         {
             Cli.Begin();
+            try { CustomApps.Load(); } catch { }
             var a = Cli.Parse(argv);
             string cmd = a.Count > 0 ? a[0].ToLowerInvariant() : "help"; if (a.Count > 0) a.RemoveAt(0);
             try
@@ -40,6 +41,9 @@ namespace QSetNow
                     case "startup": return StartupCmd(a);
                     case "finish": return FinishCmd(a);
                     case "debloat": return DebloatCmd(a);
+                    case "search": return SearchCmd(a);
+                    case "updates": return UpdatesCmd(a);
+                    case "profile": return ProfileCmd(a);
                     case "version": Cli.Out("QSetNow " + Kit.Version); return 0;
                     case "help": case "-h": case "--help": case "/?": Help(); return 0;
                     default: Cli.Err(I18n.F("알 수 없는 명령: {0}", cmd)); Help(); return 2;
@@ -64,8 +68,62 @@ namespace QSetNow
             Cli.Out("      " + I18n.T("앱 제거 (관리자). --dry-run 은 무엇을 지울지만 보여 줌"));
             Cli.Out("  debloat removed");
             Cli.Out("      " + I18n.T("QSetNow 로 지운 앱 (되돌리기 목록)"));
+            Cli.Out("  search <" + I18n.T("이름") + ">");
+            Cli.Out("      " + I18n.T("winget 저장소에서 프로그램 찾기 (설치하지 않음)"));
+            Cli.Out("  updates");
+            Cli.Out("      " + I18n.T("설치 안 된 Windows 업데이트 (보안 · 품질, 아무것도 설치하지 않음)"));
+            Cli.Out("  profile export <" + I18n.T("파일") + ">  |  profile show <" + I18n.T("파일") + ">");
+            Cli.Out("      " + I18n.T("이 PC 의 설치 프로그램 · 최적화를 프로필로 저장 · 프로필 내용 보기"));
             Cli.Out("  finish [--launcher] [--remove]");
             Cli.Out("      " + I18n.T("마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)"));
+        }
+
+        static int SearchCmd(List<string> a)
+        {
+            if (a.Count == 0) { Cli.Err(I18n.T("찾을 이름을 주세요.")); return 2; }
+            var r = WingetTable.Search(string.Join(" ", a), out var err);
+            if (Cli.Json) { Cli.JsonOut(r.Select(x => (object)new Dictionary<string, object> { ["name"] = x.Name, ["id"] = x.Id, ["version"] = x.Version }).ToList()); return 0; }
+            if (r.Count == 0) { Cli.Err(I18n.T(err ?? "찾은 프로그램이 없습니다.")); return 1; }
+            Cli.Table(new[] { I18n.T("이름"), "ID", I18n.T("버전") }, r.Select(x => (IList<string>)new[] { x.Name, x.Id, x.Version }));
+            return 0;
+        }
+
+        static int UpdatesCmd(List<string> a)
+        {
+            Cli.Progress(I18n.T("Windows Update 에서 업데이트를 찾는 중… (몇 분 걸릴 수 있음)"));
+            var r = WinUpdates.Search(System.Threading.CancellationToken.None);
+            Cli.ProgressEnd();
+            bool reboot = WinUpdates.RebootPending;
+            if (Cli.Json) { Cli.JsonOut(new Dictionary<string, object> { ["rebootPending"] = reboot, ["updates"] = r.Select(x => (object)new Dictionary<string, object> { ["title"] = x.Title, ["category"] = x.Class, ["size"] = (double)x.Size, ["optional"] = x.Optional }).ToList() }); return 0; }
+            if (reboot) Cli.Out(I18n.T("Windows 가 다시 시작을 기다리고 있습니다."));
+            if (r.Count == 0) { Cli.Out(I18n.T("받을 업데이트가 없습니다 — 최신 상태입니다")); return 0; }
+            Cli.Table(new[] { I18n.T("업데이트"), I18n.T("분류"), I18n.T("크기"), I18n.T("선택") }, r.Select(x => (IList<string>)new[] { x.Title, x.Class, x.Size > 0 ? Kit.Size(x.Size) : "-", x.Optional ? I18n.T("선택") : "" }));
+            return 0;
+        }
+
+        static int ProfileCmd(List<string> a)
+        {
+            string sub = a.Count > 0 ? a[0].ToLowerInvariant() : ""; if (a.Count > 0) a.RemoveAt(0);
+            if (a.Count == 0 || (sub != "export" && sub != "show")) { Cli.Err(I18n.T("사용법: qsetnow profile export <파일> | profile show <파일>")); return 2; }
+            string file = string.Join(" ", a);
+            if (sub == "show")
+            {
+                var p = SetupProfile.FromJson(System.IO.File.ReadAllText(file));
+                if (Cli.Json) { Cli.JsonOut(MiniJson.Parse(System.IO.File.ReadAllText(file))); return 0; }
+                Cli.Out(p.Summary());
+                Cli.Out(I18n.T("프로그램") + ": " + string.Join(", ", p.Apps));
+                Cli.Out(I18n.T("최적화") + ": " + string.Join(", ", p.Tweaks));
+                if (p.Policies.Count > 0) Cli.Out(I18n.T("고급 정책") + ": " + string.Join(", ", p.Policies));
+                return 0;
+            }
+            Cli.Progress(I18n.T("설치된 프로그램을 확인하는 중…"));
+            var err = Apps.Refresh();
+            Cli.ProgressEnd();
+            if (err != null) Cli.Err(I18n.T(err));
+            var pr = SetupProfile.FromThisPc();
+            System.IO.File.WriteAllText(file, pr.ToJson(), new System.Text.UTF8Encoding(false));
+            Cli.Out(I18n.T("프로필을 저장했습니다:") + " " + pr.Summary());
+            return 0;
         }
 
         static int FinishCmd(List<string> a)

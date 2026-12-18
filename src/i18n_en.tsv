@@ -704,3 +704,116 @@ Win+Shift+S 화면 캡처가 사라집니다	Removes Win+Shift+S screen capture
 새 Outlook 으로 메일을 쓰면 지우지 마세요	Keep it if you use new Outlook for mail
 회사 · 학교 Teams 를 쓰면 지우지 마세요	Keep it if you use work or school Teams
 새 사용자에게 다시 설치되지 않게 하는 단계는 이 PC 에서 막혀 있습니다 (지금 있는 사용자에게서는 지웠습니다).	The step that keeps it off new user accounts is blocked on this PC (it was removed from existing users).
+# 1.3.0 — winget 검색 · 설치 프로필 · Windows 업데이트 · 실험실
+필요 — 설치한 업데이트를 마무리하려면 PC 를 다시 시작하세요	Required — restart the PC to finish installed updates
+두 글자 이상 입력하세요.	Type at least two characters.
+찾은 프로그램이 없습니다.	No programs found.
+직접 추가	Added by you
+QSetNow 프로필 파일이 아닙니다.	This is not a QSetNow profile file.
+프로그램 {0}개 · 최적화 {1}개 · 고급 정책 {2}개	{0} programs · {1} tweaks · {2} advanced policies
+AdGuard (광고 차단)	AdGuard (ad blocking)
+SK브로드밴드	SK Broadband
+주소가 올바르지 않습니다.	The address is not valid.
+연결된 네트워크 어댑터를 찾지 못했습니다.	No connected network adapter was found.
+되돌릴 값이 없습니다.	There is nothing to revert.
+드라이버 · 업데이트	Drivers & updates
+그래픽 드라이버, Windows Update 의 드라이버와 보안 업데이트, 문제가 있는 장치를 확인합니다.	Checks graphics drivers, drivers and security updates from Windows Update, and devices with problems.
+winget 에서 더 찾기	Find more on winget
+🧪 모두 업데이트	🧪 Update everything
+'{0}' 은(는) 목록에 없습니다 — 'winget 에서 더 찾기' 로 찾아보세요	'{0}' is not in the list — try 'Find more on winget'
+목록에서 빼기 (프로그램은 그대로)	Remove from the list (keeps the program)
+🧪 새 바탕 화면 바로 가기 {0}개를 휴지통으로 옮겼습니다: {1}	🧪 Moved {0} new desktop shortcuts to the Recycle Bin: {1}
+winget 저장소(수천 개 프로그램)에서 찾을 이름을 입력하세요.	Type a name to search the winget repository (thousands of programs).
+'{0}' 찾는 중…	Searching for '{0}'…
+{0}개 찾음 — 목록에 넣을 프로그램을 체크하세요. '직접 추가' 분류에 들어가고 설치할 항목으로 체크됩니다.	Found {0} — check the programs to add. They go into 'Added by you' and are checked for installation.
+목록에 추가	Add to list
+이미 목록에 있음	already in the list
+{0}개 더 있음 — 더 자세한 이름으로 찾으세요.	{0} more — search with a more specific name.
+{0}개를 '직접 추가' 에 넣고 체크했습니다.	Added {0} to 'Added by you' and checked them.
+🧪 동시 설치 — {0} {1}	🧪 Parallel install — {0} {1}
+{0} — 하나씩 다시 시도	{0} — retrying one at a time
+모두 업데이트	Update everything
+업데이트할 프로그램을 찾는 중…	Looking for programs to update…
+winget 이 아는 프로그램은 모두 최신입니다.	Every program winget knows about is up to date.
+🧪 실험 기능: winget 이 아는 프로그램 {0}개를 모두 업데이트합니다 (QSetNow 목록에 없는 것 포함).	🧪 Experimental: updates all {0} programs winget knows about (including ones not in the QSetNow list).
+업데이트하는 동안 그 프로그램이 닫힐 수 있습니다.	Programs may close while they are updated.
+업데이트 시작…	Starting updates…
+winget 이 아는 프로그램을 모두 업데이트했습니다.	Updated every program winget knows about.
+일부 프로그램을 업데이트하지 못했습니다 (0x{0}). 남은 것은 '업데이트 있는 항목 체크' 로 다시 해 보세요.	Some programs could not be updated (0x{0}). Try the rest again with 'Check items with updates'.
+설치 프로필	Setup profile
+체크한 프로그램 · 최적화를 파일로 저장해 두었다가 다른 PC 에서 불러오세요.	Save checked programs and tweaks to a file and load it on another PC.
+내보내기	Export
+가져오기	Import
+불러오면 같은 항목이 체크될 뿐, 바로 설치 · 적용하지는 않습니다. 이미 설치 · 적용된 항목은 건너뜁니다.	Loading only checks the same items; nothing is installed or applied right away. Items already installed or applied are skipped.
+무엇을 프로필로 저장할까요?	What should the profile contain?
+· 체크한 항목: 프로그램 · 최적화 · 고급 시스템에서 지금 체크해 둔 것\n· 이 PC 그대로: 이 PC 에 설치된 프로그램(목록에 있는 것)과 적용된 최적화 · 고급 정책	· Checked items: what is checked now in Programs, Tweaks and Advanced system\n· This PC as is: programs installed on this PC (from the list) and the tweaks and advanced policies applied
+체크한 항목	Checked items
+이 PC 그대로	This PC as is
+체크한 항목이 없습니다. 프로그램 · 최적화 페이지에서 먼저 체크하세요.	Nothing is checked. Check items on the Programs or Tweaks page first.
+설치 상태를 확인하는 중입니다. 잠시 뒤에 다시 하세요.	Still checking what is installed. Try again in a moment.
+설치된 프로그램을 확인하는 중…	Checking installed programs…
+QSetNow 프로필	QSetNow profile
+프로필을 저장했습니다:	Profile saved:
+폴더 열기	Open folder
+모든 파일	All files
+프로필을 읽지 못했습니다.	Could not read the profile.
+프로필을 불러와 프로그램 {0}개 · 최적화 {1}개 · 고급 정책 {2}개를 체크했습니다. 각 페이지에서 확인한 뒤 설치 · 적용하세요.	Profile loaded: checked {0} programs, {1} tweaks and {2} advanced policies. Review them on each page, then install or apply.
+모르는 항목 {0}개는 건너뜀.	Skipped {0} unknown items.
+프로그램 열기	Open Programs
+Windows 업데이트	Windows Update
+보안 · 품질 업데이트와 .NET · Defender 업데이트를 찾아 설치합니다 (드라이버는 아래)	Finds and installs security, quality, .NET and Defender updates (drivers are below)
+받을 업데이트가 없습니다 — 최신 상태입니다	No updates to install — you are up to date
+Windows 가 다시 시작을 기다리고 있습니다. 앞서 설치한 업데이트를 마무리하려면 PC 를 다시 시작하세요.	Windows is waiting for a restart. Restart the PC to finish updates installed earlier.
+선택	Optional
+업데이트 찾기	Find updates
+체크한 업데이트 설치	Install checked updates
+Windows 업데이트 설정	Windows Update settings
+[선택] 표시는 Windows 가 자동으로 고르지 않는 업데이트입니다. 기능 업데이트(새 Windows 버전)는 Windows 업데이트 설정에서 하세요.	[Optional] marks updates Windows does not pick automatically. Do feature updates (a new Windows version) in Windows Update settings.
+Windows Update 에서 업데이트를 찾는 중… (몇 분 걸릴 수 있음)	Searching Windows Update for updates… (may take a few minutes)
+업데이트를 찾지 못했습니다:	Could not search for updates:
+설치할 업데이트를 체크하세요.	Check the updates to install.
+업데이트 {0}개를 받아 설치합니다. 크기에 따라 오래 걸릴 수 있습니다.	Downloads and installs {0} updates. This can take a while depending on size.
+업데이트 받는 중…	Downloading updates…
+업데이트 설치 중…	Installing updates…
+업데이트 {0}개를 설치했습니다. 마무리하려면 PC 를 다시 시작해야 합니다.	Installed {0} updates. Restart the PC to finish.
+업데이트 {0}개를 설치했습니다.	Installed {0} updates.
+실험실	Labs
+실험 기능은 불안정하거나 예고 없이 바뀌거나 빠질 수 있습니다. 문제가 생기면 끄세요.	Experimental features may be unstable, change or disappear without notice. Turn them off if something goes wrong.
+🧪 동시 설치 (2개씩)	🧪 Parallel install (two at a time)
+프로그램을 두 개씩 함께 설치해 시간을 줄입니다. 설치 프로그램끼리 부딪혀 실패하면 그것만 하나씩 다시 설치합니다.	Installs programs two at a time to save time. If installers clash and fail, only those are retried one at a time.
+🧪 모든 프로그램 한 번에 업데이트	🧪 Update every program at once
+'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QSetNow 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.	Adds an 'Update everything' button to Programs. Updates everything winget knows about, including programs not in the QSetNow list.
+🧪 설치 후 새 바탕 화면 바로 가기 정리	🧪 Clean up new desktop shortcuts after installing
+QSetNow 로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.	Moves desktop shortcuts created while QSetNow installs programs to the Recycle Bin. Shortcuts that were already there are left alone.
+설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 자동으로 휴지통으로 옮깁니다. 그 사이 직접 만든 바로 가기도 옮겨질 수 있습니다 (휴지통에서 되살릴 수 있음). 켤까요?	Desktop shortcuts created during installs will be moved to the Recycle Bin automatically. Shortcuts you make yourself in that time may be moved too (you can restore them from the Recycle Bin). Turn it on?
+🧪 DNS 속도 측정 · 바꾸기	🧪 DNS speed test & switch
+'시작' 에 DNS 카드가 생깁니다. 공개 DNS 서버의 응답 시간을 재고 가장 빠른 서버로 바꿉니다 (원래 DNS 로 되돌리기 가능).	Adds a DNS card to Start. Measures public DNS servers' response times and switches to the fastest (you can revert to the original DNS).
+DNS 카드에서 '바꾸기' 를 누르면 이 PC 의 네트워크 설정이 바뀝니다. 회사 · 학교 네트워크나 VPN 에서는 내부 사이트가 열리지 않을 수 있습니다. 켤까요?	Pressing 'Switch' on the DNS card changes this PC's network settings. On work or school networks or a VPN, internal sites may stop opening. Turn it on?
+바꾼 DNS 는 그대로입니다. 되돌리려면 실험실에서 다시 켜고 '원래 DNS 로' 를 누르세요.	The DNS you switched to stays in place. To revert, turn this back on in Labs and press 'Original DNS'.
+🧪 DNS 속도	🧪 DNS speed
+공개 DNS 서버의 응답 시간을 재고(작을수록 빠름), 가장 빠른 서버로 바꿉니다. 실험 기능입니다.	Measures public DNS servers' response times (lower is faster) and switches to the fastest. Experimental.
+지금 DNS	Current DNS
+QSetNow 가 바꿈	changed by QSetNow
+응답 없음	No response
+측정	Measure
+다시 측정	Measure again
+{0} 로 바꾸기	Switch to {0}
+가장 빠른 DNS 로 바꾸기	Switch to the fastest DNS
+연결된 네트워크 어댑터의 DNS 를 {0} ({1}, {2}) 로 바꿉니다.	Switches the DNS of connected network adapters to {0} ({1}, {2}).
+원래 값은 저장해 두고 '원래 DNS 로' 로 되돌릴 수 있습니다. 회사 · 학교 네트워크나 VPN 에서는 내부 사이트가 열리지 않을 수 있습니다.	The original values are saved and can be restored with 'Original DNS'. On work or school networks or a VPN, internal sites may stop opening.
+바꾸기	Switch
+DNS 를 {0} 로 바꿨습니다.	Switched DNS to {0}.
+원래 DNS 로	Original DNS
+DNS 를 원래대로 되돌렸습니다.	Restored the original DNS.
+DNS 속도	DNS speed
+DNS 서버 {0}개의 응답 시간을 재는 중…	Measuring response times of {0} DNS servers…
+winget 저장소에서 프로그램 찾기 (설치하지 않음)	Search the winget repository (installs nothing)
+설치 안 된 Windows 업데이트 (보안 · 품질, 아무것도 설치하지 않음)	Windows updates not yet installed (security, quality; installs nothing)
+이 PC 의 설치 프로그램 · 최적화를 프로필로 저장 · 프로필 내용 보기	Save this PC's installed programs and tweaks as a profile, or show a profile
+찾을 이름을 주세요.	Give a name to search for.
+Windows 가 다시 시작을 기다리고 있습니다.	Windows is waiting for a restart.
+분류	Category
+사용법: qsetnow profile export <파일> | profile show <파일>	Usage: qsetnow profile export <file> | profile show <file>
+고급 정책	Advanced policies
+파일	file
+크기	Size

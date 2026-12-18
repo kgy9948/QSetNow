@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.0 — 2026-12-18
+- **winget 에서 더 찾기**: 목록에 없는 프로그램을 winget 저장소(수천 개)에서 찾아 '직접 추가' 분류에 넣고 설치 · 업데이트. 직접 넣은 것은 오른쪽 클릭으로 목록에서 뺄 수 있음
+- **프로그램 찾기**: 필수 프로그램 목록에 찾기 칸 (이름 · 설명 · 분류 · ID). 찾기로 가려진 항목의 체크는 그대로 유지
+- **설치 프로필 내보내기 · 가져오기** (시작 페이지): 체크한 항목 또는 '이 PC 그대로'(설치된 프로그램 · 적용된 최적화 · 고급 정책)를 파일로 저장하고, 다른 PC 에서 불러오면 같은 항목이 체크됨 (바로 설치 · 적용하지는 않음). CLI: `qsetnow profile export <파일>` · `profile show <파일>`
+- **Windows 업데이트** (드라이버 · 업데이트 페이지): 보안 · 품질 · .NET · Defender 업데이트를 찾아 골라 설치, [선택] 업데이트 표시, 다시 시작 대기 알림 (시작 › 이 PC 에도 표시). CLI: `qsetnow updates` (설치하지 않음)
+- CLI: `qsetnow search <이름>` — winget 저장소에서 찾기 (설치하지 않음)
+- **실험실** (설정 맨 아래, 모두 기본 꺼짐 · 불안정할 수 있음)
+  - 🧪 동시 설치 (2개씩): 실패한 것만 끝에 하나씩 다시
+  - 🧪 모든 프로그램 한 번에 업데이트: '프로그램' 에 '모두 업데이트' 단추 (winget upgrade --all, 목록에 없는 프로그램 포함)
+  - 🧪 설치 후 새 바탕 화면 바로 가기 정리: 설치하는 동안 새로 생긴 바로 가기만 휴지통으로 (켤 때 확인)
+  - 🧪 DNS 속도 측정 · 바꾸기: 공개 DNS(Cloudflare · Google · Quad9 · AdGuard · KT · SK · LG U+)와 지금 DNS 의 응답 시간을 재고 가장 빠른 것으로 바꾸기 · 원래 DNS 로 되돌리기 (켤 때 · 바꿀 때 확인)
+
+---
+- **Find more on winget**: search the winget repository (thousands of programs) for anything not in the list, add it to 'Added by you' and install or update it. Remove added ones from the list with a right-click
+- **Program search**: a search box for the essential programs list (name, description, category, ID). Checked items hidden by the search stay checked
+- **Setup profile export / import** (Start page): save the checked items, or 'this PC as is' (installed programs, applied tweaks and advanced policies), to a file; loading it on another PC checks the same items (nothing is installed or applied right away). CLI: `qsetnow profile export <file>` · `profile show <file>`
+- **Windows Update** (Drivers & updates page): find and install security, quality, .NET and Defender updates, with [Optional] updates marked and a notice when a restart is pending (also shown in Start › This PC). CLI: `qsetnow updates` (installs nothing)
+- CLI: `qsetnow search <name>` — search the winget repository (installs nothing)
+- **Labs** (bottom of Settings, all off by default, may be unstable)
+  - 🧪 Parallel install (two at a time): only failed ones are retried one by one at the end
+  - 🧪 Update every program at once: an 'Update everything' button in Programs (winget upgrade --all, including programs not in the list)
+  - 🧪 Clean up new desktop shortcuts after installing: only shortcuts created during the install go to the Recycle Bin (asks before turning on)
+  - 🧪 DNS speed test & switch: measure public DNS (Cloudflare, Google, Quad9, AdGuard, KT, SK, LG U+) and your current DNS, switch to the fastest and restore the original (asks before turning on and before switching)
+
 ## 1.2.3 — 2026-12-18
 - 고침: 다른 프로세스(명령 줄 · 관리자로 다시 실행 등)가 바꾼 설정을 켜져 있는 앱이 몰랐고, 나중에 저장하면서 그 값을 덮어쓰던 문제 (설정 파일이 바뀌면 다시 읽고, 저장 직전에도 다시 읽음)
 

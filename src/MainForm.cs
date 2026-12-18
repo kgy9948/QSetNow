@@ -22,11 +22,14 @@ namespace QSetNow
         static string _drvErr;
         static bool _demo;
 
+        static bool _customLoaded;
         public MainForm() : base(1100, 740)
         {
+            if (!_customLoaded) { _customLoaded = true; try { CustomApps.Load(); } catch (Exception ex) { Kit.Log("직접 추가한 프로그램 읽기 실패: " + ex.Message); } }
+            ExtraSettings = BuildLabs;
             AddPage("home", "시작", "", BuildHome);
             AddFillPage("apps", "프로그램", "", BuildApps);
-            AddPage("drivers", "드라이버", "", BuildDrivers);
+            AddPage("drivers", "드라이버 · 업데이트", "", BuildDrivers);
             AddFillPage("tweaks", "최적화", "", BuildTweaks);
             AddFillPage("debloat", "블로트웨어 삭제", "", BuildDebloat);
             AddFillPage("startup", "시작 프로그램", "", BuildStartup);
@@ -44,7 +47,7 @@ namespace QSetNow
             int n = 1;
             foreach (var (key, title, desc) in new[] {
                 ("apps", "필수 프로그램 설치", "메신저 · 게임 런처 · 브라우저 · 유틸리티 · 그래픽 · 개발 도구 등 120여 종(오픈 소스 다수)을 골라 한 번에 설치하고, 이미 있는 프로그램은 최신으로 업데이트합니다."),
-                ("drivers", "드라이버 확인", "그래픽 드라이버, Windows Update 의 드라이버, 문제가 있는 장치를 확인합니다."),
+                ("drivers", "드라이버 · 업데이트", "그래픽 드라이버, Windows Update 의 드라이버와 보안 업데이트, 문제가 있는 장치를 확인합니다."),
                 ("tweaks", "Windows 최적화", "게임 · 작업 · 사무 용도에 맞춰 설정을 바꿉니다. 바꾼 설정은 언제든 되돌릴 수 있습니다."),
                 ("debloat", "Windows 블로트웨어 삭제", "Edge · Copilot · OneDrive · Xbox · Clipchamp · 뉴스 · 팁 · Teams 처럼 기본으로 깔린 앱을 골라 지웁니다. 위험한 항목은 경고하고, 지운 앱은 되돌릴 수 있습니다.") })
             {
@@ -69,11 +72,13 @@ namespace QSetNow
             fnow.Click += (s, e) => { if (!Finish.Any) Dialogs.Info(this, "할 일을 먼저 체크하세요."); else RunFinish(false); };
             Full(fc, L.Row(fnow));
             f.Controls.Add(fc);
+            ProfileCard(f);
 
             if (_sum == null) _sum = Drivers.Summary();
             var sc = new TCard("이 PC");
             foreach (var (k, v) in _sum) Row(sc, k.StartsWith("드라이브 ") ? I18n.T("드라이브") + k.Substring(4) : I18n.T(k), L.Text(v.Replace(" 남음 / ", " " + I18n.T("남음") + " / ")));
             f.Controls.Add(sc);
+            if (Labs.Dns) DnsCard(f);
         }
         static bool SafeOn(Tweak t) { try { return t.IsOn; } catch { return false; } }
 
@@ -132,6 +137,7 @@ namespace QSetNow
 
         // ── 프로그램 ──
         static readonly HashSet<string> _picked = new HashSet<string>();
+        static string _appsFilter = "";
         Control BuildApps()
         {
             var t = T.Cur;
@@ -143,12 +149,29 @@ namespace QSetNow
             var upd = new TButton("업데이트 있는 항목 체크", BtnKind.Normal, "");
             var none = new TButton("체크 해제", BtnKind.Normal, "");
             var re = new TButton("새로 고침", BtnKind.Normal, "");
-            tools.Controls.AddRange(new Control[] { go, pop, upd, none, re });
+            var find = new TInput(170); find.Box.Text = _appsFilter;
+            var findL = new Label { Text = I18n.T("찾기"), AutoSize = true, ForeColor = t.SubText, Margin = new Padding(0, T.Dpi(8), T.Dpi(4), 0) };
+            var more = new TButton("winget 에서 더 찾기", BtnKind.Normal, "");
+            var findBox = new FlowLayoutPanel { AutoSize = true, WrapContents = false, BackColor = t.Window, Margin = Padding.Empty };   // '찾기' 와 입력 칸이 줄바꿈으로 갈리지 않게
+            findBox.Controls.Add(findL); findBox.Controls.Add(find);
+            tools.Controls.AddRange(new Control[] { go, pop, upd, none, findBox, more, re });
+            if (Labs.UpgradeAll)
+            {
+                var all = new TButton("🧪 모두 업데이트", BtnKind.Normal, "");
+                all.Click += (s, e) => { if (_appsLoading) return; UpgradeAllApps(); };
+                all.Enabled = Kit.IsAdmin && !_demo;
+                tools.Controls.Add(all);
+            }
 
+            bool Hit(AppItem a)
+            {
+                string q = _appsFilter.Trim();
+                return q.Length == 0 || new[] { a.Name, I18n.T(a.Name), a.Desc, I18n.T(a.Desc), a.Id, a.Cat, I18n.T(a.Cat) }.Any(x => x != null && x.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0);
+            }
             void Fill()
             {
                 var rows = new List<TRow>();
-                foreach (var g in Apps.All.GroupBy(a => a.Cat))
+                foreach (var g in Apps.All.Where(Hit).GroupBy(a => a.Cat))
                 {
                     rows.Add(new TRow(null, I18n.T(g.Key)) { Header = true });
                     foreach (var a in g)
@@ -157,6 +180,7 @@ namespace QSetNow
                         rows.Add(new TRow(a, I18n.T(a.Name), st, a.Version ?? "", (a.Oss ? "[" + I18n.T("오픈 소스") + "] " : "") + I18n.T(a.Desc)) { Checked = _picked.Contains(a.Id), Fore = a.Update ? t.Warn : a.Installed ? (Color?)t.SubText : null });
                     }
                 }
+                if (rows.Count == 0) rows.Add(new TRow(null, I18n.F("'{0}' 은(는) 목록에 없습니다 — 'winget 에서 더 찾기' 로 찾아보세요", _appsFilter.Trim())) { Header = true });
                 list.SetRows(rows);
                 Status();
             }
@@ -166,11 +190,13 @@ namespace QSetNow
                 status.Text = (_appsErr != null ? I18n.T(_appsErr) + "  ·  " : "") + (_appsLoaded ? AppsStatus() + "  ·  " : "") + I18n.F("{0}개 체크함", c);
                 go.Enabled = c > 0 && Kit.IsAdmin && !_appsLoading;
             }
-            list.CheckedChanged += () => { _picked.Clear(); foreach (var r in list.CheckedRows) if (r.Tag is AppItem a) _picked.Add(a.Id); Status(); };
+            list.CheckedChanged += () => { foreach (var r in list.Rows) if (r.Tag is AppItem a) { if (r.Checked) _picked.Add(a.Id); else _picked.Remove(a.Id); } Status(); };   // 찾기로 가려진 항목의 체크는 그대로
             list.RowActivated += r => { if (r.Tag is AppItem a) { r.Checked = !r.Checked; list.RefreshRows(); if (r.Checked) _picked.Add(a.Id); else _picked.Remove(a.Id); Status(); } };
             pop.Click += (s, e) => { foreach (var a in Apps.All.Where(x => x.Popular && !x.Installed)) _picked.Add(a.Id); Fill(); };
             upd.Click += (s, e) => { foreach (var a in Apps.All.Where(x => x.Update)) _picked.Add(a.Id); Fill(); };
             none.Click += (s, e) => { _picked.Clear(); Fill(); };
+            find.Box.TextChanged += (s, e) => { _appsFilter = find.Box.Text; Fill(); };
+            more.Click += (s, e) => FindMore(_appsFilter.Trim());
             re.Click += (s, e) => { _appsLoaded = false; LoadApps(); };
             go.Click += (s, e) => InstallPicked();
             list.RowMenu = r =>
@@ -179,6 +205,7 @@ namespace QSetNow
                 var m = new ContextMenuStrip();
                 m.Items.Add(I18n.T("이 프로그램만 설치 · 업데이트"), null, (s2, e2) => InstallList(new List<AppItem> { a })).Enabled = Kit.IsAdmin;
                 m.Items.Add(I18n.T("winget 에서 정보 보기"), null, (s2, e2) => Kit.Open("https://winstall.app/apps/" + a.Id)).Enabled = a.Source == "winget";
+                if (a.Cat == CustomApps.Cat) m.Items.Add(I18n.T("목록에서 빼기 (프로그램은 그대로)"), null, (s2, e2) => { CustomApps.Remove(a); _picked.Remove(a.Id); Fill(); });
                 return m;
             };
             Fill();
@@ -222,10 +249,16 @@ namespace QSetNow
             if (items.Count == 0) return;
             if (!Dialogs.Confirm(this, I18n.F("{0}개 프로그램을 설치 · 업데이트합니다:\n{1}\n\n각 프로그램의 사용권 계약에 동의한 것으로 처리됩니다. 설치 중에는 다른 창이 잠깐 뜰 수 있습니다.", items.Count, string.Join(", ", items.Select(a => I18n.T(a.Name)))), "설치", "취소")) return;
             var results = new List<(AppItem a, string err)>();
+            List<string> cleaned = null;
             Dialogs.Progress(this, "프로그램 설치", async (pr, ct) =>
             {
                 await Task.Run(() =>
                 {
+                    var snap = Labs.Shortcuts && !_demo ? Labs.Snapshot(Labs.DesktopDirs) : null; var t0 = DateTime.Now;
+                    try
+                    {
+                    if (Labs.Parallel && items.Count > 1) { InstallParallel(items, results, pr, ct); }
+                    else
                     for (int i = 0; i < items.Count; i++)
                     {
                         ct.ThrowIfCancellationRequested();
@@ -241,6 +274,8 @@ namespace QSetNow
                         results.Add((a, err));
                         if (err == null) { a.Installed = true; a.Update = false; _picked.Remove(a.Id); }
                     }
+                    }
+                    finally { if (snap != null) try { cleaned = Labs.CleanNew(snap, Labs.DesktopDirs, t0); } catch { } }
                     pr(1, "확인 중…");
                     try { Apps.Refresh(); } catch { }
                 });
@@ -249,17 +284,20 @@ namespace QSetNow
             var fail = results.Where(r => r.err != null).ToList();
             _fillApps?.Invoke();
             if (results.Count == 0) return;
-            if (fail.Count == 0) Banner(I18n.F("{0}개 프로그램을 설치 · 업데이트했습니다.", ok), ("닫기", () => Banner(null), false));
-            else Dialogs.Info(this, I18n.F("성공 {0}개 · 실패 {1}개\n\n{2}", ok, fail.Count, string.Join("\n", fail.Select(r => I18n.T(r.a.Name) + ": " + I18n.T(r.err)))), I18n.T("설치 결과"));
+            string tail = cleaned != null && cleaned.Count > 0 ? " " + I18n.F("🧪 새 바탕 화면 바로 가기 {0}개를 휴지통으로 옮겼습니다: {1}", cleaned.Count, string.Join(", ", cleaned.Take(6)) + (cleaned.Count > 6 ? " …" : "")) : "";
+            if (fail.Count == 0) Banner(I18n.F("{0}개 프로그램을 설치 · 업데이트했습니다.", ok) + tail, ("닫기", () => Banner(null), false));
+            else if (tail.Length > 0) Banner(tail.Trim(), ("닫기", () => Banner(null), false));
+            if (fail.Count > 0) Dialogs.Info(this, I18n.F("성공 {0}개 · 실패 {1}개\n\n{2}", ok, fail.Count, string.Join("\n", fail.Select(r => I18n.T(r.a.Name) + ": " + I18n.T(r.err)))), I18n.T("설치 결과"));
         }
 
         // ── 드라이버 ──
         void BuildDrivers(FlowLayoutPanel f)
         {
             var t = T.Cur;
-            Header(f, "드라이버", "그래픽 드라이버는 제조사 앱으로, 나머지는 Windows Update 로 받는 것이 가장 안전합니다.");
+            Header(f, "드라이버 · 업데이트", "그래픽 드라이버는 제조사 앱으로, 나머지는 Windows Update 로 받는 것이 가장 안전합니다.");
             if (_gpus == null) _gpus = Drivers.Gpus();
             if (_bad == null) _bad = Drivers.Problems();
+            WinUpdateCard(f);
 
             // 그래픽
             var gc = new TCard("그래픽 카드");

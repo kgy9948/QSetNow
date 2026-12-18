@@ -9,7 +9,7 @@ using NowKit;
 
 namespace QSetNow
 {
-    public sealed class DriverUpdate { public string Title, Class, Provider, Model; public DateTime? Date; public long Size; public object Raw; public bool Selected = true; }
+    public sealed class DriverUpdate { public string Title, Class, Provider, Model; public DateTime? Date; public long Size; public object Raw; public bool Selected = true, Optional; }
     public sealed class BadDevice { public string Name, Id, Class; public int Code; }
     public sealed class Gpu { public string Name, Vendor, Version; public DateTime? Date; }
 
@@ -84,19 +84,19 @@ namespace QSetNow
         }
         static string Safe(Func<string> f) { try { return f() ?? ""; } catch { return ""; } }
 
-        /// <summary>고른 드라이버 받기 + 설치. (설치한 수, 다시 시작 필요)</summary>
-        public static (int ok, bool reboot, string error) Install(List<DriverUpdate> list, Action<double, string> prog, CancellationToken ct)
+        /// <summary>고른 드라이버 · 업데이트 받기 + 설치. (설치한 수, 다시 시작 필요)</summary>
+        public static (int ok, bool reboot, string error) Install(List<DriverUpdate> list, Action<double, string> prog, CancellationToken ct, string dlMsg = "드라이버 받는 중…", string insMsg = "드라이버 설치 중…")
         {
             if (list.Count == 0) return (0, false, null);
             dynamic session = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session"));
             session.ClientApplicationID = "QSetNow";
             dynamic coll = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.UpdateColl"));
             foreach (var d in list) { dynamic u = d.Raw; try { if (!(bool)u.EulaAccepted) u.AcceptEula(); } catch { } coll.Add(u); }
-            prog(0.05, "드라이버 받는 중…");
+            prog(0.05, dlMsg);
             dynamic dl = session.CreateUpdateDownloader(); dl.Updates = coll;
             dl.Download();
             ct.ThrowIfCancellationRequested();
-            prog(0.5, "드라이버 설치 중…");
+            prog(0.5, insMsg);
             dynamic ins = session.CreateUpdateInstaller(); ins.Updates = coll;
             dynamic res = ins.Install();
             int ok = 0;
@@ -123,6 +123,7 @@ namespace QSetNow
             if (bb != null) r.Add(("메인보드", (V<string>(bb, "Manufacturer") ?? "").Trim() + " " + (V<string>(bb, "Product") ?? "").Trim()));
             foreach (var d in System.IO.DriveInfo.GetDrives().Where(d => d.DriveType == System.IO.DriveType.Fixed && d.IsReady))
                 r.Add(("드라이브 " + d.Name.TrimEnd('\\'), Kit.Size(d.AvailableFreeSpace) + " 남음 / " + Kit.Size(d.TotalSize)));
+            if (WinUpdates.RebootPending) r.Add(("다시 시작", "필요 — 설치한 업데이트를 마무리하려면 PC 를 다시 시작하세요"));
             return r;
         }
         public static string Board()
