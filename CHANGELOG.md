@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-12-18) — 업데이트 확인 · Update check
+- 업데이트 확인이 사이트의 releases.json 을 먼저 읽어 GitHub 요청 한도(403)에 덜 걸립니다 (3시간 이내 정보는 그대로 쓰고, 아니면 GitHub 에 물어봄).
+---
+- Update checks read the site's releases.json first, so they hit GitHub's rate limit (403) less often (data under 3 hours old is used as is, otherwise GitHub is asked).
+
 ## 1.4.0 — 2026-12-18
 - **실험실 2차** (설정 맨 아래, 모두 기본 꺼짐). [시스템] 표시 항목은 Windows 설정을 바꾸므로 켤 때 경고 창(바꾸는 키 · 값, 생길 수 있는 문제, 되돌리는 법)에서 '이해했고 켭니다' 를 눌러야 켜지고, 바꾸기 전 원래 값을 저장해 끄면 정확히 원래대로 돌아감
   - 🧪 숨겨진 전원 옵션 보이기 [시스템]: 터보 부스트 모드 · 코어 파킹 최소/최대 코어 · EPP · AHCI 링크 전원 관리 · 콘솔 잠금 디스플레이 끄기 시간 · 무인 절전 시간을 제어판 › 전원 옵션 › 고급 설정에 보이게 함 (PowerSettings\…\Attributes, 값 자체는 그대로)
