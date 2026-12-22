@@ -16,6 +16,8 @@ namespace QSetNow
             {
                 Name = "QSetNow", Repo = "kgy9948/QSetNow", Brand = Color.FromArgb(0x1D, 0xB3, 0xA0),
                 DescKo = "새 PC 준비 — 필수 프로그램 · 드라이버 · 최적화", DescEn = "New PC setup — apps, drivers and tweaks",
+                UpdateKo = "새 PC 준비 중이라면 프로그램 · 드라이버 설치를 마친 뒤 업데이트하세요.",
+                UpdateEn = "If you are setting up a new PC, let the apps and drivers finish installing first.",
                 NeedsAdmin = true, ExtraThemes = false, Cli = true,
             };
             if (Updater.HandleApplyUpdate(args)) return 0;
