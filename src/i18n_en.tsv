@@ -886,7 +886,7 @@ QSetNow 처음 설정	QSetNow first-run setup
 건너뛰기	Skip
 다음	Next
 시작하기	Get started
-Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 고르기 · Esc 닫기	Enter next · Backspace back · Ctrl+→ skip · 1–9 pick · Esc close
+Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 · 0 고르기 · Esc 닫기	Enter next · Backspace back · Ctrl+→ skip · 1–9, 0 pick · Esc close
 QSetNow 에 오신 것을 환영합니다	Welcome to QSetNow
 새 PC 준비를 시작하기 전에 몇 가지만 고르세요. 모든 단계는 건너뛸 수 있고, 아무것도 고르지 않으면 지금 기본값 그대로입니다. 설정 › '처음 설정 다시' 로 언제든 다시 열 수 있습니다.	Pick a few things before you start setting up your new PC. Every step can be skipped, and if you pick nothing the current defaults stay as they are. You can open this again any time from Settings › 'Run first-run setup again'.
 고르면 바로 미리 보입니다. 자동은 Windows 의 밝은 / 어두운 모드를 따라갑니다.	Your pick is previewed right away. Auto follows Windows' light / dark mode.

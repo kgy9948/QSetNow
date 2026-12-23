@@ -116,6 +116,7 @@ namespace QSetNow
             var kc = k & Keys.KeyCode;
             if ((k & Keys.Modifiers) == 0 && (kc >= Keys.D1 && kc <= Keys.D9 || kc >= Keys.NumPad1 && kc <= Keys.NumPad9))
             { Toggle(kc >= Keys.NumPad1 ? kc - Keys.NumPad1 : kc - Keys.D1); return true; }
+            if ((k & Keys.Modifiers) == 0 && (kc == Keys.D0 || kc == Keys.NumPad0)) { Toggle(9); return true; }   // 열 번째 항목
             return base.ProcessCmdKey(ref msg, k);
         }
 
@@ -150,7 +151,7 @@ namespace QSetNow
             _body = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = t.Window, Padding = new Padding(0, 0, T.Dpi(8), 0) };
 
             // 아래 단추
-            var bottom = new Panel { Dock = DockStyle.Bottom, Height = T.Fh(58), BackColor = t.Window };
+            var bottom = new Panel { Dock = DockStyle.Bottom, Height = Math.Max(T.Fh(58), T.Ch(32) + T.Dpi(30)), BackColor = t.Window };
             var sep = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = t.Border };
             var left = new FlowLayoutPanel { Dock = DockStyle.Left, AutoSize = true, WrapContents = false, BackColor = t.Window, Padding = new Padding(0, T.Dpi(13), 0, 0) };
             var right = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, WrapContents = false, BackColor = t.Window, Padding = new Padding(0, T.Dpi(13), 0, 0) };
@@ -167,7 +168,7 @@ namespace QSetNow
             next.Click += (s, e) => Next();
             right.Controls.Add(next);
             var hint = new Label { UseMnemonic = false, Dock = DockStyle.Fill, ForeColor = t.SubText, BackColor = t.Window, Font = t.Small, TextAlign = ContentAlignment.MiddleCenter, AutoEllipsis = true, Padding = new Padding(0, T.Dpi(12), 0, 0),
-                Text = I18n.T("Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 고르기 · Esc 닫기") };
+                Text = I18n.T("Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 · 0 고르기 · Esc 닫기") };
             bottom.Controls.Add(hint); bottom.Controls.Add(left); bottom.Controls.Add(right); bottom.Controls.Add(sep);
 
             root.Controls.Add(_body); root.Controls.Add(gap); root.Controls.Add(line); root.Controls.Add(bar); root.Controls.Add(bottom);
@@ -362,7 +363,7 @@ namespace QSetNow
             bool en = args.Contains("--en");
             Kit.Set("lang", en ? "en" : "ko"); I18n.Init(en ? "en" : "ko");
             MainForm.Demo();
-            foreach (var th in new[] { "light", "dark" })
+            foreach (var th in new[] { "light", "dark", "claude-light" })
             {
                 Kit.Set("theme", th); Kit.ApplyTheme();
                 var m = new MainForm { StartPosition = FormStartPosition.Manual, Location = Off, ShowInTaskbar = false };
@@ -427,7 +428,7 @@ namespace QSetNow
                 w.Skip(); Pump(150);
                 Check("skip step 1: theme restored", Kit.GetRaw("theme") == null && w.Step == 1);
                 w.Back(); Pump(150);
-                w.Toggle(2); Pump(150); w.Toggle(5); Pump(150);   // 다크 + English
+                w.Toggle(2); Pump(150); w.Toggle(Kit.ThemeChoices.Length + 2); Pump(150);   // 다크 + English
                 Check("preview: English on", I18n.En);
                 w.Next(); Pump(150);
                 Check("next: theme=dark, lang=en kept", Kit.Get("theme", "") == "dark" && Kit.Get("lang", "") == "en" && w.Step == 1);

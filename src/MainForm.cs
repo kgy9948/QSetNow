@@ -27,13 +27,13 @@ namespace QSetNow
         {
             if (!_customLoaded) { _customLoaded = true; try { CustomApps.Load(); } catch (Exception ex) { Kit.Log("직접 추가한 프로그램 읽기 실패: " + ex.Message); } }
             ExtraSettings = f => { FirstRunCard(f); BuildLabs(f); };
-            AddPage("home", "시작", "", BuildHome);
-            AddFillPage("apps", "프로그램", "", BuildApps);
-            AddPage("drivers", "드라이버 · 업데이트", "", BuildDrivers);
-            AddFillPage("tweaks", "최적화", "", BuildTweaks);
-            AddFillPage("debloat", "블로트웨어 삭제", "", BuildDebloat);
-            AddFillPage("startup", "시작 프로그램", "", BuildStartup);
-            AddFillPage("system", "고급 시스템", "", BuildSystem);
+            AddPage("home", "시작", "\uE80F", BuildHome);
+            AddFillPage("apps", "프로그램", "\uE71D", BuildApps);
+            AddPage("drivers", "드라이버 · 업데이트", "\uE777", BuildDrivers);
+            AddFillPage("tweaks", "최적화", "\uE945", BuildTweaks);
+            AddFillPage("debloat", "블로트웨어 삭제", "\uE74D", BuildDebloat);
+            AddFillPage("startup", "시작 프로그램", "\uE7E8", BuildStartup);
+            AddFillPage("system", "고급 시스템", "\uE90F", BuildSystem);
             AddSettingsPage();
             Shown += (s, e) => FirstRunOnShown();
             if (!Kit.IsAdmin && !DevShot.On) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
@@ -351,7 +351,7 @@ namespace QSetNow
             var ins = new TButton("체크한 드라이버 설치", BtnKind.Primary, "");
             ins.Enabled = Kit.IsAdmin && _drv != null && _drv.Count > 0;
             ins.Click += (s, e) => InstallDrivers();
-            Full(wc, _drv != null && _drv.Count > 0 ? L.Row(ins, find) : L.Row(find));
+            Full(wc, _drv != null && _drv.Count > 0 ? Actions(ins, find) : Actions(find));
             Full(wc, Sub("Windows Update 에 올라온 드라이버는 Microsoft 가 검증한 것입니다. 그래픽 드라이버는 위 제조사 앱의 최신판이 더 새로울 수 있습니다."));
             f.Controls.Add(wc);
 

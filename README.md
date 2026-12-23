@@ -33,7 +33,7 @@
 | LauncherNow 실행 버튼 | O |
 | LauncherNow 관리 · 업데이트 | X · O |
 | 앱 자체 자동 업데이트 | O |
-| 추가 테마 · 클로드 에디션 | X · X |
+| 추가 테마 · 클로드 에디션 | O · O |
 | CLI | O (시작 프로그램 · 블로트웨어 · 검색 · 업데이트 · 프로필) |
 
 ## CLI
@@ -52,5 +52,7 @@ qsetnow labs [list] | labs revert       # 실험 기능 상태 · 모두 끄고 
 
 ## English
 QSetNow gets a freshly installed Windows PC ready: pick essential programs by category and install or update them in one go with winget, check graphics drivers, problem devices and Windows Update drivers, apply gaming, work or office tweaks, and turn startup apps on or off (the same setting Task Manager uses). Every tweak saves the original value first, so it can be reverted. A small CLI lists and toggles startup apps. Windows 10/11.
+
+Themes: Auto, Simple light/dark, Light Plus / Dark Plus with palettes you can make and share, and Claude Edition light/dark with its own layout.
 
 MIT License · NAMU.LABS
