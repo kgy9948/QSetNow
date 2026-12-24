@@ -68,7 +68,7 @@ namespace QSetNow
         {
             var res = new List<DriverUpdate>();
             dynamic session = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session"));
-            session.ClientApplicationID = "QSetNow";
+            session.ClientApplicationID = "QuickSup";
             dynamic searcher = session.CreateUpdateSearcher();
             searcher.ServerSelection = 2; // Windows Update
             searcher.Online = true;
@@ -89,7 +89,7 @@ namespace QSetNow
         {
             if (list.Count == 0) return (0, false, null);
             dynamic session = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session"));
-            session.ClientApplicationID = "QSetNow";
+            session.ClientApplicationID = "QuickSup";
             dynamic coll = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.UpdateColl"));
             foreach (var d in list) { dynamic u = d.Raw; try { if (!(bool)u.EulaAccepted) u.AcceptEula(); } catch { } coll.Add(u); }
             prog(0.05, dlMsg);

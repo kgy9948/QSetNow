@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    QSetNow : 새 PC 준비 — 필수 프로그램 · 드라이버 · Windows 최적화
+    QuickSup : 새 PC 준비 — 필수 프로그램 · 드라이버 · Windows 최적화
     .NET Framework 4.8 (Windows 10/11 기본 내장) → 런타임 설치 없이 실행.  빌드: dotnet build -c Release
   -->
   <PropertyGroup>
@@ -8,16 +8,16 @@
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <AssemblyName>QSetNow</AssemblyName>
+    <AssemblyName>QuickSup</AssemblyName>
     <RootNamespace>QSetNow</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
-    <Version>1.8.0</Version>
-    <Product>QSetNow</Product>
+    <Version>1.9.0</Version>
+    <Product>QuickSup</Product>
     <Company>NAMU.LABS</Company>
-    <AssemblyTitle>QSetNow</AssemblyTitle>
+    <AssemblyTitle>QuickSup</AssemblyTitle>
     <Description>New PC setup: apps, drivers and Windows tweaks</Description>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>ko</SatelliteResourceLanguages>

@@ -36,7 +36,7 @@ namespace QSetNow
             AddFillPage("system", "고급 시스템", "\uE90F", BuildSystem);
             AddSettingsPage();
             Shown += (s, e) => FirstRunOnShown();
-            if (!Kit.IsAdmin && !DevShot.On) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
+            if (!Kit.IsAdmin && !DevShot.On) Shown += (s, e) => Banner("관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QuickSup 을 다시 실행해 권한을 허용하세요.", ("닫기", () => Banner(null), false));
         }
 
         // ── 시작 ──
@@ -62,12 +62,12 @@ namespace QSetNow
             }
 
             // ── 마무리 (선택, 기본 꺼짐) ──
-            var fc = new TCard(I18n.F("{0}. {1}", n++, I18n.T("마무리 (선택)")), "QSetNow 를 닫을 때 — 모든 설치 · 작업이 끝난 뒤 — 실행합니다. '지금 마무리' 로 바로 할 수도 있습니다.");
-            var fl = new TCheck("LauncherNow 설치 (Now 앱을 한곳에서 설치 · 업데이트)") { Checked = Finish.Launcher };
-            var fr = new TCheck("QSetNow 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)") { Checked = Finish.Remove };
+            var fc = new TCard(I18n.F("{0}. {1}", n++, I18n.T("마무리 (선택)")), "QuickSup 을 닫을 때 — 모든 설치 · 작업이 끝난 뒤 — 실행합니다. '지금 마무리' 로 바로 할 수도 있습니다.");
+            var fl = new TCheck("NowDock 설치 (Now 앱을 한곳에서 설치 · 업데이트)") { Checked = Finish.Launcher };
+            var fr = new TCheck("QuickSup 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)") { Checked = Finish.Remove };
             fl.CheckedChanged += (s, e) => { if (!_demo) Finish.Launcher = fl.Checked; };
             fr.CheckedChanged += (s, e) => { if (!_demo) Finish.Remove = fr.Checked; };
-            if (Finish.LauncherInstalled) fl.Text = I18n.T("LauncherNow 설치 (이미 설치됨)");
+            if (Finish.LauncherInstalled) fl.Text = I18n.T("NowDock 설치 (이미 설치됨)");
             Full(fc, fl); Full(fc, fr);
             var fnow = new TButton("지금 마무리", BtnKind.Normal, "");
             fnow.Click += (s, e) => { if (!Finish.Any) Dialogs.Info(this, "할 일을 먼저 체크하세요."); else RunFinish(false); };
@@ -87,7 +87,7 @@ namespace QSetNow
         bool RunFinish(bool closing)
         {
             if (_demo || Finish.Done) return true;
-            if (!closing && Finish.Remove && !Dialogs.Confirm(this, "마무리하면 QSetNow 가 닫히고 지워집니다. 계속할까요?", "마무리", "취소", true)) return false;
+            if (!closing && Finish.Remove && !Dialogs.Confirm(this, "마무리하면 QuickSup 이 닫히고 지워집니다. 계속할까요?", "마무리", "취소", true)) return false;
             string err = null;
             if (Finish.Launcher && !Finish.LauncherInstalled)
                 Dialogs.Progress(this, "마무리", async (pr, ct) => { try { err = await Finish.InstallLauncherAsync(pr, ct); } catch (OperationCanceledException) { err = I18n.T("취소했습니다."); } catch (Exception ex) { err = ex.GetBaseException().Message; } });
@@ -95,9 +95,9 @@ namespace QSetNow
             if (err != null)
             {
                 Dialogs.Error(this, err);
-                if (Finish.Remove && !Dialogs.Confirm(this, "LauncherNow 를 설치하지 못했습니다. 그래도 QSetNow 를 지울까요?", "지우기", "남겨 두기", true)) return true;
+                if (Finish.Remove && !Dialogs.Confirm(this, "NowDock 을 설치하지 못했습니다. 그래도 QuickSup 을 지울까요?", "지우기", "남겨 두기", true)) return true;
             }
-            else if (!Finish.Remove) Banner(I18n.T("LauncherNow 를 설치했습니다."), ("닫기", () => Banner(null), false));
+            else if (!Finish.Remove) Banner(I18n.T("NowDock 을 설치했습니다."), ("닫기", () => Banner(null), false));
             if (Finish.Remove)
             {
                 try { Finish.ScheduleRemove(); } catch (Exception ex) { Dialogs.Error(this, ex.Message); return true; }
@@ -453,7 +453,7 @@ namespace QSetNow
             all.Click += (s, e) =>
             {
                 var bk = Tweaks.All.Where(x => x.HasBackup).ToList();
-                if (Dialogs.Confirm(this, I18n.F("QSetNow 가 바꾼 {0}개 항목을 모두 원래 값으로 되돌립니다.", bk.Count), "되돌리기", "취소")) RunTweaks(bk, false, Fill, true);
+                if (Dialogs.Confirm(this, I18n.F("QuickSup 이 바꾼 {0}개 항목을 모두 원래 값으로 되돌립니다.", bk.Count), "되돌리기", "취소")) RunTweaks(bk, false, Fill, true);
             };
             Fill();
             return page;
@@ -472,7 +472,7 @@ namespace QSetNow
             {
                 var nob = items.Where(x => !x.HasBackup).ToList();
                 items = items.Except(nob).ToList();
-                if (items.Count == 0) { Dialogs.Info(this, "체크한 항목은 QSetNow 가 바꾼 적이 없어 되돌릴 값이 없습니다."); return; }
+                if (items.Count == 0) { Dialogs.Info(this, "체크한 항목은 QuickSup 이 바꾼 적이 없어 되돌릴 값이 없습니다."); return; }
             }
             bool risky = on && items.Any(x => x.Risky);
             if (!confirmed && on && !Dialogs.Confirm(this, I18n.F("{0}개 항목을 적용합니다:\n{1}", items.Count, string.Join("\n", items.Select(x => (x.Risky ? "⚠ " : "· ") + I18n.T(x.Name)))) + (risky ? "\n\n" + I18n.T("⚠ 표시한 항목은 보안을 낮추거나 Windows 동작을 크게 바꿉니다. 먼저 '복원 지점 만들기' 를 권합니다.") : ""), "적용", "취소", risky)) return;

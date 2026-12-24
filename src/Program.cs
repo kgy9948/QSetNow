@@ -14,7 +14,7 @@ namespace QSetNow
         {
             Kit.Meta = new AppMeta
             {
-                Name = "QSetNow", Repo = "kgy9948/QSetNow", Brand = Color.FromArgb(0x1D, 0xB3, 0xA0),
+                Name = "QuickSup", OldNames = new[] { "QSetNow" }, Repo = "kgy9948/QuickSup", Brand = Color.FromArgb(0x0B, 0x74, 0x70), BrandDark = Color.FromArgb(0x10, 0xA7, 0xA1),
                 DescKo = "새 PC 준비 — 필수 프로그램 · 드라이버 · 최적화", DescEn = "New PC setup — apps, drivers and tweaks",
                 UpdateKo = "새 PC 준비 중이라면 프로그램 · 드라이버 설치를 마친 뒤 업데이트하세요.",
                 UpdateEn = "If you are setting up a new PC, let the apps and drivers finish installing first.",
@@ -51,7 +51,8 @@ namespace QSetNow
                     case "updates": return UpdatesCmd(a);
                     case "profile": return ProfileCmd(a);
                     case "labs": return LabsCmd(a);
-                    case "version": Cli.Out("QSetNow " + Kit.Version); return 0;
+                    case "update": return Updater.Command(a);
+                    case "version": Cli.Out("QuickSup " + Kit.Version); return 0;
                     case "help": case "-h": case "--help": case "/?": Help(); return 0;
                     default: Cli.Err(I18n.F("알 수 없는 명령: {0}", cmd)); Help(); return 2;
                 }
@@ -61,9 +62,9 @@ namespace QSetNow
 
         static void Help()
         {
-            Cli.Out("QSetNow " + Kit.Version + " — " + I18n.T("새 PC 준비 — 필수 프로그램 · 드라이버 · 최적화"));
+            Cli.Out("QuickSup " + Kit.Version + " — " + I18n.T("새 PC 준비 — 필수 프로그램 · 드라이버 · 최적화"));
             Cli.Out("");
-            Cli.Out(I18n.T("사용법: qsetnow <명령> [옵션] [--json]"));
+            Cli.Out(I18n.T("사용법: quicksup <명령> [옵션] [--json]"));
             Cli.Out("");
             Cli.Out("  startup [list]");
             Cli.Out("      " + I18n.T("로그온할 때 켜지는 앱 (켜짐 · 꺼짐 · 위치)"));
@@ -74,7 +75,7 @@ namespace QSetNow
             Cli.Out("  debloat remove <" + I18n.T("패키지") + "...> [--dry-run]");
             Cli.Out("      " + I18n.T("앱 제거 (관리자). --dry-run 은 무엇을 지울지만 보여 줌"));
             Cli.Out("  debloat removed");
-            Cli.Out("      " + I18n.T("QSetNow 로 지운 앱 (되돌리기 목록)"));
+            Cli.Out("      " + I18n.T("QuickSup 으로 지운 앱 (되돌리기 목록)"));
             Cli.Out("  search <" + I18n.T("이름") + ">");
             Cli.Out("      " + I18n.T("winget 저장소에서 프로그램 찾기 (설치하지 않음)"));
             Cli.Out("  updates");
@@ -84,7 +85,7 @@ namespace QSetNow
             Cli.Out("  labs [list]  |  labs revert");
             Cli.Out("      " + I18n.T("실험 기능 켜짐 · 꺼짐 · 바꾼 시스템 값 보기 | 모두 끄고 원래 값으로 되돌리기 (관리자)"));
             Cli.Out("  finish [--launcher] [--remove]");
-            Cli.Out("      " + I18n.T("마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)"));
+            Cli.Out("      " + I18n.T("마무리: NowDock 설치 · QuickSup 스스로 삭제 (옵션 없이 = 설정에 체크한 것)"));
         }
 
         static int SearchCmd(List<string> a)
@@ -113,7 +114,7 @@ namespace QSetNow
         static int ProfileCmd(List<string> a)
         {
             string sub = a.Count > 0 ? a[0].ToLowerInvariant() : ""; if (a.Count > 0) a.RemoveAt(0);
-            if (a.Count == 0 || (sub != "export" && sub != "show")) { Cli.Err(I18n.T("사용법: qsetnow profile export <파일> | profile show <파일>")); return 2; }
+            if (a.Count == 0 || (sub != "export" && sub != "show")) { Cli.Err(I18n.T("사용법: quicksup profile export <파일> | profile show <파일>")); return 2; }
             string file = string.Join(" ", a);
             if (sub == "show")
             {
@@ -174,9 +175,9 @@ namespace QSetNow
             {
                 var err = Finish.InstallLauncherAsync((p, s) => { if (s != null) Cli.Out(s); }, System.Threading.CancellationToken.None).GetAwaiter().GetResult();
                 if (err != null) { Cli.Err(err); return 1; }
-                Cli.Out(I18n.T("LauncherNow 를 설치했습니다."));
+                Cli.Out(I18n.T("NowDock 을 설치했습니다."));
             }
-            if (r) { Finish.ScheduleRemove(); Cli.Out(I18n.T("QSetNow 를 지웁니다.")); }
+            if (r) { Finish.ScheduleRemove(); Cli.Out(I18n.T("QuickSup 을 지웁니다.")); }
             return 0;
         }
 
@@ -201,7 +202,7 @@ namespace QSetNow
                 return 0;
             }
             if (sub != "remove" && sub != "rm") { Cli.Err(I18n.F("알 수 없는 명령: {0}", sub)); return 2; }
-            if (a.Count == 0) { Cli.Err(I18n.T("패키지 이름을 주세요 (qsetnow debloat list).")); return 2; }
+            if (a.Count == 0) { Cli.Err(I18n.T("패키지 이름을 주세요 (quicksup debloat list).")); return 2; }
             var sel = new List<Adv.AppPkg>(); int rc = 0;
             foreach (var n in a)
             {
@@ -230,7 +231,7 @@ namespace QSetNow
                 return 0;
             }
             if (sub != "on" && sub != "off") { Cli.Err(I18n.F("알 수 없는 명령: {0}", sub)); return 2; }
-            if (a.Count == 0) { Cli.Err(I18n.T("이름을 주세요 (qsetnow startup list).")); return 2; }
+            if (a.Count == 0) { Cli.Err(I18n.T("이름을 주세요 (quicksup startup list).")); return 2; }
             var name = string.Join(" ", a);
             var hit = all.Where(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
             if (hit.Count == 0) { Cli.Err(I18n.F("그런 시작 프로그램이 없습니다: {0}", name)); return 1; }

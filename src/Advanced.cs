@@ -461,7 +461,7 @@ namespace QSetNow
             new SecKey { Key = "EnableAdminAccount", Name = "기본 제공 Administrator 계정 사용", Bool = true },
             new SecKey { Key = "LSAAnonymousNameLookup", Name = "익명 SID/이름 변환 허용", Bool = true },
         };
-        static string SecDir => Path.Combine(Path.GetTempPath(), "QSetNow-sec");
+        static string SecDir => Path.Combine(Path.GetTempPath(), "QuickSup-sec");
 
         /// <summary>현재 [System Access] 값 읽기. 실패하면 null + err</summary>
         public static Dictionary<string, int> ReadSec(out string err)
@@ -571,7 +571,7 @@ namespace QSetNow
         {
             // 하루 한 번 제한을 잠깐 풂
             try { using (var k = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore")) k.SetValue("SystemRestorePointCreationFrequency", 0, RegistryValueKind.DWord); } catch { }
-            var e = PS("Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -EA SilentlyContinue; Checkpoint-Computer -Description 'QSetNow' -RestorePointType MODIFY_SETTINGS -EA Stop", out var o, 300000);
+            var e = PS("Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -EA SilentlyContinue; Checkpoint-Computer -Description 'QuickSup' -RestorePointType MODIFY_SETTINGS -EA Stop", out var o, 300000);
             return e == null ? null : FirstLine(e);
         }
     }

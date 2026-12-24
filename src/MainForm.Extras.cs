@@ -81,7 +81,7 @@ namespace QSetNow
             if (ups == null) return;
             if (ups.Count == 0) { Dialogs.Info(this, "winget 이 아는 프로그램은 모두 최신입니다."); return; }
             string list = string.Join("\n", ups.Take(20).Select(c => "· " + c[0] + "   " + c[2] + " → " + c[3])) + (ups.Count > 20 ? "\n…" : "");
-            if (!Dialogs.Confirm(this, I18n.F("🧪 실험 기능: winget 이 아는 프로그램 {0}개를 모두 업데이트합니다 (QSetNow 목록에 없는 것 포함).", ups.Count) + "\n" + list + "\n\n" + I18n.T("업데이트하는 동안 그 프로그램이 닫힐 수 있습니다."), "모두 업데이트", "취소", true)) return;
+            if (!Dialogs.Confirm(this, I18n.F("🧪 실험 기능: winget 이 아는 프로그램 {0}개를 모두 업데이트합니다 (QuickSup 목록에 없는 것 포함).", ups.Count) + "\n" + list + "\n\n" + I18n.T("업데이트하는 동안 그 프로그램이 닫힐 수 있습니다."), "모두 업데이트", "취소", true)) return;
             int code = 0; int done = 0;
             Dialogs.Progress(this, "모두 업데이트", async (pr, ct) =>
             {
@@ -132,7 +132,7 @@ namespace QSetNow
                 }
                 p = SetupProfile.FromThisPc();
             }
-            using (var d = new SaveFileDialog { Filter = I18n.T("QSetNow 프로필") + " (*.qsetnow.json)|*.qsetnow.json|JSON (*.json)|*.json", FileName = "QSetNow-" + DateTime.Now.ToString("yyyyMMdd") + ".qsetnow.json", OverwritePrompt = true })
+            using (var d = new SaveFileDialog { Filter = I18n.T("QuickSup 프로필") + " (*.quicksup.json)|*.quicksup.json|JSON (*.json)|*.json", FileName = "QuickSup-" + DateTime.Now.ToString("yyyyMMdd") + ".quicksup.json", OverwritePrompt = true })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try { File.WriteAllText(d.FileName, p.ToJson(), new UTF8Encoding(false)); }
@@ -144,7 +144,7 @@ namespace QSetNow
         void ImportProfile()
         {
             string file;
-            using (var d = new OpenFileDialog { Filter = I18n.T("QSetNow 프로필") + " (*.json)|*.json|" + I18n.T("모든 파일") + " (*.*)|*.*" })
+            using (var d = new OpenFileDialog { Filter = I18n.T("QuickSup 프로필") + " (*.json)|*.json|" + I18n.T("모든 파일") + " (*.*)|*.*" })
             { if (d.ShowDialog(this) != DialogResult.OK) return; file = d.FileName; }
             SetupProfile p;
             try { p = SetupProfile.FromJson(File.ReadAllText(file)); }
@@ -248,8 +248,8 @@ namespace QSetNow
         /// <summary>실험 기능 목록: 키 · 이름 · 한 줄 설명 · 켤 때 확인 문구 (시스템 항목은 LabWarning 이 따로 경고)</summary>
         internal static readonly (string key, string name, string desc, string ask)[] LabItems = new[] {
                 ("lab.parallel", "🧪 동시 설치 (2개씩)", "프로그램을 두 개씩 함께 설치해 시간을 줄입니다. 설치 프로그램끼리 부딪혀 실패하면 그것만 하나씩 다시 설치합니다.", (string)null),
-                ("lab.upgradeall", "🧪 모든 프로그램 한 번에 업데이트", "'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QSetNow 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.", null),
-                ("lab.shortcuts", "🧪 설치 후 새 바탕 화면 바로 가기 정리", "QSetNow 로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.",
+                ("lab.upgradeall", "🧪 모든 프로그램 한 번에 업데이트", "'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QuickSup 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.", null),
+                ("lab.shortcuts", "🧪 설치 후 새 바탕 화면 바로 가기 정리", "QuickSup 으로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.",
                     "설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 자동으로 휴지통으로 옮깁니다. 그 사이 직접 만든 바로 가기도 옮겨질 수 있습니다 (휴지통에서 되살릴 수 있음). 켤까요?"),
                 ("lab.dns", "🧪 DNS 속도 측정 · 바꾸기", "'시작' 에 DNS 카드가 생깁니다. 공개 DNS 서버의 응답 시간을 재고 가장 빠른 서버로 바꿉니다 (원래 DNS 로 되돌리기 가능).",
                     "DNS 카드에서 '바꾸기' 를 누르면 이 PC 의 네트워크 설정이 바뀝니다. 회사 · 학교 네트워크나 VPN 에서는 내부 사이트가 열리지 않을 수 있습니다. 켤까요?"),
@@ -266,7 +266,7 @@ namespace QSetNow
             if (Labs.SystemLabs.Contains(key))
             {
                 if (_demo) { Kit.Set(key, on); return on; }
-                if (!Kit.IsAdmin) { Dialogs.Error(owner, I18n.T("관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.")); return !on; }
+                if (!Kit.IsAdmin) { Dialogs.Error(owner, I18n.T("관리자 권한이 필요합니다. QuickSup 을 관리자로 다시 실행하세요.")); return !on; }
                 if (on)
                 {
                     if (!LabWarning(key, owner)) return false;
@@ -318,14 +318,14 @@ namespace QSetNow
                 Full(c, cb);
                 var d = Sub(desc); d.Margin = new Padding(T.Dpi(28), 0, 0, T.Dpi(6)); Full(c, d);
             }
-            var note = Sub("[시스템] 표시는 Windows 설정을 바꿉니다. 켤 때 원래 값을 저장해 두고, 끄거나 '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌립니다.");
+            var note = Sub("[시스템] 표시는 Windows 설정을 바꿉니다. 켤 때 원래 값을 저장해 두고, 끄거나 '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QuickSup 을 제거할 때도 자동으로 되돌립니다.");
             Full(c, note);
             var revert = new TButton("모두 되돌리기", BtnKind.Normal, "");
             revert.Click += (s, e) =>
             {
                 if (!Dialogs.Confirm(this, I18n.T("실험 기능을 모두 끄고, 실험실이 바꾼 Windows 설정(전원 옵션 · 코어 파킹 · Nagle · DNS)을 저장해 둔 원래 값으로 되돌립니다."), "모두 되돌리기", "취소", false, I18n.T("실험실"))) return;
                 if (_demo) return;
-                if (Labs.AnySystemBackup && !Kit.IsAdmin) { Dialogs.Error(this, I18n.T("관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.")); return; }
+                if (Labs.AnySystemBackup && !Kit.IsAdmin) { Dialogs.Error(this, I18n.T("관리자 권한이 필요합니다. QuickSup 을 관리자로 다시 실행하세요.")); return; }
                 List<string> fails = null;
                 Cursor = Cursors.WaitCursor;
                 try { fails = Labs.RevertAll(); } catch (Exception ex) { fails = new List<string> { ex.Message }; } finally { Cursor = Cursors.Default; }
@@ -342,7 +342,7 @@ namespace QSetNow
         /// <summary>🧪 설치가 끝나면 PC 끄기: 2분 뒤 종료를 걸고 취소 창을 띄움</summary>
         void LabAutoShutdown(int ok, int fail)
         {
-            if (Kit.Run("shutdown.exe", "/s /t 120 /c \"QSetNow: install finished\"", 15000) != 0) return;
+            if (Kit.Run("shutdown.exe", "/s /t 120 /c \"QuickSup: install finished\"", 15000) != 0) return;
             Kit.Log("🧪 설치가 끝나 2분 뒤 종료 예약");
             int r = Dialogs.Choose(this, I18n.F("🧪 설치가 끝났습니다 (성공 {0}개 · 실패 {1}개). 2분 뒤 PC 가 꺼집니다.", ok, fail) + "\n\n" + I18n.T("저장하지 않은 작업이 있으면 '끄지 않기' 를 누르세요."), "끄지 않기", "지금 끄기");
             if (r == 1) { Kit.Run("shutdown.exe", "/s /t 0", 15000); return; }
@@ -377,7 +377,7 @@ namespace QSetNow
             }
             var paras = new List<string> { I18n.T("이 실험 기능은 Windows 시스템 설정을 바꿉니다.") };
             paras.AddRange(what); paras.AddRange(risk);
-            paras.Add(I18n.T("되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌리고, 명령 줄에서는 qsetnow labs revert 로 되돌릴 수 있습니다."));
+            paras.Add(I18n.T("되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QuickSup 을 제거할 때도 자동으로 되돌리고, 명령 줄에서는 quicksup labs revert 로 되돌릴 수 있습니다."));
             return Dialogs.Confirm(owner ?? this, string.Join("\n\n", paras), I18n.T("이해했고 켭니다"), I18n.T("취소"), true, I18n.T("⚠ 실험실 — 시스템 설정 변경"));
         }
 
@@ -389,7 +389,7 @@ namespace QSetNow
             var t = T.Cur;
             var c = new TCard("🧪 DNS 속도", "공개 DNS 서버의 응답 시간을 재고(작을수록 빠름), 가장 빠른 서버로 바꿉니다. 실험 기능입니다.");
             var cur = _demo ? new List<string> { "192.168.0.1" } : Labs.CurrentDns();
-            Row(c, "지금 DNS", L.Text(cur.Count == 0 ? "-" : string.Join(", ", cur) + (Labs.DnsHasBackup ? "   (" + I18n.T("QSetNow 가 바꿈") + ")" : "")));
+            Row(c, "지금 DNS", L.Text(cur.Count == 0 ? "-" : string.Join(", ", cur) + (Labs.DnsHasBackup ? "   (" + I18n.T("QuickSup 이 바꿈") + ")" : "")));
             if (_dnsRes != null)
                 foreach (var x in _dnsRes.OrderBy(x => x.ms < 0 ? int.MaxValue : x.ms))
                 {

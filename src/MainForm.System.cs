@@ -151,13 +151,13 @@ namespace QSetNow
                     bool sg = Adv.Suggest.TryGetValue(s.Name, out var why);
                     if (_svcSuggestOnly && !sg) continue;
                     if (q.Length > 0 && s.Display.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0 && s.Name.IndexOf(q, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                    string memo = Adv.SvcHasBackup(s.Name) ? I18n.T("QSetNow 가 바꿈 · 되돌릴 수 있음") : sg ? I18n.T("끄면 좋음: ") + I18n.T(why) : "";
+                    string memo = Adv.SvcHasBackup(s.Name) ? I18n.T("QuickSup 이 바꿈 · 되돌릴 수 있음") : sg ? I18n.T("끄면 좋음: ") + I18n.T(why) : "";
                     rows.Add(new TRow(s, s.Display, s.Name, StateName(s.State), StartName(s), memo)
                     { Fore = Adv.SvcHasBackup(s.Name) ? (Color?)t.Accent : s.Start == 4 ? (Color?)t.SubText : null }
                         .K(s.Display, s.Name, StateName(s.State), s.Start, memo));
                 }
                 list.SetRows(rows);
-                status.Text = I18n.F("서비스 {0}개 · 보이는 것 {1}개 · QSetNow 가 바꾼 것 {2}개", _svcs.Count, rows.Count, _svcs.Count(x => Adv.SvcHasBackup(x.Name)));
+                status.Text = I18n.F("서비스 {0}개 · 보이는 것 {1}개 · QuickSup 이 바꾼 것 {2}개", _svcs.Count, rows.Count, _svcs.Count(x => Adv.SvcHasBackup(x.Name)));
             }
             async void Load() { _svcs = await Task.Run(() => { try { return LoadSvcs(); } catch { return new List<Svc>(); } }); if (!IsDisposed) Fill(); }
             List<Svc> Sel() { var c = list.CheckedRows.Select(r => r.Tag).OfType<Svc>().ToList(); return c.Count > 0 ? c : list.SelectedRows.Select(r => r.Tag).OfType<Svc>().ToList(); }
@@ -270,7 +270,7 @@ namespace QSetNow
             {
                 if (_demo || !Kit.IsAdmin) return;
                 var rmd = Adv.RemovedList();
-                if (rmd.Count == 0) { Dialogs.Info(this, "되돌릴 앱이 없습니다. (QSetNow 로 지운 앱만 여기에 나옵니다.)"); return; }
+                if (rmd.Count == 0) { Dialogs.Info(this, "되돌릴 앱이 없습니다. (QuickSup 으로 지운 앱만 여기에 나옵니다.)"); return; }
                 int i = Dialogs.Pick(this, I18n.T("다시 설치할 앱을 고르세요. Edge · OneDrive 는 winget 으로 설치하고, 나머지는 Microsoft Store 의 앱 페이지가 열립니다 ('받기' 를 누르세요)."), rmd.Select(x => I18n.T(x.Display)).ToList(), 0, I18n.T("되돌리기"));
                 if (i < 0) return;
                 string err = null; var x0 = rmd[i];

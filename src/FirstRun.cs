@@ -37,7 +37,7 @@ namespace QSetNow
         {
             _main = main;
             T.DpiScale = T.FormScale(this);
-            Text = I18n.T("QSetNow 처음 설정");
+            Text = I18n.T("QuickSup 처음 설정");
             ShowMinMax = false; MinimizeBox = MaximizeBox = false; ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             try { Icon = Icon.ExtractAssociatedIcon(Kit.ExePath); } catch { }
@@ -129,7 +129,7 @@ namespace QSetNow
             foreach (var c in Controls.Cast<Control>().ToList()) { Controls.Remove(c); c.Dispose(); }
             BackColor = t.Window; ForeColor = t.Text; Font = t.Font;
             Padding = new Padding(0, TitleH, 0, 0);
-            Text = I18n.T("QSetNow 처음 설정");
+            Text = I18n.T("QuickSup 처음 설정");
             _opts.Clear();
 
             var root = new Panel { Dock = DockStyle.Fill, BackColor = t.Window, Padding = new Padding(T.Dpi(28), T.Dpi(12), T.Dpi(20), T.Dpi(12)) };
@@ -231,7 +231,7 @@ namespace QSetNow
         // ① 모양
         void BuildLook()
         {
-            Title("QSetNow 에 오신 것을 환영합니다", "새 PC 준비를 시작하기 전에 몇 가지만 고르세요. 모든 단계는 건너뛸 수 있고, 아무것도 고르지 않으면 지금 기본값 그대로입니다. 설정 › '처음 설정 다시' 로 언제든 다시 열 수 있습니다.");
+            Title("QuickSup 에 오신 것을 환영합니다", "새 PC 준비를 시작하기 전에 몇 가지만 고르세요. 모든 단계는 건너뛸 수 있고, 아무것도 고르지 않으면 지금 기본값 그대로입니다. 설정 › '처음 설정 다시' 로 언제든 다시 열 수 있습니다.");
             Section("테마");
             string th = Kit.Get("theme", "auto");
             foreach (var k in Kit.ThemeChoices) { var key = k; Opt(Kit.ThemeLabel(k), th == k, on => PreviewLook("theme", key), "fr.theme"); }
@@ -245,14 +245,14 @@ namespace QSetNow
         // ② 업데이트 · 마무리 (QSetNow 는 Windows 와 함께 켜지거나 트레이에 남지 않음)
         void BuildUpdate()
         {
-            Title("업데이트 · 마무리", "QSetNow 는 Windows 와 함께 켜지지 않고 트레이에도 남지 않습니다. 새 버전 확인과, 모든 작업을 끝내고 창을 닫을 때 할 일을 고르세요.");
+            Title("업데이트 · 마무리", "QuickSup 은 Windows 와 함께 켜지지 않고 트레이에도 남지 않습니다. 새 버전 확인과, 모든 작업을 끝내고 창을 닫을 때 할 일을 고르세요.");
             Section("업데이트");
             Opt("자동으로 확인 (하루 한 번)", _upAuto, v => _upAuto = v);
             Opt("받아 둔 새 버전을 창을 닫을 때 자동 설치", _upInst, v => _upInst = v);
             Note("GitHub 릴리스에서 새 버전을 확인합니다. 둘 다 기본으로 켜져 있습니다.", 28);
-            Section("마무리 (QSetNow 를 닫을 때)");
-            Opt("LauncherNow 설치 (Now 앱을 한곳에서 설치 · 업데이트)", _finL, v => _finL = v);
-            Opt("QSetNow 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)", _finR, v => _finR = v);
+            Section("마무리 (QuickSup 을 닫을 때)");
+            Opt("NowDock 설치 (Now 앱을 한곳에서 설치 · 업데이트)", _finL, v => _finL = v);
+            Opt("QuickSup 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)", _finR, v => _finR = v);
             Note("기본은 둘 다 꺼짐. 모든 설치 · 작업이 끝난 뒤 창을 닫을 때 실행되고, '시작' 페이지에서 바꾸거나 바로 마무리할 수 있습니다.", 28);
         }
 
@@ -293,7 +293,7 @@ namespace QSetNow
                 });
                 Note(desc, 28);
             }
-            Note("[시스템] 항목은 켤 때 무엇을 바꾸는지 경고 창이 뜨고, 원래 값을 저장해 둡니다. 설정 › 실험실에서 언제든 끄거나 '모두 되돌리기' 할 수 있고, QSetNow 를 제거할 때도 자동으로 되돌립니다.");
+            Note("[시스템] 항목은 켤 때 무엇을 바꾸는지 경고 창이 뜨고, 원래 값을 저장해 둡니다. 설정 › 실험실에서 언제든 끄거나 '모두 되돌리기' 할 수 있고, QuickSup 을 제거할 때도 자동으로 되돌립니다.");
         }
 
         // ⑤ 끝
@@ -307,8 +307,8 @@ namespace QSetNow
             KitForm.Row(c, I18n.T("언어"), L.Text(lg == "ko" ? "한국어" : lg == "en" ? "English" : I18n.T("자동 (Windows 언어)")));
             KitForm.Row(c, I18n.T("업데이트"), L.Text(I18n.F("자동 확인 {0} · 닫을 때 자동 설치 {1}", On(Updater.AutoCheck), On(Updater.AutoInstall))));
             var fin = new List<string>();
-            if (Finish.Launcher) fin.Add(I18n.T("LauncherNow 설치"));
-            if (Finish.Remove) fin.Add(I18n.T("QSetNow 스스로 삭제"));
+            if (Finish.Launcher) fin.Add(I18n.T("NowDock 설치"));
+            if (Finish.Remove) fin.Add(I18n.T("QuickSup 스스로 삭제"));
             KitForm.Row(c, I18n.T("마무리"), L.Text(fin.Count == 0 ? I18n.T("없음") : string.Join(" · ", fin)));
             var use = new List<string>();
             if (_donePreset >= 0) use.Add(I18n.F("{0} 최적화 체크", I18n.T(Tweaks.PresetNames[_donePreset])));

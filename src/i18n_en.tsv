@@ -78,7 +78,7 @@ Intel 드라이버 및 지원 도우미	Intel Driver and Support Assistant
 프로그램	Programs
 드라이버	Drivers
 최적화	Tweaks
-관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QSetNow 를 다시 실행해 권한을 허용하세요.	Installs, drivers and tweaks are off because QSetNow isn't running as administrator. Restart QSetNow and allow the permission.
+관리자 권한이 없어 설치 · 드라이버 · 최적화 기능이 꺼져 있습니다. QuickSup 을 다시 실행해 권한을 허용하세요.	Installs, drivers and tweaks are off because QuickSup isn't running as administrator. Restart QuickSup and allow the permission.
 닫기	Close
 새 PC 준비	Set up a new PC
 Windows 를 새로 설치한 뒤 필요한 일을 순서대로: 필수 프로그램 → 드라이버 → 최적화.	Everything to do after a fresh Windows install, in order: essential programs → drivers → tweaks.
@@ -170,10 +170,10 @@ Windows Update 에서 드라이버를 찾는 중… (몇 분 걸릴 수 있음)	
 적용됨	Applied
 기본값	Default
 {0}개 적용됨 · {1}개 체크함 · 되돌릴 수 있는 항목 {2}개	{0} applied · {1} checked · {2} can be reverted
-QSetNow 가 바꾼 {0}개 항목을 모두 원래 값으로 되돌립니다.	Revert all {0} settings QSetNow changed to their original values.
+QuickSup 이 바꾼 {0}개 항목을 모두 원래 값으로 되돌립니다.	Revert all {0} settings QuickSup changed to their original values.
 되돌리기	Revert
 체크한 항목은 이미 모두 적용되어 있습니다.	The checked settings are already applied.
-체크한 항목은 QSetNow 가 바꾼 적이 없어 되돌릴 값이 없습니다.	QSetNow never changed the checked settings, so there's nothing to revert.
+체크한 항목은 QuickSup 이 바꾼 적이 없어 되돌릴 값이 없습니다.	QuickSup never changed the checked settings, so there's nothing to revert.
 {0}개 항목을 적용합니다:\n{1}	Apply {0} settings:\n{1}
  일부 항목은 PC 를 다시 시작해야 적용됩니다.	 Some settings take effect after a restart.
  일부 항목은 로그아웃 후 다시 로그인해야 적용됩니다.	 Some settings take effect after you sign out and back in.
@@ -262,10 +262,10 @@ Windows 에 로그온할 때 함께 켜지는 앱입니다. 끄면 다음 로그
 {0}개를 켰습니다 (다음 로그온부터)	Turned on {0} (from the next sign-in)
 {0}개를 껐습니다 (다음 로그온부터)	Turned off {0} (from the next sign-in)
 파일을 찾지 못했습니다: {0}	File not found: {0}
-사용법: qsetnow <명령> [옵션] [--json]	Usage: qsetnow <command> [options] [--json]
+사용법: quicksup <명령> [옵션] [--json]	Usage: quicksup <command> [options] [--json]
 로그온할 때 켜지는 앱 (켜짐 · 꺼짐 · 위치)	Apps that start at sign-in (on/off, location)
 시작 프로그램 켜기 · 끄기 (작업 관리자와 같은 설정, 모든 사용자 항목은 관리자)	Turn startup apps on or off (same setting as Task Manager; all-users entries need administrator)
-이름을 주세요 (qsetnow startup list).	Give a name (qsetnow startup list).
+이름을 주세요 (quicksup startup list).	Give a name (quicksup startup list).
 그런 시작 프로그램이 없습니다: {0}	No such startup app: {0}
 관리자 권한이 필요합니다: {0}	Administrator rights needed: {0}
 알 수 없는 명령: {0}	Unknown command: {0}
@@ -436,26 +436,26 @@ secedit 실패 (코드 	secedit failed (code
 알리지 않음	Never notify
 UAC 끔 (다시 시작 필요)	UAC off (restart required)
 netsh 실패	netsh failed
-LauncherNow 최신 버전 확인 중…	Checking for the latest LauncherNow…
-LauncherNow 설치 파일을 찾지 못했습니다.	Couldn't find the LauncherNow installer.
-LauncherNow {0} 받는 중…	Downloading LauncherNow {0}…
-LauncherNow 설치 중…	Installing LauncherNow…
-LauncherNow 설치가 끝나지 않았습니다.	The LauncherNow install didn't finish.
-LauncherNow 설치 실패 (코드 {0})	LauncherNow install failed (code {0})
+NowDock 최신 버전 확인 중…	Checking for the latest NowDock…
+NowDock 설치 파일을 찾지 못했습니다.	Couldn't find the NowDock installer.
+NowDock {0} 받는 중…	Downloading NowDock {0}…
+NowDock 설치 중…	Installing NowDock…
+NowDock 설치가 끝나지 않았습니다.	The NowDock install didn't finish.
+NowDock 설치 실패 (코드 {0})	NowDock install failed (code {0})
 고급 시스템	Advanced system
 마무리 (선택)	Wrap-up (optional)
-QSetNow 를 닫을 때 — 모든 설치 · 작업이 끝난 뒤 — 실행합니다. '지금 마무리' 로 바로 할 수도 있습니다.	Runs when you close QSetNow — after all installs and tasks are done. You can also run it now with 'Wrap up now'.
-LauncherNow 설치 (Now 앱을 한곳에서 설치 · 업데이트)	Install LauncherNow (install and update Now apps in one place)
-QSetNow 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)	Remove QSetNow itself (uninstalls an installed copy, deletes a portable copy)
-LauncherNow 설치 (이미 설치됨)	Install LauncherNow (already installed)
+QuickSup 을 닫을 때 — 모든 설치 · 작업이 끝난 뒤 — 실행합니다. '지금 마무리' 로 바로 할 수도 있습니다.	Runs when you close QuickSup — after all installs and tasks are done. You can also run it now with 'Wrap up now'.
+NowDock 설치 (Now 앱을 한곳에서 설치 · 업데이트)	Install NowDock (install and update Now apps in one place)
+QuickSup 스스로 삭제 (설치본은 제거, 포터블은 파일 삭제)	Remove QuickSup itself (uninstalls an installed copy, deletes a portable copy)
+NowDock 설치 (이미 설치됨)	Install NowDock (already installed)
 지금 마무리	Wrap up now
 할 일을 먼저 체크하세요.	Check what to do first.
-마무리하면 QSetNow 가 닫히고 지워집니다. 계속할까요?	Wrapping up will close and remove QSetNow. Continue?
+마무리하면 QuickSup 이 닫히고 지워집니다. 계속할까요?	Wrapping up will close and remove QuickSup. Continue?
 취소했습니다.	Cancelled.
-LauncherNow 를 설치하지 못했습니다. 그래도 QSetNow 를 지울까요?	Couldn't install LauncherNow. Remove QSetNow anyway?
+NowDock 을 설치하지 못했습니다. 그래도 QuickSup 을 지울까요?	Couldn't install NowDock. Remove QuickSup anyway?
 지우기	Remove
 남겨 두기	Keep it
-LauncherNow 를 설치했습니다.	LauncherNow installed.
+NowDock 을 설치했습니다.	NowDock installed.
 ⚠ 표시한 항목은 보안을 낮추거나 Windows 동작을 크게 바꿉니다. 먼저 '복원 지점 만들기' 를 권합니다.	⚠ Marked items lower security or change how Windows works a lot. Making a restore point first is recommended.
 정책 · 기능	Policies · Features
 서비스	Services
@@ -484,9 +484,9 @@ gpupdate /force 실행 중…	Running gpupdate /force…
 중지	Stop
 원래대로	Restore
 서비스 목록을 읽는 중…	Reading services…
-QSetNow 가 바꿈 · 되돌릴 수 있음	Changed by QSetNow · can be undone
+QuickSup 이 바꿈 · 되돌릴 수 있음	Changed by QuickSup · can be undone
 끄면 좋음: 	Good to turn off:
-서비스 {0}개 · 보이는 것 {1}개 · QSetNow 가 바꾼 것 {2}개	{0} services · {1} shown · {2} changed by QSetNow
+서비스 {0}개 · 보이는 것 {1}개 · QuickSup 이 바꾼 것 {2}개	{0} services · {1} shown · {2} changed by QuickSup
 서비스를 체크하거나 고르세요.	Check or select services.
 {0}개 서비스를 '{1}' (으)로 바꿉니다:\n{2}\n\n필요한 서비스를 끄면 Windows 기능이 멈출 수 있습니다. '원래대로' 로 되돌릴 수 있습니다.	Changing {0} services to '{1}':\n{2}\n\nTurning off a needed service can stop Windows features. You can undo it with 'Restore'.
 패키지	Package
@@ -534,9 +534,9 @@ Windows 관리 도구	Windows admin tools
 작업 스케줄러	Task Scheduler
 컴퓨터 관리	Computer Management
 시스템 복원	System Restore
-마무리: LauncherNow 설치 · QSetNow 스스로 삭제 (옵션 없이 = 설정에 체크한 것)	Wrap-up: install LauncherNow · remove QSetNow itself (no options = what's checked in the app)
+마무리: NowDock 설치 · QuickSup 스스로 삭제 (옵션 없이 = 설정에 체크한 것)	Wrap-up: install NowDock · remove QuickSup itself (no options = what's checked in the app)
 할 일이 없습니다 (--launcher · --remove).	Nothing to do (--launcher · --remove).
-QSetNow 를 지웁니다.	Removing QSetNow.
+QuickSup 을 지웁니다.	Removing QuickSup.
 글자	characters
 일 (날짜)	days
 개 (암호)	passwords
@@ -653,7 +653,7 @@ Microsoft 프로그램 (Edge · Copilot · OneDrive)	Microsoft programs (Edge ·
 되돌릴 수 있는 앱 {0}개	{0} apps can be restored
 주의 — 지우면 영향이 있는 앱:	Caution — removing these has side effects:
 Copilot 은 로그아웃 후 완전히 사라집니다.	Copilot is fully gone after you sign out.
-되돌릴 앱이 없습니다. (QSetNow 로 지운 앱만 여기에 나옵니다.)	Nothing to restore. (Only apps removed with QSetNow appear here.)
+되돌릴 앱이 없습니다. (QuickSup 으로 지운 앱만 여기에 나옵니다.)	Nothing to restore. (Only apps removed with QuickSup appear here.)
 다시 설치할 앱을 고르세요. Edge · OneDrive 는 winget 으로 설치하고, 나머지는 Microsoft Store 의 앱 페이지가 열립니다 ('받기' 를 누르세요).	Pick an app to reinstall. Edge and OneDrive install with winget; other apps open their Microsoft Store page (press 'Get').
 {0} 다시 설치 중…	Reinstalling {0}…
 {0}: 다시 설치를 시작했습니다.	{0}: reinstall started.
@@ -666,13 +666,13 @@ Edge 제거	Remove Edge
 위험을 이해했고 Edge 를 지우겠습니다	I understand the risk and want to remove Edge
 지울 수 있는 Windows 기본 앱 (추천 · 주의 · 위험 표시, 아무것도 바꾸지 않음)	Removable built-in Windows apps (recommended / caution / risky; changes nothing)
 앱 제거 (관리자). --dry-run 은 무엇을 지울지만 보여 줌	Remove apps (admin). --dry-run only shows what would be removed
-QSetNow 로 지운 앱 (되돌리기 목록)	Apps removed with QSetNow (restore list)
+QuickSup 으로 지운 앱 (되돌리기 목록)	Apps removed with QuickSup (restore list)
 종류	Kind
 위험	Risky
 주의	Caution
 추천	Recommended
 구분	Class
-패키지 이름을 주세요 (qsetnow debloat list).	Give package names (qsetnow debloat list).
+패키지 이름을 주세요 (quicksup debloat list).	Give package names (quicksup debloat list).
 설치되어 있지 않거나 지울 수 없는 앱: {0}	Not installed or not removable: {0}
 경고: {0} — {1}	Warning: {0} — {1}
 [미리 보기] 지울 앱: {0} ({1}) · {2}	[dry run] would remove: {0} ({1}) · {2}
@@ -709,7 +709,7 @@ Win+Shift+S 화면 캡처가 사라집니다	Removes Win+Shift+S screen capture
 두 글자 이상 입력하세요.	Type at least two characters.
 찾은 프로그램이 없습니다.	No programs found.
 직접 추가	Added by you
-QSetNow 프로필 파일이 아닙니다.	This is not a QSetNow profile file.
+QuickSup 프로필 파일이 아닙니다.	This is not a QuickSup profile file.
 프로그램 {0}개 · 최적화 {1}개 · 고급 정책 {2}개	{0} programs · {1} tweaks · {2} advanced policies
 AdGuard (광고 차단)	AdGuard (ad blocking)
 SK브로드밴드	SK Broadband
@@ -735,7 +735,7 @@ winget 저장소(수천 개 프로그램)에서 찾을 이름을 입력하세요
 모두 업데이트	Update everything
 업데이트할 프로그램을 찾는 중…	Looking for programs to update…
 winget 이 아는 프로그램은 모두 최신입니다.	Every program winget knows about is up to date.
-🧪 실험 기능: winget 이 아는 프로그램 {0}개를 모두 업데이트합니다 (QSetNow 목록에 없는 것 포함).	🧪 Experimental: updates all {0} programs winget knows about (including ones not in the QSetNow list).
+🧪 실험 기능: winget 이 아는 프로그램 {0}개를 모두 업데이트합니다 (QuickSup 목록에 없는 것 포함).	🧪 Experimental: updates all {0} programs winget knows about (including ones not in the QuickSup list).
 업데이트하는 동안 그 프로그램이 닫힐 수 있습니다.	Programs may close while they are updated.
 업데이트 시작…	Starting updates…
 winget 이 아는 프로그램을 모두 업데이트했습니다.	Updated every program winget knows about.
@@ -752,7 +752,7 @@ winget 이 아는 프로그램을 모두 업데이트했습니다.	Updated every
 체크한 항목이 없습니다. 프로그램 · 최적화 페이지에서 먼저 체크하세요.	Nothing is checked. Check items on the Programs or Tweaks page first.
 설치 상태를 확인하는 중입니다. 잠시 뒤에 다시 하세요.	Still checking what is installed. Try again in a moment.
 설치된 프로그램을 확인하는 중…	Checking installed programs…
-QSetNow 프로필	QSetNow profile
+QuickSup 프로필	QuickSup profile
 프로필을 저장했습니다:	Profile saved:
 폴더 열기	Open folder
 모든 파일	All files
@@ -782,9 +782,9 @@ Windows Update 에서 업데이트를 찾는 중… (몇 분 걸릴 수 있음)	
 🧪 동시 설치 (2개씩)	🧪 Parallel install (two at a time)
 프로그램을 두 개씩 함께 설치해 시간을 줄입니다. 설치 프로그램끼리 부딪혀 실패하면 그것만 하나씩 다시 설치합니다.	Installs programs two at a time to save time. If installers clash and fail, only those are retried one at a time.
 🧪 모든 프로그램 한 번에 업데이트	🧪 Update every program at once
-'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QSetNow 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.	Adds an 'Update everything' button to Programs. Updates everything winget knows about, including programs not in the QSetNow list.
+'프로그램' 에 '모두 업데이트' 단추가 생깁니다. QuickSup 목록에 없는 프로그램까지, winget 이 아는 것은 모두 업데이트합니다.	Adds an 'Update everything' button to Programs. Updates everything winget knows about, including programs not in the QuickSup list.
 🧪 설치 후 새 바탕 화면 바로 가기 정리	🧪 Clean up new desktop shortcuts after installing
-QSetNow 로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.	Moves desktop shortcuts created while QSetNow installs programs to the Recycle Bin. Shortcuts that were already there are left alone.
+QuickSup 으로 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 휴지통으로 옮깁니다. 원래 있던 바로 가기는 그대로 둡니다.	Moves desktop shortcuts created while QuickSup installs programs to the Recycle Bin. Shortcuts that were already there are left alone.
 설치하는 동안 바탕 화면에 새로 생긴 바로 가기를 자동으로 휴지통으로 옮깁니다. 그 사이 직접 만든 바로 가기도 옮겨질 수 있습니다 (휴지통에서 되살릴 수 있음). 켤까요?	Desktop shortcuts created during installs will be moved to the Recycle Bin automatically. Shortcuts you make yourself in that time may be moved too (you can restore them from the Recycle Bin). Turn it on?
 🧪 DNS 속도 측정 · 바꾸기	🧪 DNS speed test & switch
 '시작' 에 DNS 카드가 생깁니다. 공개 DNS 서버의 응답 시간을 재고 가장 빠른 서버로 바꿉니다 (원래 DNS 로 되돌리기 가능).	Adds a DNS card to Start. Measures public DNS servers' response times and switches to the fastest (you can revert to the original DNS).
@@ -793,7 +793,7 @@ DNS 카드에서 '바꾸기' 를 누르면 이 PC 의 네트워크 설정이 바
 🧪 DNS 속도	🧪 DNS speed
 공개 DNS 서버의 응답 시간을 재고(작을수록 빠름), 가장 빠른 서버로 바꿉니다. 실험 기능입니다.	Measures public DNS servers' response times (lower is faster) and switches to the fastest. Experimental.
 지금 DNS	Current DNS
-QSetNow 가 바꿈	changed by QSetNow
+QuickSup 이 바꿈	changed by QuickSup
 응답 없음	No response
 측정	Measure
 다시 측정	Measure again
@@ -813,7 +813,7 @@ winget 저장소에서 프로그램 찾기 (설치하지 않음)	Search the wing
 찾을 이름을 주세요.	Give a name to search for.
 Windows 가 다시 시작을 기다리고 있습니다.	Windows is waiting for a restart.
 분류	Category
-사용법: qsetnow profile export <파일> | profile show <파일>	Usage: qsetnow profile export <file> | profile show <file>
+사용법: quicksup profile export <파일> | profile show <파일>	Usage: quicksup profile export <file> | profile show <file>
 고급 정책	Advanced policies
 파일	file
 크기	Size
@@ -838,7 +838,7 @@ Windows 가 숨겨 둔 전원 옵션(터보 부스트 모드 · 코어 파킹 ·
 지금 전원 관리 옵션에서 전원 연결 시 '최소 코어'를 100% 로 해 CPU 코어가 잠들지 않게 합니다. 게임 · 음악 작업의 끊김(스터터)을 줄일 수 있습니다. 배터리 사용 시 값은 그대로입니다.	Sets 'min cores' to 100% when plugged in for the current power plan so CPU cores don't park. Can reduce stutter in games and audio work. The on-battery value is unchanged.
 🧪 온라인 게임 지연 줄이기 (Nagle 끄기)  [시스템]	🧪 Lower online game latency (turn off Nagle)  [System]
 연결된 네트워크 어댑터에서 작은 패킷을 모아 보내는 Nagle 알고리즘과 지연 ACK 를 꺼서, 일부 온라인 게임 · 원격 접속의 반응을 빠르게 합니다.	Turns off the Nagle algorithm (which batches small packets) and delayed ACK on connected network adapters, making some online games and remote sessions more responsive.
-관리자 권한이 필요합니다. QSetNow 를 관리자로 다시 실행하세요.	Administrator rights are required. Run QSetNow as administrator again.
+관리자 권한이 필요합니다. QuickSup 을 관리자로 다시 실행하세요.	Administrator rights are required. Run QuickSup as administrator again.
 바꾸지 못했습니다 (원래 값 그대로):	Couldn't change it (original values kept):
 숨겨진 전원 옵션을 보이게 했습니다. 제어판 › 전원 옵션 › 고급 설정에서 바꿀 수 있습니다.	Hidden power options are now shown. Change them in Control Panel › Power Options › Advanced settings.
 숨겨진 전원 옵션이 이미 모두 보입니다 (바꾼 값 없음).	All hidden power options are already shown (nothing changed).
@@ -848,7 +848,7 @@ Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시
 원래 값으로 되돌리지 못했습니다:	Couldn't restore the original values:
 원래 값으로 되돌렸습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작하면 적용됩니다.	Original values restored. It takes effect after reconnecting the network or restarting the PC.
 원래 값으로 되돌렸습니다.	Original values restored.
-[시스템] 표시는 Windows 설정을 바꿉니다. 켤 때 원래 값을 저장해 두고, 끄거나 '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌립니다.	[System] items change Windows settings. The original values are saved when you turn one on, and turning it off or pressing 'Revert all' restores them exactly. They are also restored automatically when QSetNow is uninstalled.
+[시스템] 표시는 Windows 설정을 바꿉니다. 켤 때 원래 값을 저장해 두고, 끄거나 '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QuickSup 을 제거할 때도 자동으로 되돌립니다.	[System] items change Windows settings. The original values are saved when you turn one on, and turning it off or pressing 'Revert all' restores them exactly. They are also restored automatically when QuickSup is uninstalled.
 실험 기능을 모두 끄고, 실험실이 바꾼 Windows 설정(전원 옵션 · 코어 파킹 · Nagle · DNS)을 저장해 둔 원래 값으로 되돌립니다.	Turns off every experimental feature and restores the Windows settings Labs changed (power options, core parking, Nagle, DNS) to the saved original values.
 일부를 되돌리지 못했습니다:	Some items couldn't be restored:
 실험 기능을 모두 끄고 원래 값으로 되돌렸습니다.	All experimental features are off and original values restored.
@@ -868,7 +868,7 @@ Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시
 대상 어댑터 {0}개: {1}	{0} adapters: {1}
 작은 패킷이 많아져 대용량 다운로드 · 파일 공유가 아주 조금 느려지거나 CPU 사용이 늘 수 있습니다. 효과는 게임 · 앱마다 다르고 없을 수도 있습니다. 네트워크를 다시 연결하거나 PC 를 다시 시작해야 적용됩니다.	More small packets can make large downloads and file sharing very slightly slower or raise CPU use. The effect varies by game and app and may be none. Takes effect after reconnecting the network or restarting the PC.
 이 실험 기능은 Windows 시스템 설정을 바꿉니다.	This experimental feature changes Windows system settings.
-되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QSetNow 를 제거할 때도 자동으로 되돌리고, 명령 줄에서는 qsetnow labs revert 로 되돌릴 수 있습니다.	How to undo: the original values are saved before changing anything. Turn this off or press Settings › Labs › 'Revert all' to restore them exactly. They are also restored when QSetNow is uninstalled, and from the command line with qsetnow labs revert.
+되돌리는 법: 바꾸기 전 원래 값을 저장해 둡니다. 이 항목을 끄거나 설정 › 실험실 › '모두 되돌리기' 를 누르면 정확히 원래대로 돌아갑니다. QuickSup 을 제거할 때도 자동으로 되돌리고, 명령 줄에서는 quicksup labs revert 로 되돌릴 수 있습니다.	How to undo: the original values are saved before changing anything. Turn this off or press Settings › Labs › 'Revert all' to restore them exactly. They are also restored when QuickSup is uninstalled, and from the command line with quicksup labs revert.
 이해했고 켭니다	I understand, turn on
 ⚠ 실험실 — 시스템 설정 변경	⚠ Labs — system settings change
 실험 기능 켜짐 · 꺼짐 · 바꾼 시스템 값 보기 | 모두 끄고 원래 값으로 되돌리기 (관리자)	Show experimental features on/off and changed system values | turn all off and restore original values (admin)
@@ -881,18 +881,18 @@ Nagle 을 껐습니다. 네트워크를 다시 연결하거나 PC 를 다시 시
 업데이트 · 마무리	Updates and wrap-up
 이 PC 의 용도	What this PC is for
 끝	Done
-QSetNow 처음 설정	QSetNow first-run setup
+QuickSup 처음 설정	QuickSup first-run setup
 이전	Back
 건너뛰기	Skip
 다음	Next
 시작하기	Get started
 Enter 다음 · Backspace 이전 · Ctrl+→ 건너뛰기 · 1~9 · 0 고르기 · Esc 닫기	Enter next · Backspace back · Ctrl+→ skip · 1–9, 0 pick · Esc close
-QSetNow 에 오신 것을 환영합니다	Welcome to QSetNow
+QuickSup 에 오신 것을 환영합니다	Welcome to QuickSup
 새 PC 준비를 시작하기 전에 몇 가지만 고르세요. 모든 단계는 건너뛸 수 있고, 아무것도 고르지 않으면 지금 기본값 그대로입니다. 설정 › '처음 설정 다시' 로 언제든 다시 열 수 있습니다.	Pick a few things before you start setting up your new PC. Every step can be skipped, and if you pick nothing the current defaults stay as they are. You can open this again any time from Settings › 'Run first-run setup again'.
 고르면 바로 미리 보입니다. 자동은 Windows 의 밝은 / 어두운 모드를 따라갑니다.	Your pick is previewed right away. Auto follows Windows' light / dark mode.
-QSetNow 는 Windows 와 함께 켜지지 않고 트레이에도 남지 않습니다. 새 버전 확인과, 모든 작업을 끝내고 창을 닫을 때 할 일을 고르세요.	QSetNow doesn't start with Windows or stay in the tray. Choose how new versions are checked, and what to do when you close the window after everything is done.
+QuickSup 은 Windows 와 함께 켜지지 않고 트레이에도 남지 않습니다. 새 버전 확인과, 모든 작업을 끝내고 창을 닫을 때 할 일을 고르세요.	QuickSup doesn't start with Windows or stay in the tray. Choose how new versions are checked, and what to do when you close the window after everything is done.
 GitHub 릴리스에서 새 버전을 확인합니다. 둘 다 기본으로 켜져 있습니다.	New versions are checked on GitHub Releases. Both are on by default.
-마무리 (QSetNow 를 닫을 때)	Wrap-up (when you close QSetNow)
+마무리 (QuickSup 을 닫을 때)	Wrap-up (when you close QuickSup)
 기본은 둘 다 꺼짐. 모든 설치 · 작업이 끝난 뒤 창을 닫을 때 실행되고, '시작' 페이지에서 바꾸거나 바로 마무리할 수 있습니다.	Both off by default. Runs when you close the window after all installs and tasks are done; you can change it or wrap up right away on the Start page.
 고른 용도에 맞는 최적화 항목과 프로그램을 미리 체크해 둡니다. 실제 설치 · 적용은 각 페이지에서 직접 누를 때만 합니다.	Tweaks and programs that fit your pick are checked in advance. Nothing is installed or applied until you press the button on each page yourself.
 용도 (최적화 미리 체크)	Use (pre-check tweaks)
@@ -903,13 +903,13 @@ GitHub 릴리스에서 새 버전을 확인합니다. 둘 다 기본으로 켜�
 업데이트가 있는 프로그램 미리 체크	Pre-check programs that have updates
 설치 상태를 확인한 뒤(winget) '프로그램' 페이지에 체크됩니다. 설치는 '체크한 항목 설치 · 업데이트' 를 눌러야 합니다.	They are checked on the Programs page once install status is known (winget). Installing only happens when you press 'Install / update checked'.
 기본으로 모두 꺼져 있습니다. 켜 보고 싶은 것만 고르세요.	All off by default. Pick only the ones you want to try.
-[시스템] 항목은 켤 때 무엇을 바꾸는지 경고 창이 뜨고, 원래 값을 저장해 둡니다. 설정 › 실험실에서 언제든 끄거나 '모두 되돌리기' 할 수 있고, QSetNow 를 제거할 때도 자동으로 되돌립니다.	[System] items show a warning with what they change when you turn them on, and the original values are saved. You can turn them off or 'Revert all' any time in Settings › Labs, and they are reverted automatically when QSetNow is uninstalled.
+[시스템] 항목은 켤 때 무엇을 바꾸는지 경고 창이 뜨고, 원래 값을 저장해 둡니다. 설정 › 실험실에서 언제든 끄거나 '모두 되돌리기' 할 수 있고, QuickSup 을 제거할 때도 자동으로 되돌립니다.	[System] items show a warning with what they change when you turn them on, and the original values are saved. You can turn them off or 'Revert all' any time in Settings › Labs, and they are reverted automatically when QuickSup is uninstalled.
 준비가 끝났습니다	You're all set
 고른 내용입니다. 모두 설정에서 언제든 바꿀 수 있습니다 (설정 › '처음 설정 다시').	Here's what you picked. You can change all of it any time in Settings (Settings › 'Run first-run setup again').
 요약	Summary
 자동 확인 {0} · 닫을 때 자동 설치 {1}	Auto check {0} · auto install on close {1}
-LauncherNow 설치	Install LauncherNow
-QSetNow 스스로 삭제	Remove QSetNow itself
+NowDock 설치	Install NowDock
+QuickSup 스스로 삭제	Remove QuickSup itself
 마무리	Wrap-up
 없음	None
 {0} 최적화 체크	{0} tweaks checked

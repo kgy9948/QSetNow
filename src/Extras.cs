@@ -112,14 +112,14 @@ namespace QSetNow
         public string Pc, Created;
 
         public string ToJson() => MiniJson.Write(MiniJson.O(
-            "app", "QSetNow", "kind", "profile", "format", 1.0, "version", Kit.Version, "created", Created ?? DateTime.Now.ToString("yyyy-MM-dd HH:mm"), "pc", Pc ?? "",
+            "app", "QuickSup", "kind", "profile", "format", 1.0, "version", Kit.Version, "created", Created ?? DateTime.Now.ToString("yyyy-MM-dd HH:mm"), "pc", Pc ?? "",
             "apps", Apps.Cast<object>().ToList(), "tweaks", Tweaks.Cast<object>().ToList(), "policies", Policies.Cast<object>().ToList(),
             "custom", Custom.Select(c => (object)MiniJson.O("id", c.id, "name", c.name)).ToList()));
 
         public static SetupProfile FromJson(string json)
         {
             var o = MiniJson.Obj(MiniJson.Parse(json));
-            if (o == null || MiniJson.Str(o, "app") != "QSetNow" || MiniJson.Str(o, "kind") != "profile") throw new InvalidDataException(I18n.T("QSetNow 프로필 파일이 아닙니다."));
+            if (o == null || (MiniJson.Str(o, "app") != "QuickSup" && MiniJson.Str(o, "app") != "QSetNow") || MiniJson.Str(o, "kind") != "profile") throw new InvalidDataException(I18n.T("QuickSup 프로필 파일이 아닙니다."));
             List<string> L(string k) => (MiniJson.Arr(MiniJson.Get(o, k)) ?? new List<object>()).OfType<string>().Where(s => s.Length > 0 && s.Length < 200).Distinct().ToList();
             var p = new SetupProfile { Apps = L("apps"), Tweaks = L("tweaks"), Policies = L("policies"), Pc = MiniJson.Str(o, "pc"), Created = MiniJson.Str(o, "created") };
             foreach (var c in MiniJson.Arr(MiniJson.Get(o, "custom")) ?? new List<object>())
@@ -153,7 +153,7 @@ namespace QSetNow
         {
             var res = new List<DriverUpdate>();
             dynamic session = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session"));
-            session.ClientApplicationID = "QSetNow";
+            session.ClientApplicationID = "QuickSup";
             dynamic searcher = session.CreateUpdateSearcher();
             searcher.Online = true;
             dynamic r = searcher.Search("IsInstalled=0 and Type='Software' and IsHidden=0");
