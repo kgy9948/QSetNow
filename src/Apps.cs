@@ -244,7 +244,7 @@ namespace QSetNow
             var asset = r.Assets.FirstOrDefault(x => x.Key.EndsWith(".msixbundle", StringComparison.OrdinalIgnoreCase));
             if (asset.Value == null) return "winget 릴리스를 찾지 못했습니다. Microsoft Store 에서 '앱 설치 관리자' 를 업데이트하세요.";
             Directory.CreateDirectory(Updater.TempDir);
-            string f = await Updater.DownloadAsync(asset.Value, Path.Combine(Updater.TempDir, asset.Key), 0, prog, ct);
+            r.Info.TryGetValue(asset.Key, out var inf); string f = await Updater.DownloadAsync(asset.Value, Path.Combine(Updater.TempDir, asset.Key), inf.Key, prog, ct, inf.Value);
             int code = Kit.Run("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -Command \"Add-AppxPackage -Path '" + (f ?? "").Replace("'", "''") + "'\"", out var o, 600000);
             return code == 0 ? null : "설치 실패: " + o.Trim();
         }

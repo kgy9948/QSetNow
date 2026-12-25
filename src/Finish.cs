@@ -40,7 +40,7 @@ namespace QSetNow
             if (r.SetupUrl == null) return I18n.T("NowDock 설치 파일을 찾지 못했습니다.") + (r.Error != null ? " (" + I18n.T(r.Error) + ")" : "");
             string path = Path.Combine(Updater.TempDir, Uri.UnescapeDataString(r.SetupUrl.Substring(r.SetupUrl.LastIndexOf('/') + 1)));
             pr(0.05, I18n.F("NowDock {0} 받는 중…", r.VerText));
-            await Updater.DownloadAsync(r.SetupUrl, path, r.SetupSize, new Progress<double>(p => pr(0.05 + p * 0.75, null)), ct).ConfigureAwait(false);
+            await Updater.DownloadAsync(r.SetupUrl, path, r.SetupSize, new Progress<double>(p => pr(0.05 + p * 0.75, null)), ct, r.SetupSha).ConfigureAwait(false);
             pr(0.85, I18n.T("NowDock 설치 중…"));
             using (var p = Process.Start(new ProcessStartInfo(path, "/S /desktop /lang=" + (I18n.En ? "en" : "ko")) { UseShellExecute = false }))
             {
